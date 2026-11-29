@@ -19,7 +19,7 @@
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
       offline: '인터넷 연결이 없어 저장된 소식지를 보여 드립니다.', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
       fromLang: '({lang})', sundayFmt: '{date} 주일',
-      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', readHint: '요일을 누르면 그날 말씀 전체를 <b>개역한글</b>로 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
+      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 그날 말씀 전체를 <b>개역한글</b>로 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
       iosTitle: '🍎 아이폰: 홈 화면에 추가하기', iosSteps: ['사파리 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요', '메뉴에서 <b>「공유」</b>를 누르세요', '목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요', '오른쪽 위 <b>「추가」</b>를 누르면 끝!'],
       andTitle: '🤖 안드로이드: 홈 화면에 추가하기', andSteps: ['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요', '<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요', '<b>「설치」</b>(또는 「추가」)를 누르면 끝!'],
@@ -39,7 +39,7 @@
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
       offline: "You're offline — showing the saved newsletter.", loading: 'Loading…', noName: 'No matching name.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', readHint: 'Tap a day to read all of that day’s chapters (<b>NKJV</b>) on Bible Gateway', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
+      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read all of that day’s chapters (<b>NKJV</b>) on Bible Gateway', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
       iosTitle: '🍎 iPhone: Add to Home Screen', iosSteps: ['Tap the <b>icon on the left of the address bar</b> {menu} at the bottom of Safari', 'Tap <b>“Share”</b> in the menu', 'Scroll up and tap <b>“Add to Home Screen”</b>', 'Tap <b>“Add”</b> at the top right. Done!'],
       andTitle: '🤖 Android: Add to Home Screen', andSteps: ['Tap <b>⋮ (3 dots)</b> at the top right of Chrome', 'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>', 'Tap <b>“Install”</b> (or “Add”). Done!'],
@@ -59,7 +59,7 @@
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
       offline: 'Sin conexión: se muestra el boletín guardado.', loading: 'Cargando…', noName: 'No se encontró el nombre.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', readHint: 'Toque un día para leer todos los capítulos (<b>RVR1960</b>) en Bible Gateway', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
+      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer todos los capítulos (<b>RVR1960</b>) en Bible Gateway', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
       iosTitle: '🍎 iPhone: Agregar a inicio', iosSteps: ['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo en Safari', 'Toque <b>«Compartir»</b> en el menú', 'Deslice y toque <b>«Agregar a inicio»</b>', 'Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!'],
       andTitle: '🤖 Android: Agregar a inicio', andSteps: ['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome', 'Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>', 'Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!'],
@@ -114,6 +114,7 @@
     serveWeek: 'this',
     view: null,
     videos: null,
+    plan: null,
     sample: null,
   };
 
@@ -165,6 +166,42 @@
     if (lang === 'es') s = s.charAt(0).toUpperCase() + s.slice(1);
     return fmt(T[lang].sundayFmt, { date: s });
   }
+  /* ── 묵상 일정표 (data/reading-plan.json): 이번 주 소식지가 없을 때 사용 ── */
+  function isoOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function thisSundayISO() {
+    var la = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+    la.setDate(la.getDate() - la.getDay());
+    return isoOf(la);
+  }
+  function loadPlan() {
+    fetch('data/reading-plan.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.plan) { state.plan = d.plan; render(); } }).catch(function () {});
+  }
+  var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'] };
+  // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
+  function planWeek(b) {
+    if (!state.plan || !window.BibleReader) return null;
+    var sun = thisSundayISO();
+    var viewingLatest = !b || !state.weeks.length || state.weeks[0] === state.week;
+    if (!viewingLatest || (b && b.date >= sun)) return null;
+    var L = langData().lang === 'ko' || langData().lang === 'es' ? langData().lang : (state.lang === 'ko' ? 'ko' : state.lang);
+    var d0 = new Date(sun + 'T00:00:00'), items = [], found = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(d0); d.setDate(d0.getDate() + i);
+      var row = state.plan[isoOf(d)];
+      if (row) found++;
+      var txt = (row || []).map(function (it) {
+        if (/복습|묵상/.test(it)) return t('review');
+        var refs = BibleReader.parse(it);
+        return refs.length ? refs.map(function (r) { return BibleReader.label(r, state.lang); }).join(', ') : it;
+      }).join(', ');
+      items.push(DAYS[state.lang][i] + ' | ' + (txt || '—'));
+    }
+    if (!found) return null;
+    var end = new Date(d0); end.setDate(d0.getDate() + 6);
+    return { items: items, start: sun, range: (d0.getMonth() + 1) + '/' + d0.getDate() + ' ~ ' + (end.getMonth() + 1) + '/' + end.getDate() };
+  }
+
   function upcomingSundayISO() {
     var now = new Date();
     var la = new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
@@ -453,7 +490,8 @@
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
     var laNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
     var todayIdx = laNow.getDay();
-    var weekStart = b ? new Date(b.date + 'T00:00:00') : null;
+    var pw = planWeek(b);
+    var weekStart = pw ? new Date(pw.start + 'T00:00:00') : b ? new Date(b.date + 'T00:00:00') : null;
     var diff = weekStart ? Math.floor((new Date(laNow.getFullYear(), laNow.getMonth(), laNow.getDate()) - weekStart) / 86400000) : -1;
     var inWeek = diff >= 0 && diff < 7;
     list('readings', 'readings', 'sec-readings', function (s, i) {
@@ -467,8 +505,9 @@
       return '<li' + (cur ? ' class="today"' : '') + '>' + (readLang() === 'ko'
         ? '<button type="button" class="r-link" data-day="' + esc(p[0]) + '" data-refs="' + esc(refsTxt) + '">' + inner + go + '</button>'
         : '<a class="r-link" href="' + esc(BibleReader.gatewayUrl(refs, readLang())) + '" target="_blank" rel="noopener">' + inner + go + '</a>') + '</li>';
-    });
-    $('readHint').innerHTML = has(field('readings').v) && window.BibleReader ? t('readHint') : '';
+    }, pw ? pw.items : null);
+    $('readHint').innerHTML = (pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
+      ((pw || has(field('readings').v)) && window.BibleReader ? t('readHint') : '');
 
 
     // 소식 / 일정 / 봉사 / 기도
@@ -512,8 +551,8 @@
     measure();
   }
 
-  function list(elId, key, secId, tpl) {
-    var f = field(key);
+  function list(elId, key, secId, tpl, items) {
+    var f = items ? { v: items, from: null } : field(key);
     var items = f.v || [];
     $(secId).hidden = !items.length;
     $(elId).innerHTML = items.map(tpl).join('');
@@ -870,4 +909,5 @@
   renderStatic();
   load(state.week);
   loadVideos();
+  loadPlan();
 })();

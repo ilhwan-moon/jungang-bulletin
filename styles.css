@@ -566,3 +566,5 @@ body { font-weight: 400; }
 .reader-tip, .sheet-welcome { background: #e3f4fd; color: #0b3f6b; }
 :root[data-theme="dark"] .reader-tip, :root[data-theme="dark"] .sheet-welcome { background: #12324f; color: #cfe8fb; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reader-tip, :root:not([data-theme="light"]) .sheet-welcome { background: #12324f; color: #cfe8fb; } }
+.plan-note { display: block; margin-bottom: .45rem; padding: .5rem .7rem; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: .9rem; }
+.plan-note b { color: var(--accent); }
