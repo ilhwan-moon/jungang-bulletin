@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주간 성구암송 · LA 중앙교회</title>
+<meta name="description" content="LA 중앙교회 주간 성구암송 — 지난주 · 이번주 · 다음주 말씀 (한국어 · English · Español)">
+<meta name="theme-color" content="#005599">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="주간 성구암송 · Weekly Memory Verse">
+<meta property="og:image" content="../og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 생명의말씀선교회 홈페이지 색 — 진한 파랑 · 하늘색 · 연회색 바탕. 밝은 화면 고정 */
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#1f2933;--ink2:#4a5662;--muted:#6c7683;--line:#dde3ea;--blue:#005599;--blue2:#0066ad;--sky:#22b2e9;--red:#d0341c;--focus:#ffb703;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 상단 바 */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1040px;margin:0 auto;padding:10px max(4vw,14px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;flex:none}
+.bn{font-weight:700;font-size:16px;line-height:1.2;color:var(--blue)}
+.bs{font-size:13px;color:var(--muted);line-height:1.2}
+.seg{display:flex;background:#e8eef5;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+
+/* 이번 주 — 자연 사진 위의 말씀 */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0a6fb8,#22b2e9)}
+.hero .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease,transform 12s ease;transform:scale(1.06)}
+.hero .ph.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,80,.18) 0%,rgba(0,45,90,.42) 45%,rgba(0,40,85,.78) 100%)}
+.hero-in{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:clamp(40px,7vw,84px) max(4vw,16px) clamp(34px,5vw,56px);min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end}
+.tag{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.pill{background:#fff;color:var(--blue);font-weight:700;padding:4px 14px;border-radius:999px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:3px 12px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ref{font-family:var(--serif);font-weight:700;font-size:clamp(32px,6vw,52px);line-height:1.1;margin:16px 0 6px;text-shadow:0 2px 18px rgba(0,0,0,.35);text-wrap:balance}
+.vs{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);line-height:1.85;max-width:44em;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.vs p{margin:10px 0 0}
+.vn{font-family:var(--sans);font-size:13px;font-weight:700;color:#bfe8ff;margin-inline-end:6px;vertical-align:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.hint{font-size:13px;opacity:.9;margin:10px 0 0;min-height:1em}
+.w{cursor:pointer}
+.hide .w i{font-style:normal;color:transparent;background:rgba(255,255,255,.35);border-radius:4px;text-shadow:none}
+.hide .w.on i{color:inherit;background:none}
+
+/* 지난주 · 다음주 */
+main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.side{grid-template-columns:minmax(0,1fr)}}
+.sc{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(10,30,60,.06),0 6px 20px rgba(10,30,60,.07)}
+.sc .img{height:132px;background:linear-gradient(135deg,#0a6fb8,#22b2e9) center/cover;position:relative}
+.sc .img span{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--blue);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.sc .body{padding:16px 20px 18px}
+.sc .d{font-size:13px;color:var(--muted)}
+.sc h3{font-family:var(--serif);margin:4px 0 2px;font-size:22px;font-weight:700;color:var(--blue)}
+.sc .c{font-size:13px;color:var(--ink2)}
+.btn2{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;margin-top:10px}
+.btn2[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hint2{font-size:13px;color:var(--muted);margin:2px 0 0}
+.sc .hide .w i{background:#dbe6f1}
+.sc .t{font-family:var(--serif);font-size:17px;line-height:1.85;margin-top:10px}
+.sc .t p{margin:0 0 8px}
+.sc .t .vn{color:var(--sky)}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin:28px 0 0;line-height:1.8}
+.foot a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../logo.png" alt="" width="40" height="40"><div><div class="bn" id="church">LA 중앙교회</div><div class="bs" id="brand">주간 성구암송</div></div></a>
+    <div class="seg" role="group" aria-label="Language" id="lang">
+      <button type="button" data-l="ko" lang="ko">한국어</button>
+      <button type="button" data-l="en" lang="en">EN</button>
+      <button type="button" data-l="es" lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-live="polite">
+  <div class="ph" id="ph1"></div><div class="ph" id="ph2"></div>
+  <div class="hero-in" id="now"><div class="ref">…</div></div>
+</section>
+
+<main>
+  <div class="side" id="side"></div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+{
+const T={
+  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
+  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
+  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
+};
+const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
+
+/* 자연 사진 (Unsplash, 무료 사용) — 주제별 묶음 */
+const P={
+  sea:['1507525428034-b723cf961d3e','1505142468610-359e7d316be0','1439405326854-014607f694d7','1500375592092-40eb2168fd21','1505228395891-9a51e7e86bf6'],
+  forest:['1441974231531-c6227db76b6e','1418065460487-3e41a6c84dc5','1447752875215-b2761acb3c5d','1511497584788-876760111969'],
+  mountain:['1506905925346-21bda4d32df4','1464822759023-fed622ff2c3b','1469474968028-56623f02e42e','1519681393784-d120267933ba','1470071459604-3b5ec3a7fe05'],
+  lake:['1501785888041-af3ef285b470','1439066615861-d1af74d74000','1476514525535-07fb3b4ae5f1','1426604966848-d7adac402bff'],
+  river:['1433086966358-54859d0ed716','1426604966848-d7adac402bff','1500530855697-b586d89ba3ee'],
+  sky:['1470252649378-9c29740c9fa8','1508739773434-c26b3d09e071','1500534314209-a25ddb2bd429'],
+  stars:['1419242902214-272b3f66ee7a','1444703686981-a3abbc4d4fe3','1519681393784-d120267933ba'],
+  hills:['1472214103451-9374bd1c798e','1500530855697-b586d89ba3ee','1502082553048-f009c37129b9']
+};
+/* 말씀 주제 → 어울리는 풍경 */
+const THEME={'성경':['forest','river'],'하나님':['mountain','stars','sky'],'그리스도':['sky','sea'],'인생':['hills','forest'],'영혼':['lake','stars'],'죄':['sea','mountain'],'심판':['mountain','sea'],'율법':['mountain'],'속죄':['sky','sea'],'의':['sky','hills'],'구원':['sea','sky'],'영생':['stars','sky'],'소망':['sky','hills'],'평안':['lake','hills'],'성령':['river','forest'],'성결':['mountain','lake'],'기도':['forest','lake'],'교제':['hills','lake'],'순종':['river','hills'],'재림':['sky','mountain']};
+const url=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&q=75';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function poolFor(cat){const out=[];(THEME[cat]||['sky']).forEach(k=>shuffle(P[k]).forEach(id=>{if(!out.includes(id))out.push(id)}));return shuffle(out.slice(0,6)).concat(out.slice(6))}
+/* 사진이 안 열리면 다음 사진으로, 모두 안 되면 파란 그라데이션 그대로 */
+function loadFirst(ids,w,cb){let i=0;const next=()=>{if(i>=ids.length)return;const u=url(ids[i++],w);const im=new Image();im.onload=()=>cb(u);im.onerror=next;im.src=u};next()}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+/* 언어: 주보와 같은 기억(bb_lang)을 함께 씁니다 → ?lang= → 전에 고른 언어 → 브라우저 언어 */
+function pickLang(){
+  const q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2);
+  if(T[q]){saveLang(q);return q}
+  let s=store('bb_lang');if(T[s])return s;
+  const m=(document.cookie||'').match(/(?:^|;\s*)bb_lang=(ko|en|es)/);if(m)return m[1];
+  for(const l of (navigator.languages||[navigator.language||'en'])){const p=String(l).slice(0,2).toLowerCase();if(T[p])return p}
+  return 'en';
+}
+function saveLang(l){store('bb_lang',l);try{document.cookie='bb_lang='+l+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
+
+let lang=pickLang(),data=null,hide={'-1':false,'0':false,'1':false},heroPool=[],heroIdx=0,flip=false;
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const sundayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay());
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const weeksBetween=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/(7*864e5));
+function entryFor(sun){
+  const N=data.entries.length,wk=iso(sun);
+  const an=data.anchors.slice().sort((a,b)=>a.week<b.week?1:-1);
+  const a=an.find(x=>x.week<=wk)||an[an.length-1];
+  return data.entries[((a.index+weeksBetween(parseIso(a.week),sun))%N+N)%N];
+}
+function range(sun){const f=new Intl.DateTimeFormat(LOC[lang],{month:'short',day:'numeric'});return f.format(sun)+' – '+f.format(addDays(sun,6))}
+const words=t=>esc(t).split(/(\s+)/).map(w=>!w||/^\s+$/.test(w)?w:'<span class="w">'+w.charAt(0)+'<i>'+w.slice(1)+'</i></span>').join('');
+const verses=(e,mask)=>e.v.map(v=>'<p><span class="vn">'+esc(v.v.split(':')[1])+'</span>'+(mask?words(v[lang]):esc(v[lang]))+'</p>').join('');
+
+function setHero(){
+  if(!heroPool.length)return;
+  const ids=heroPool.slice(heroIdx).concat(heroPool.slice(0,heroIdx));
+  const w=Math.min(2000,Math.round(innerWidth*(devicePixelRatio||1)/200)*200||1200);
+  loadFirst(ids,w,u=>{
+    flip=!flip;const on=document.getElementById(flip?'ph1':'ph2'),off=document.getElementById(flip?'ph2':'ph1');
+    on.style.backgroundImage='url("'+u+'")';on.classList.add('on');off.classList.remove('on');
+  });
+}
+function renderTop(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.title=t.brand+' · '+t.church;
+  document.getElementById('church').textContent=t.church;
+  document.getElementById('brand').textContent=t.brand;
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a href="../">'+esc(t.home)+'</a> · '+esc(t.credit)+': <a href="https://unsplash.com" rel="noopener">Unsplash</a>';
+}
+let sidePics={};
+function render(){
+  renderTop();
+  if(!data)return;
+  const t=T[lang],L=LI[lang],sun=sundayOf(new Date()),cur=entryFor(sun);
+  document.getElementById('now').innerHTML=
+    '<div class="tag"><span class="pill">'+esc(t.cur)+'</span><span class="chip">'+esc(range(sun))+'</span><span class="chip">'+esc(cur.c[L])+'</span></div>'+
+    '<h1 class="ref">'+esc(cur.r[L])+'</h1>'+
+    '<div class="vs'+(hide[0]?' hide':'')+'">'+verses(cur,hide[0])+'</div>'+
+    '<p class="hint">'+(hide[0]?esc(t.tap):'')+'</p>'+
+    '<div class="tools"><button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
+    '<button class="btn" type="button" id="copyBtn">'+esc(t.copy)+'</button>'+
+    '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button></div>';
+  document.getElementById('side').innerHTML=[[-1,t.last],[1,t.next]].map(([n,lbl])=>{
+    const s=addDays(sun,7*n),e=entryFor(s);
+    return '<article class="sc"><div class="img" id="img'+n+'"><span>'+esc(lbl)+'</span></div><div class="body">'+
+      '<div class="d">'+esc(range(s))+'</div><h3>'+esc(e.r[L])+'</h3><div class="c">'+esc(e.c[L])+'</div>'+
+      '<div class="t'+(hide[n]?' hide':'')+'">'+verses(e,hide[n])+'</div>'+(hide[n]?'<p class="hint2">'+esc(t.tap)+'</p>':'')+
+      '<button class="btn2" type="button" data-hide="'+n+'" aria-pressed="'+hide[n]+'">'+esc(hide[n]?t.show:t.hide)+'</button></div></article>';
+  }).join('');
+  [-1,1].forEach(n=>{
+    const el=document.getElementById('img'+n);
+    if(sidePics[n]){el.style.backgroundImage='url("'+sidePics[n]+'")';return}
+    const e=entryFor(addDays(sun,7*n));
+    loadFirst(poolFor(e.c[0]).filter(id=>id!==heroPool[heroIdx]),800,u=>{sidePics[n]=u;const x=document.getElementById('img'+n);if(x)x.style.backgroundImage='url("'+u+'")'});
+  });
+}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-l]');
+  if(b){lang=b.dataset.l;saveLang(lang);render();return}
+  const hb=ev.target.closest('[data-hide]');if(hb){const k=hb.dataset.hide;hide[k]=!hide[k];render();return}
+  if(ev.target.closest('#photoBtn')){heroIdx=(heroIdx+1)%heroPool.length;setHero();return}
+  const w=ev.target.closest('.hide .w');if(w){w.classList.add('on');return}
+  const c=ev.target.closest('#copyBtn');
+  if(c){const e=entryFor(sundayOf(new Date()));const txt=e.r[LI[lang]]+'\n'+e.v.map(v=>v[lang]).join(' ');
+    try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=T[lang].copied;setTimeout(()=>{c.textContent=T[lang].copy},1600)},()=>{})}catch(err){}}
+});
+
+renderTop();
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  data=d;
+  heroPool=poolFor(entryFor(sundayOf(new Date())).c[0]);
+  render();setHero();
+}).catch(()=>{document.getElementById('now').innerHTML='<p>'+esc(T[lang].err)+'</p>'});
+let lastSun=iso(sundayOf(new Date()));
+setInterval(()=>{const s=iso(sundayOf(new Date()));if(s!==lastSun){lastSun=s;sidePics={};heroPool=poolFor(entryFor(sundayOf(new Date())).c[0]);heroIdx=0;render();setHero()}},60000);
+}
+</script>
+</body>
+</html>
