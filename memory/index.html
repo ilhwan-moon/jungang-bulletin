@@ -22,6 +22,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
 a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -57,6 +58,13 @@ a{color:var(--blue)}
 .hide .w i{font-style:normal;color:transparent;background:rgba(255,255,255,.35);border-radius:4px;text-shadow:none}
 .hide .w.on i{color:inherit;background:none}
 
+/* 주 이동 */
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:10px;margin:0 0 16px;box-shadow:0 1px 2px rgba(10,30,60,.06),0 6px 20px rgba(10,30,60,.07)}
+.nav button,.nav label{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.nav .grow{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.nav #todayBtn[disabled]{opacity:.45;cursor:default}
+.nav input[type=date]{border:0;font:inherit;font-size:16px;color:var(--ink);background:none;min-height:40px;max-width:11em}
+@media(max-width:480px){.nav .grow{order:3;flex-basis:100%}.nav #prevBtn,.nav #nextBtn{flex:1;justify-content:center}}
 /* 지난주 · 다음주 */
 main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -97,6 +105,11 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 </section>
 
 <main>
+  <div class="nav" id="nav">
+    <button type="button" id="prevBtn">‹ <span id="prevL"></span></button>
+    <div class="grow"><button type="button" id="todayBtn"></button><label for="pickDate"><span id="pickL" class="sr"></span><input type="date" id="pickDate"></label></div>
+    <button type="button" id="nextBtn"><span id="nextL"></span> ›</button>
+  </div>
   <div class="side" id="side"></div>
   <p class="foot" id="foot"></p>
 </main>
@@ -104,9 +117,9 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 <script>
 {
 const T={
-  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
-  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
-  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
+  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
+  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
+  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
 };
 const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
 
@@ -142,12 +155,13 @@ function pickLang(){
 }
 function saveLang(l){store('bb_lang',l);try{document.cookie='bb_lang='+l+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
 
-let lang=pickLang(),data=null,hide={'-1':false,'0':false,'1':false},heroPool=[],heroIdx=0,flip=false;
+let lang=pickLang(),data=null,off=0,hide={'-1':false,'0':false,'1':false},heroPool=[],heroIdx=0,flip=false;
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parseIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const sundayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay());
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const base=()=>addDays(sundayOf(new Date()),7*off);
 const weeksBetween=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/(7*864e5));
 function entryFor(sun){
   const N=data.entries.length,wk=iso(sun);
@@ -181,16 +195,20 @@ let sidePics={};
 function render(){
   renderTop();
   if(!data)return;
-  const t=T[lang],L=LI[lang],sun=sundayOf(new Date()),cur=entryFor(sun);
+  const t=T[lang],L=LI[lang],sun=base(),cur=entryFor(sun);
+  const rel=off===0?t.cur:new Intl.RelativeTimeFormat(LOC[lang],{numeric:'auto'}).format(off,'week');
+  document.getElementById('prevL').textContent=t.prev;document.getElementById('nextL').textContent=t.nextW;
+  const tb=document.getElementById('todayBtn');tb.textContent=t.today;tb.disabled=off===0;
+  document.getElementById('pickL').textContent=t.pick;document.getElementById('pickDate').value=iso(sun);
   document.getElementById('now').innerHTML=
-    '<div class="tag"><span class="pill">'+esc(t.cur)+'</span><span class="chip">'+esc(range(sun))+'</span><span class="chip">'+esc(cur.c[L])+'</span></div>'+
+    '<div class="tag"><span class="pill">'+esc(rel)+'</span><span class="chip">'+esc(range(sun))+'</span><span class="chip">'+esc(cur.c[L])+'</span></div>'+
     '<h1 class="ref">'+esc(cur.r[L])+'</h1>'+
     '<div class="vs'+(hide[0]?' hide':'')+'">'+verses(cur,hide[0])+'</div>'+
     '<p class="hint">'+(hide[0]?esc(t.tap):'')+'</p>'+
     '<div class="tools"><button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
     '<button class="btn" type="button" id="copyBtn">'+esc(t.copy)+'</button>'+
     '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button></div>';
-  document.getElementById('side').innerHTML=[[-1,t.last],[1,t.next]].map(([n,lbl])=>{
+  document.getElementById('side').innerHTML=[[-1,off?t.before:t.last],[1,off?t.after:t.next]].map(([n,lbl])=>{
     const s=addDays(sun,7*n),e=entryFor(s);
     return '<article class="sc"><div class="img" id="img'+n+'"><span>'+esc(lbl)+'</span></div><div class="body">'+
       '<div class="d">'+esc(range(s))+'</div><h3>'+esc(e.r[L])+'</h3><div class="c">'+esc(e.c[L])+'</div>'+
@@ -205,6 +223,19 @@ function render(){
   });
 }
 
+function go(n){
+  off=n;sidePics={};heroIdx=0;
+  try{history.replaceState(null,'',off?'#'+iso(base()):location.pathname+location.search)}catch(e){}
+  if(!data)return;
+  heroPool=poolFor(entryFor(base()).c[0]);render();setHero();
+}
+function goDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;go(weeksBetween(sundayOf(new Date()),sundayOf(parseIso(s))));return true}
+document.getElementById('prevBtn').onclick=()=>go(off-1);
+document.getElementById('nextBtn').onclick=()=>go(off+1);
+document.getElementById('todayBtn').onclick=()=>go(0);
+document.getElementById('pickDate').addEventListener('change',e=>goDate(e.target.value));
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowLeft')go(off-1);if(e.key==='ArrowRight')go(off+1)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)go(0);else if(h!==iso(base()))goDate(h)});
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-l]');
   if(b){lang=b.dataset.l;saveLang(lang);render();return}
@@ -212,18 +243,19 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('#photoBtn')){heroIdx=(heroIdx+1)%heroPool.length;setHero();return}
   const w=ev.target.closest('.hide .w');if(w){w.classList.add('on');return}
   const c=ev.target.closest('#copyBtn');
-  if(c){const e=entryFor(sundayOf(new Date()));const txt=e.r[LI[lang]]+'\n'+e.v.map(v=>v[lang]).join(' ');
+  if(c){const e=entryFor(base());const txt=e.r[LI[lang]]+'\n'+e.v.map(v=>v[lang]).join(' ');
     try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=T[lang].copied;setTimeout(()=>{c.textContent=T[lang].copy},1600)},()=>{})}catch(err){}}
 });
 
 renderTop();
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   data=d;
-  heroPool=poolFor(entryFor(sundayOf(new Date())).c[0]);
+  {const h=location.hash.slice(1);if(/^\d{4}-\d{2}-\d{2}$/.test(h))off=weeksBetween(sundayOf(new Date()),sundayOf(parseIso(h)));}
+  heroPool=poolFor(entryFor(base()).c[0]);
   render();setHero();
 }).catch(()=>{document.getElementById('now').innerHTML='<p>'+esc(T[lang].err)+'</p>'});
 let lastSun=iso(sundayOf(new Date()));
-setInterval(()=>{const s=iso(sundayOf(new Date()));if(s!==lastSun){lastSun=s;sidePics={};heroPool=poolFor(entryFor(sundayOf(new Date())).c[0]);heroIdx=0;render();setHero()}},60000);
+setInterval(()=>{const s=iso(sundayOf(new Date()));if(s!==lastSun){lastSun=s;if(off===0)go(0)}},60000);
 }
 </script>
 </body>
