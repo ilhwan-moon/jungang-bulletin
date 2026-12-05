@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#005599">
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="성구암송">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="주간 성구암송 · Weekly Memory Verse">
 <meta property="og:image" content="../og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,11 +83,31 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 .sc .c{font-size:13px;color:var(--ink2)}
 .btn2{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;margin-top:10px}
 .btn2[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
 .hint2{font-size:13px;color:var(--muted);margin:2px 0 0}
 .sc .hide .w i{background:#dbe6f1}
 .sc .t{font-family:var(--serif);font-size:17px;line-height:1.85;margin-top:10px}
 .sc .t p{margin:0 0 8px}
 .sc .t .vn{color:var(--sky)}
+.inst{display:flex;align-items:center;gap:12px;background:#e6f3fc;border:1px solid #bfe0f5;border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst .tx{flex:1}.inst b{display:block;color:var(--blue);font-size:15px}.inst span{font-size:13px;color:var(--ink2)}
+.inst .go{border:0;background:var(--blue);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.inst .x{border:0;background:none;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;font-size:20px}
+.instBtn{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;margin-top:10px}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,30,60,.3)}
+dialog::backdrop{background:rgba(10,30,60,.45)}
+.ins-box{padding:22px 20px;display:grid;gap:16px}
+.ins-title{margin:0;font-weight:700;font-size:19px;text-align:center;color:var(--blue)}
+.ins-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.ins-steps li{counter-increment:s;position:relative;padding-left:42px;font-size:16px;line-height:1.55}
+.ins-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.ins-steps small{display:block;font-size:13px;color:var(--muted)}
+.ins-ico{display:inline-grid;place-items:center;vertical-align:middle;width:1.8em;height:1.8em;border-radius:8px;background:#f5f7fa;border:1px solid var(--line);color:#0a84ff}
+.ins-ico svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ins-box .ok{border:0;background:var(--blue);color:#fff;border-radius:12px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer}
+.ins-arrow{text-align:center;font-size:28px;color:var(--blue);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin:28px 0 0;line-height:1.8}
 .foot a{white-space:nowrap}
 </style>
@@ -105,6 +130,7 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 </section>
 
 <main>
+  <div class="inst" id="instBar" hidden><img src="../icon-192.png" alt=""><div class="tx"><b id="instT"></b><span id="instS"></span></div><button type="button" class="go" id="instGo"></button><button type="button" class="x" id="instX" aria-label="close">×</button></div>
   <div class="nav" id="nav">
     <button type="button" id="prevBtn">‹ <span id="prevL"></span></button>
     <div class="grow"><button type="button" id="todayBtn"></button><label for="pickDate"><span id="pickL" class="sr"></span><input type="date" id="pickDate"></label></div>
@@ -112,14 +138,28 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
   </div>
   <div class="side" id="side"></div>
   <p class="foot" id="foot"></p>
+  <p style="text-align:center"><button type="button" class="instBtn" id="instBtn" hidden></button></p>
 </main>
+<dialog id="insDlg"><div class="ins-box"><p class="ins-title" id="insTitle"></p><ol class="ins-steps" id="insSteps"></ol><div class="ins-arrow" id="insArrow" aria-hidden="true">↓</div><button type="button" class="ok" id="insOk"></button></div></dialog>
 
 <script>
 {
 const T={
-  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
-  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
-  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
+  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',inst:'홈 화면에 추가',instSub:'앱처럼 한 번에 열 수 있어요',instGo:'추가 방법 보기',later:'나중에',ok:'확인',installed:'홈 화면에 추가되었습니다',
+    ios:['🍎 아이폰 (사파리)',['화면 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요','메뉴에서 <b>「공유」</b> {share} 를 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!<small>홈 화면에 「성구암송」 아이콘이 생깁니다</small>']],
+    iosChrome:['🍎 아이폰 (크롬)',['주소창 <b>오른쪽 공유 버튼</b> {share} 을 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!']],
+    and:['🤖 안드로이드 (크롬)',['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요','<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요','<b>「설치」</b>(또는 「추가」)를 누르면 끝!']],
+    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
+  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',inst:'Add to Home Screen',instSub:'Open it like an app, in one tap',instGo:'Show me how',later:'Later',ok:'OK',installed:'Added to Home Screen',
+    ios:['🍎 iPhone (Safari)',['Tap the <b>icon left of the address bar</b> {menu} at the bottom','Tap <b>“Share”</b> {share} in the menu','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
+    iosChrome:['🍎 iPhone (Chrome)',['Tap the <b>Share button</b> {share} at the right of the address bar','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
+    and:['🤖 Android (Chrome)',['Tap <b>⋮ (3 dots)</b> at the top right of Chrome','Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>','Tap <b>“Install”</b> (or “Add”). Done!']],
+    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
+  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',inst:'Agregar a inicio',instSub:'Ábralo como una app, con un toque',instGo:'Ver cómo',later:'Después',ok:'Entendido',installed:'Agregado a la pantalla de inicio',
+    ios:['🍎 iPhone (Safari)',['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo','Toque <b>«Compartir»</b> {share} en el menú','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
+    iosChrome:['🍎 iPhone (Chrome)',['Toque el <b>botón Compartir</b> {share} a la derecha de la barra','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
+    and:['🤖 Android (Chrome)',['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome','Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>','Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!']],
+    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
 };
 const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
 
@@ -184,6 +224,7 @@ function setHero(){
 }
 function renderTop(){
   const t=T[lang];
+  if(typeof renderInstall==='function')try{renderInstall()}catch(e){}
   document.documentElement.lang=lang;
   document.title=t.brand+' · '+t.church;
   document.getElementById('church').textContent=t.church;
@@ -205,7 +246,7 @@ function render(){
     '<h1 class="ref">'+esc(cur.r[L])+'</h1>'+
     '<div class="vs'+(hide[0]?' hide':'')+'">'+verses(cur,hide[0])+'</div>'+
     '<p class="hint">'+(hide[0]?esc(t.tap):'')+'</p>'+
-    '<div class="tools"><button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
+    '<div class="tools">'+sayBtn(0,'btn')+'<button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
     '<button class="btn" type="button" id="copyBtn">'+esc(t.copy)+'</button>'+
     '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button></div>';
   document.getElementById('side').innerHTML=[[-1,off?t.before:t.last],[1,off?t.after:t.next]].map(([n,lbl])=>{
@@ -213,7 +254,7 @@ function render(){
     return '<article class="sc"><div class="img" id="img'+n+'"><span>'+esc(lbl)+'</span></div><div class="body">'+
       '<div class="d">'+esc(range(s))+'</div><h3>'+esc(e.r[L])+'</h3><div class="c">'+esc(e.c[L])+'</div>'+
       '<div class="t'+(hide[n]?' hide':'')+'">'+verses(e,hide[n])+'</div>'+(hide[n]?'<p class="hint2">'+esc(t.tap)+'</p>':'')+
-      '<button class="btn2" type="button" data-hide="'+n+'" aria-pressed="'+hide[n]+'">'+esc(hide[n]?t.show:t.hide)+'</button></div></article>';
+      '<div class="row2">'+sayBtn(n,'btn2')+'<button class="btn2" type="button" data-hide="'+n+'" aria-pressed="'+hide[n]+'">'+esc(hide[n]?t.show:t.hide)+'</button></div></div></article>';
   }).join('');
   [-1,1].forEach(n=>{
     const el=document.getElementById('img'+n);
@@ -223,7 +264,81 @@ function render(){
   });
 }
 
+/* 읽어주기 — 휴대폰·컴퓨터에 들어 있는 음성(Web Speech)을 씁니다. 따로 비용이나 설치가 없습니다 */
+const TTS='speechSynthesis' in window;
+const VL={ko:'ko-KR',en:'en-US',es:'es-ES'};
+let saying=null;
+function sayBtn(n,cls){if(!TTS)return '';const on=saying===String(n);return '<button class="'+cls+'" type="button" data-say="'+n+'" aria-pressed="'+on+'">'+esc(on?T[lang].stop:T[lang].say)+'</button>'}
+function voiceFor(l){
+  const vs=speechSynthesis.getVoices();const want=VL[l].toLowerCase(),pre=l;
+  return vs.find(v=>v.lang.toLowerCase().replace('_','-')===want&&/premium|enhanced|natural|google/i.test(v.name))
+    ||vs.find(v=>v.lang.toLowerCase().replace('_','-')===want)
+    ||vs.find(v=>v.lang.toLowerCase().startsWith(pre))||null;
+}
+/* '요한복음 5:39' 를 '요한복음 5장 39절' 처럼 읽기 좋게 */
+function spokenRef(r){
+  const m=r.match(/^(.*\S)\s+(\d+):(\d+)(?:-(\d+))?$/);if(!m)return r;
+  const [,b,c,v1,v2]=m;
+  if(lang==='ko')return b+' '+c+'장 '+v1+'절'+(v2?'에서 '+v2+'절':'');
+  if(lang==='es')return b+', capítulo '+c+(v2?', versículos '+v1+' al '+v2:', versículo '+v1);
+  return b+', chapter '+c+(v2?', verses '+v1+' to '+v2:', verse '+v1);
+}
+function stopSay(){if(TTS)speechSynthesis.cancel();saying=null}
+function say(n){
+  if(!TTS)return;
+  if(saying===String(n)){stopSay();render();return}
+  speechSynthesis.cancel();
+  const e=entryFor(addDays(base(),7*Number(n)));
+  const parts=[spokenRef(e.r[LI[lang]])].concat(e.v.map(v=>v[lang]));
+  const v=voiceFor(lang);saying=String(n);
+  parts.forEach((txt,i)=>{
+    const u=new SpeechSynthesisUtterance(txt);u.lang=VL[lang];if(v)try{u.voice=v}catch(e){}u.rate=lang==='ko'?0.95:0.9;
+    if(i===parts.length-1)u.onend=u.onerror=()=>{if(saying===String(n)){saying=null;render()}};
+    speechSynthesis.speak(u);
+  });
+  render();
+}
+if(TTS){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+/* 홈 화면 바로가기 — 주보와 같은 방식 */
+const UA=navigator.userAgent||'';
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const isIOSChrome=isIOS&&/CriOS|EdgiOS|FxiOS/.test(UA);
+const isKakao=/KAKAOTALK/i.test(UA);
+const isInApp=isKakao||/FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Band\//i.test(UA);
+const isMobile=isIOS||/Android/i.test(UA);
+const ICO={menu:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="6.5" height="6.5" rx="1.2"/><path d="M13 6h8M13 9.5h8M3 14.5h18M3 19h12"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H5.5v10.5h13V10H17"/></svg>'};
+const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let deferred=null;
+function renderInstall(){
+  const t=T[lang],show=!standalone();
+  const ib=document.getElementById('instBtn');ib.hidden=!show;ib.textContent='📲 '+t.inst;
+  document.getElementById('instT').textContent=t.inst;document.getElementById('instS').textContent=t.instSub;document.getElementById('instGo').textContent=t.instGo;
+  document.getElementById('instBar').hidden=!(show&&isMobile&&!store('mv_inst_hide'));
+  document.getElementById('insOk').textContent=t.ok;
+}
+function guide(kind){
+  const [title,steps]=T[lang][kind];
+  document.getElementById('insTitle').textContent=title;
+  document.getElementById('insSteps').innerHTML=steps.map(s=>'<li>'+s.replace('{menu}','<span class="ins-ico">'+ICO.menu+'</span>').replace('{share}','<span class="ins-ico">'+ICO.share+'</span>')+'</li>').join('');
+  document.getElementById('insArrow').textContent=kind==='ios'?'↓':'↑';
+  document.getElementById('insArrow').hidden=kind==='inapp';
+  const d=document.getElementById('insDlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+function install(){
+  if(deferred){deferred.prompt();deferred.userChoice.then(()=>{deferred=null}).catch(()=>{});return}
+  if(isKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);setTimeout(()=>guide('inapp'),800);return}
+  if(isInApp){guide('inapp');return}
+  guide(isIOS?(isIOSChrome?'iosChrome':'ios'):'and');
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderInstall()});
+window.addEventListener('appinstalled',()=>{deferred=null;store('mv_inst_hide','1');renderInstall()});
+document.getElementById('instBtn').onclick=install;
+document.getElementById('instGo').onclick=install;
+document.getElementById('instX').onclick=()=>{store('mv_inst_hide','1');renderInstall()};
+document.getElementById('insOk').onclick=()=>{const d=document.getElementById('insDlg');if(d.close)d.close();else d.removeAttribute('open')};
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})}
 function go(n){
+  stopSay();
   off=n;sidePics={};heroIdx=0;
   try{history.replaceState(null,'',off?'#'+iso(base()):location.pathname+location.search)}catch(e){}
   if(!data)return;
@@ -238,7 +353,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)go(0);else if(h!==iso(base()))goDate(h)});
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-l]');
-  if(b){lang=b.dataset.l;saveLang(lang);render();return}
+  if(b){stopSay();lang=b.dataset.l;saveLang(lang);render();return}
+  const sb=ev.target.closest('[data-say]');if(sb){say(sb.dataset.say);return}
   const hb=ev.target.closest('[data-hide]');if(hb){const k=hb.dataset.hide;hide[k]=!hide[k];render();return}
   if(ev.target.closest('#photoBtn')){heroIdx=(heroIdx+1)%heroPool.length;setHero();return}
   const w=ev.target.closest('.hide .w');if(w){w.classList.add('on');return}
