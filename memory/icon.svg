@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e9b6f"/><stop offset="1" stop-color="#17664a"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<g fill="#fff">
+<path d="M256 178 C220 152 170 146 126 154 V306 C170 298 220 304 256 330 Z"/>
+<path d="M256 178 C292 152 342 146 386 154 V306 C342 298 292 304 256 330 Z" opacity=".88"/>
+</g>
+<path d="M256 182 V326" stroke="#17664a" stroke-width="6"/>
+<path d="M352 150 V214 L366 202 L380 214 V150 Z" fill="#f4c542"/>
+<text x="256" y="400" text-anchor="middle" font-family="Noto Sans CJK KR" font-weight="900" font-size="64" fill="#fff" letter-spacing="4">암송</text>
+</svg>

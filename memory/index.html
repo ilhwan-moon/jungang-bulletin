@@ -6,8 +6,8 @@
 <title>주간 성구암송 · LA 중앙교회</title>
 <meta name="description" content="LA 중앙교회 주간 성구암송 — 지난주 · 이번주 · 다음주 말씀 (한국어 · English · Español)">
 <meta name="theme-color" content="#005599">
-<link rel="icon" href="../favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -94,7 +94,7 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 .inst .tx{flex:1}.inst b{display:block;color:var(--blue);font-size:15px}.inst span{font-size:13px;color:var(--ink2)}
 .inst .go{border:0;background:var(--blue);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .inst .x{border:0;background:none;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;font-size:20px}
-.instBtn{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;margin-top:10px}
+.instBtn{border:0;background:var(--blue);color:#fff;border-radius:14px;min-height:52px;padding:0 24px;cursor:pointer;font-size:17px;font-weight:700;margin-top:14px}
 dialog{border:0;border-radius:20px;padding:0;max-width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,30,60,.3)}
 dialog::backdrop{background:rgba(10,30,60,.45)}
 .ins-box{padding:22px 20px;display:grid;gap:16px}
@@ -130,7 +130,6 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
 </section>
 
 <main>
-  <div class="inst" id="instBar" hidden><img src="../icon-192.png" alt=""><div class="tx"><b id="instT"></b><span id="instS"></span></div><button type="button" class="go" id="instGo"></button><button type="button" class="x" id="instX" aria-label="close">×</button></div>
   <div class="nav" id="nav">
     <button type="button" id="prevBtn">‹ <span id="prevL"></span></button>
     <div class="grow"><button type="button" id="todayBtn"></button><label for="pickDate"><span id="pickL" class="sr"></span><input type="date" id="pickDate"></label></div>
@@ -310,10 +309,9 @@ const ICO={menu:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="6.5" height
 const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 let deferred=null;
 function renderInstall(){
-  const t=T[lang],show=!standalone();
+  if(standalone())store('mv_installed','1');
+  const t=T[lang],show=!standalone()&&!store('mv_installed');
   const ib=document.getElementById('instBtn');ib.hidden=!show;ib.textContent='📲 '+t.inst;
-  document.getElementById('instT').textContent=t.inst;document.getElementById('instS').textContent=t.instSub;document.getElementById('instGo').textContent=t.instGo;
-  document.getElementById('instBar').hidden=!(show&&isMobile&&!store('mv_inst_hide'));
   document.getElementById('insOk').textContent=t.ok;
 }
 function guide(kind){
@@ -331,10 +329,8 @@ function install(){
   guide(isIOS?(isIOSChrome?'iosChrome':'ios'):'and');
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderInstall()});
-window.addEventListener('appinstalled',()=>{deferred=null;store('mv_inst_hide','1');renderInstall()});
+window.addEventListener('appinstalled',()=>{deferred=null;store('mv_installed','1');renderInstall()});
 document.getElementById('instBtn').onclick=install;
-document.getElementById('instGo').onclick=install;
-document.getElementById('instX').onclick=()=>{store('mv_inst_hide','1');renderInstall()};
 document.getElementById('insOk').onclick=()=>{const d=document.getElementById('insDlg');if(d.close)d.close();else d.removeAttribute('open')};
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})}
 function go(n){
