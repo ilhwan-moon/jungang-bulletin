@@ -2,6 +2,16 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "p6wLvr25TIE",
+   "title": "La sustenta y la cuida - pastor Ezra Lee",
+   "published": "2026-12-06T19:07:31+00:00"
+  },
+  {
+   "id": "cYESTq8VdqY",
+   "title": "La sustenta y la cuida - P. Ezra Lee",
+   "published": "2026-12-06T19:07:09+00:00"
+  },
+  {
    "id": "DZeOdlbKt34",
    "title": "2026 WC Winter Retreat Sermon 4 미주서부 동계수련회 말씀 4 - P. Lee Jeong Kuk 이정국 목사",
    "published": "2026-11-30T08:31:37+00:00"
@@ -142,17 +152,6 @@
    "id": "g0HNzE0JHXA",
    "title": "Dios dador de la gracia de la salvación - P. Lucas Lee",
    "published": "2026-08-31T07:42:22+00:00"
-  },
-  {
-   "id": "jI27uSP7hUg",
-   "title": "Reunid a todo Israel en Mizpa - P. Ezra Lee",
-   "published": "2026-08-24T07:39:21+00:00"
-  },
-  {
-   "id": "Wm5aNtCT1fU",
-   "title": "Cuantos pasáis por el camino - P. Jonas Kim",
-   "published": "2026-08-18T06:12:11+00:00",
-   "approx": true
   }
  ]
 }
