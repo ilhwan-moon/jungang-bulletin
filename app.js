@@ -17,7 +17,7 @@
       nav: { sermon: '말씀', memory: '암송', readings: '묵상', news: '소식', schedule: '일정', serve: '봉사', prayer: '기도' },
       none: '이번 주에는 내용이 없습니다.', noBulletin: '이번 주 소식지가 아직 올라오지 않았습니다. 토요일·주일에 자동으로 업데이트됩니다.',
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
-      offline: '인터넷 연결이 없어 저장된 소식지를 보여 드립니다.', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
+      stale: '저장해 둔 소식지입니다. 새 소식을 확인하는 중…', offline: '인터넷 연결이 없어 저장된 소식지를 보여 드립니다.', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
       fromLang: '({lang})', sundayFmt: '{date} 주일',
       location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 그날 말씀 전체를 <b>개역한글</b>로 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
@@ -37,7 +37,7 @@
       nav: { sermon: 'Message', memory: 'Memory', readings: 'Reading', news: 'News', schedule: 'Schedule', serve: 'Serve', prayer: 'Prayer' },
       none: 'Nothing this week.', noBulletin: "This week's newsletter isn't posted yet. It updates automatically on Saturday and Sunday.",
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
-      offline: "You're offline — showing the saved newsletter.", loading: 'Loading…', noName: 'No matching name.',
+      stale: 'Showing the saved newsletter. Checking for updates…', offline: "You're offline — showing the saved newsletter.", loading: 'Loading…', noName: 'No matching name.',
       fromLang: '({lang})', sundayFmt: '{date}',
       location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read all of that day’s chapters (<b>NKJV</b>) on Bible Gateway', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
@@ -57,7 +57,7 @@
       nav: { sermon: 'Mensaje', memory: 'Memorizar', readings: 'Lectura', news: 'Anuncios', schedule: 'Calendario', serve: 'Servir', prayer: 'Oración' },
       none: 'Nada esta semana.', noBulletin: 'El boletín de esta semana aún no está publicado. Se actualiza automáticamente sábado y domingo.',
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
-      offline: 'Sin conexión: se muestra el boletín guardado.', loading: 'Cargando…', noName: 'No se encontró el nombre.',
+      stale: 'Boletín guardado. Buscando novedades…', offline: 'Sin conexión: se muestra el boletín guardado.', loading: 'Cargando…', noName: 'No se encontró el nombre.',
       fromLang: '({lang})', sundayFmt: '{date}',
       location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer todos los capítulos (<b>RVR1960</b>) en Bible Gateway', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
@@ -110,6 +110,8 @@
     resp: null,
     demo: false,
     offline: false,
+    stale: false,
+    loadSeq: 0,
     practice: false,
     serveWeek: 'this',
     view: null,
@@ -214,8 +216,13 @@
     document.body.classList.add('loading');
     var cacheKey = 'bb_cache_' + (week || 'latest');
     var cached = store(cacheKey);
-    if (cached) { try { apply(JSON.parse(cached), false); } catch (e) {} }
-
+    // 저장본을 먼저 그릴 때는 새 소식을 받기 전이라는 것을 알립니다. 겹친 요청은 마지막 것만 반영합니다.
+    var seq = ++state.loadSeq, shown = false;
+    state.offline = false;
+    if (cached) {
+      var prev = state.stale;
+      try { state.stale = true; apply(JSON.parse(cached), false); shown = true; } catch (e) { state.stale = prev; }
+    }
     var req;
     if (CFG.API_URL) {
       req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now(), { redirect: 'follow' })
@@ -230,12 +237,16 @@
         });
     }
     return req.then(function (data) {
+      if (seq !== state.loadSeq) return;
       state.offline = false;
+      state.stale = false;
       store(cacheKey, JSON.stringify(data));
       apply(data, true);
     }).catch(function () {
+      if (seq !== state.loadSeq) return;
       state.offline = true;
-      if (!cached) apply({ weeks: [], bulletin: null }, true); else render();
+      state.stale = false;
+      if (!shown) apply({ weeks: [], bulletin: null }, true); else render();
     });
   }
 
@@ -423,6 +434,7 @@
     var notes = [];
     if (state.demo) notes.push(t('demo'));
     if (state.offline) notes.push(t('offline'));
+    if (state.stale) notes.push(t('stale'));
     if (!b && !document.body.classList.contains('loading')) notes.push(t('noBulletin'));
     if (ld.fallback) notes.push(fmt(t('fallback'), { lang: LANG_NAME[L], other: LANG_NAME[ld.lang] }));
     $('notice').hidden = !notes.length;
