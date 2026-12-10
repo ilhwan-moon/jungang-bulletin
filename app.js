@@ -218,9 +218,9 @@
     var cached = store(cacheKey);
     // 저장본을 먼저 그릴 때는 새 소식을 받기 전이라는 것을 알립니다. 겹친 요청은 마지막 것만 반영합니다.
     var seq = ++state.loadSeq, shown = false;
-    state.offline = false;
     if (cached) {
       var prev = state.stale;
+      state.offline = false;
       try { state.stale = true; apply(JSON.parse(cached), false); shown = true; } catch (e) { state.stale = prev; }
     }
     var req;
