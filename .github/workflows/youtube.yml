@@ -27,6 +27,9 @@ jobs:
           fetch-depth: 0
       - name: Fetch channel feed
         run: python3 scripts/fetch_videos.py videos.json
+      # 실패하면 뒤 단계(main 커밋, gh-pages 배포)가 실행되지 않는다
+      - name: 배포 전 정적 검사
+        run: python3 scripts/check.py
       - name: Commit and publish
         run: |
           if git diff --quiet -- videos.json && git ls-files --error-unmatch videos.json >/dev/null 2>&1; then
