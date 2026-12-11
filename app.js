@@ -17,7 +17,7 @@
       nav: { sermon: '말씀', memory: '암송', readings: '묵상', news: '소식', schedule: '일정', serve: '봉사', prayer: '기도' },
       none: '이번 주에는 내용이 없습니다.', noBulletin: '이번 주 소식지가 아직 올라오지 않았습니다. 토요일·주일에 자동으로 업데이트됩니다.',
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
-      stale: '저장해 둔 소식지입니다. 새 소식을 확인하는 중…', offline: '인터넷 연결이 없어 저장된 소식지를 보여 드립니다.', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
+      stale: '새 소식 확인 중…', offline: '인터넷에 연결되어 있지 않습니다.', failed: '새 소식을 불러오지 못했습니다.', previous: '아래는 이전 소식입니다: {date} 소식지', savedAt: '(저장: {time})', missed: '{date} 소식지는 불러오지 못했습니다.', savedTag: '이전 소식', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
       fromLang: '({lang})', sundayFmt: '{date} 주일',
       location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 그날 말씀 전체를 <b>개역한글</b>로 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
@@ -37,7 +37,7 @@
       nav: { sermon: 'Message', memory: 'Memory', readings: 'Reading', news: 'News', schedule: 'Schedule', serve: 'Serve', prayer: 'Prayer' },
       none: 'Nothing this week.', noBulletin: "This week's newsletter isn't posted yet. It updates automatically on Saturday and Sunday.",
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
-      stale: 'Showing the saved newsletter. Checking for updates…', offline: "You're offline — showing the saved newsletter.", loading: 'Loading…', noName: 'No matching name.',
+      stale: 'Checking for updates…', offline: "You're offline.", failed: "Couldn't load the latest news.", previous: 'Below is earlier news: newsletter for {date}', savedAt: '(saved {time})', missed: "Couldn't load the newsletter for {date}.", savedTag: 'Earlier news', loading: 'Loading…', noName: 'No matching name.',
       fromLang: '({lang})', sundayFmt: '{date}',
       location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read all of that day’s chapters (<b>NKJV</b>) on Bible Gateway', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
@@ -57,7 +57,7 @@
       nav: { sermon: 'Mensaje', memory: 'Memorizar', readings: 'Lectura', news: 'Anuncios', schedule: 'Calendario', serve: 'Servir', prayer: 'Oración' },
       none: 'Nada esta semana.', noBulletin: 'El boletín de esta semana aún no está publicado. Se actualiza automáticamente sábado y domingo.',
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
-      stale: 'Boletín guardado. Buscando novedades…', offline: 'Sin conexión: se muestra el boletín guardado.', loading: 'Cargando…', noName: 'No se encontró el nombre.',
+      stale: 'Buscando novedades…', offline: 'Sin conexión.', failed: 'No se pudieron cargar las novedades.', previous: 'Abajo hay noticias anteriores: boletín del {date}', savedAt: '(guardado: {time})', missed: 'No se pudo cargar el boletín del {date}.', savedTag: 'Anterior', loading: 'Cargando…', noName: 'No se encontró el nombre.',
       fromLang: '({lang})', sundayFmt: '{date}',
       location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer todos los capítulos (<b>RVR1960</b>) en Bible Gateway', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
@@ -109,8 +109,10 @@
     week: params.get('week') || '',
     resp: null,
     demo: false,
-    offline: false,
-    stale: false,
+    failed: false,
+    checking: false,
+    failedWeek: '',
+    wanted: '',
     loadSeq: 0,
     practice: false,
     serveWeek: 'this',
@@ -168,6 +170,9 @@
     if (lang === 'es') s = s.charAt(0).toUpperCase() + s.slice(1);
     return fmt(T[lang].sundayFmt, { date: s });
   }
+  function savedTime(ms, lang) {
+    return new Intl.DateTimeFormat({ ko: 'ko-KR', en: 'en-US', es: 'es-US' }[lang], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+  }
   /* ── 묵상 일정표 (data/reading-plan.json): 이번 주 소식지가 없을 때 사용 ── */
   function isoOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function thisSundayISO() {
@@ -182,7 +187,7 @@
   var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'] };
   // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
   function planWeek(b) {
-    if (!state.plan || !window.BibleReader) return null;
+    if (!state.plan || !window.BibleReader || (!b && state.checking)) return null;
     var sun = thisSundayISO();
     var viewingLatest = !b || !state.weeks.length || state.weeks[0] === state.week;
     if (!viewingLatest || (b && b.date >= sun)) return null;
@@ -212,20 +217,34 @@
   }
 
   /* ── 데이터 불러오기 ── */
+  var SLOW_MS = 10000; // 이 시간 안에 답이 없으면 실패로 보고 저장본을 보여 줍니다. 늦게 온 답은 그대로 반영합니다.
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function isBulletinData(d) {
+    return !!d && Array.isArray(d.weeks) && (d.bulletin === null || (typeof d.bulletin === 'object' && DATE_RE.test(d.bulletin.date)));
+  }
+  // 항상 새 소식을 먼저 받아 옵니다. 저장본은 받지 못했을 때만 씁니다. 겹친 요청은 마지막 것만 반영합니다.
   function load(week) {
-    document.body.classList.add('loading');
+    week = week || '';
     var cacheKey = 'bb_cache_' + (week || 'latest');
-    var cached = store(cacheKey);
-    // 저장본을 먼저 그릴 때는 새 소식을 받기 전이라는 것을 알립니다. 겹친 요청은 마지막 것만 반영합니다.
-    var seq = ++state.loadSeq, shown = false;
-    if (cached) {
-      var prev = state.stale;
-      state.offline = false;
-      try { state.stale = true; apply(JSON.parse(cached), false); shown = true; } catch (e) { state.stale = prev; }
+    var seq = ++state.loadSeq;
+    state.checking = true;
+    state.wanted = week;
+    if (!state.resp) document.body.classList.add('loading');
+    render();
+    function fail() {
+      if (seq !== state.loadSeq) return;
+      state.checking = false;
+      state.failed = true;
+      state.failedWeek = week;
+      var saved = null;
+      try { saved = JSON.parse(store(cacheKey)); } catch (e) {}
+      if (isBulletinData(saved) && saved.bulletin) apply(saved);
+      else if (!state.resp) apply({ weeks: [], bulletin: null }); // 저장본이 없으면 보던 화면을 그대로 둡니다
+      else { document.body.classList.remove('loading'); render(); }
     }
     var req;
     if (CFG.API_URL) {
-      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now(), { redirect: 'follow' })
+      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     } else {
       state.demo = true;
@@ -236,26 +255,29 @@
           return { church: all.church, weeks: all.weeks, lastUpdated: all.lastUpdated, lastChecked: all.lastChecked, bulletin: all.bulletins[wk] };
         });
     }
+    var timer = setTimeout(fail, SLOW_MS);
     return req.then(function (data) {
+      clearTimeout(timer);
       if (seq !== state.loadSeq) return;
-      state.offline = false;
-      state.stale = false;
-      store(cacheKey, JSON.stringify(data));
-      apply(data, true);
+      if (!isBulletinData(data)) return fail();
+      state.checking = false;
+      state.failed = false;
+      data.savedAt = Date.now();
+      apply(data);
+      // 서버는 없는 주를 물으면 최신 주를 줍니다. 다른 주를 그 주의 저장본으로 남기지 않습니다.
+      if (!week || (data.bulletin && data.bulletin.date === week)) store(cacheKey, JSON.stringify(data));
     }).catch(function () {
-      if (seq !== state.loadSeq) return;
-      state.offline = true;
-      state.stale = false;
-      if (!shown) apply({ weeks: [], bulletin: null }, true); else render();
+      clearTimeout(timer);
+      fail();
     });
   }
 
-  function apply(data, fresh) {
+  function apply(data) {
     state.resp = data;
     state.weeks = data.weeks || [];
     if (data.bulletin) state.week = data.bulletin.date;
     state.view = buildView(data);
-    if (fresh) document.body.classList.remove('loading');
+    document.body.classList.remove('loading');
     render();
   }
 
@@ -428,14 +450,19 @@
     var idx = state.weeks.indexOf(state.week);
     $('prevWeek').disabled = idx === -1 || idx >= state.weeks.length - 1;
     $('nextWeek').disabled = idx <= 0;
-    $('weekTag').textContent = b ? (b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
+    $('weekTag').textContent = b ? (state.failed ? t('savedTag') : b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
 
     // 알림
     var notes = [];
     if (state.demo) notes.push(t('demo'));
-    if (state.offline) notes.push(t('offline'));
-    if (state.stale) notes.push(t('stale'));
-    if (!b && !document.body.classList.contains('loading')) notes.push(t('noBulletin'));
+    if (state.checking) notes.push(t('stale'));
+    if (state.failed) {
+      var failNote = [t(navigator.onLine === false ? 'offline' : 'failed')];
+      if (!state.checking && DATE_RE.test(state.failedWeek) && (!b || b.date !== state.failedWeek)) failNote.push(fmt(t('missed'), { date: formatSunday(state.failedWeek, L) }));
+      if (b) failNote.push(fmt(t('previous'), { date: formatSunday(b.date, L) }) + (state.resp.savedAt ? ' ' + fmt(t('savedAt'), { time: savedTime(state.resp.savedAt, L) }) : ''));
+      notes.push(failNote.join(' '));
+    }
+    if (!b && !state.checking && !state.failed) notes.push(t('noBulletin'));
     if (ld.fallback) notes.push(fmt(t('fallback'), { lang: LANG_NAME[L], other: LANG_NAME[ld.lang] }));
     $('notice').hidden = !notes.length;
     $('notice').innerHTML = notes.map(esc).join('<br>');
@@ -859,12 +886,15 @@
   function onResume() {
     if (document.hidden) return;
     var away = Date.now() - lastResume; lastResume = Date.now();
-    checkForNewVersion().then(function (reloaded) {
-      if (reloaded) return;
-      if (!state.week || state.weeks[0] === state.week || away > 6 * 3600 * 1000) load(away > 6 * 3600 * 1000 ? '' : state.week === state.weeks[0] ? '' : state.week);
-      loadVideos();
-    });
+    // 파일 확인이 늦어져도 소식지 조회는 바로 시작합니다
+    checkForNewVersion();
+    if (state.failed) load(state.failedWeek);
+    else if (!state.week || state.weeks[0] === state.week || away > 6 * 3600 * 1000) load('');
+    loadVideos();
   }
+  // 아직 실패로 정해지기 전(끊긴 요청을 기다리는 중)에 다시 연결돼도 새로 요청합니다
+  window.addEventListener('online', function () { if (state.checking) load(state.wanted); else if (state.failed) load(state.failedWeek); });
+  window.addEventListener('offline', function () { if (state.failed) render(); });
   document.addEventListener('visibilitychange', onResume);
   window.addEventListener('pageshow', function (e) { if (e.persisted) onResume(); });
   window.addEventListener('focus', function () { if (Date.now() - lastResume > 60000) onResume(); });
