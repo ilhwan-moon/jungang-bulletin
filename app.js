@@ -815,22 +815,44 @@
     return location.origin + location.pathname;
   }
 
+  /* ── 구글 계정 (account.js): 매일 성경 앱과 같은 계정. 로그인하면 언어·글씨 크기·화면 설정을 다른 기기와 함께 씀 ── */
+  function syncAccount(patch) { if (window.ChurchAccount) window.ChurchAccount.save(patch); }
+  function mountAccount() {
+    if (!window.ChurchAccount) return;
+    window.ChurchAccount.mount($('acctSlot'), {
+      app: 'bulletin',
+      getLang: function () { return state.lang; },
+      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode() }; },
+      merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme }; },
+      apply: function (m) {
+        if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); }
+        var redraw = false;
+        if ([1, 2, 3].indexOf(Number(m.size)) >= 0 && Number(m.size) !== state.size) { state.size = Number(m.size); store('bb_size', String(state.size)); redraw = true; }
+        if (redraw) { renderStatic(); measure(); }
+        if (LANGS.indexOf(m.lang) >= 0 && m.lang !== state.lang) { state.lang = m.lang; saveLang(m.lang); render(); window.ChurchAccount.repaint(); }
+      },
+    });
+  }
+
   /* ── 이벤트 ── */
   /* ── 언어 · 글씨 크기 · 화면 설정 (위쪽 버튼과 설정 창이 함께 씀) ── */
   var FLAGS = {"ko": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><g transform=\"translate(15 10) rotate(33.7)\"><path d=\"M-5 0a5 5 0 0 1 10 0z\" fill=\"#cd2e3a\"/><path d=\"M-5 0a5 5 0 0 0 10 0z\" fill=\"#0047a0\"/><circle cx=\"-2.5\" r=\"2.5\" fill=\"#cd2e3a\"/><circle cx=\"2.5\" r=\"2.5\" fill=\"#0047a0\"/></g><g fill=\"#111\"><g transform=\"translate(6.3 4.3) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g><g transform=\"translate(23.7 15.7) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(23.7 4.3) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(6.3 15.7) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g></g></svg>", "en": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect width=\"13\" height=\"10.77\" fill=\"#3c3b6e\"/><circle cx=\"1.6\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/></svg>", "es": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#006847\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce1126\"/><circle cx=\"15\" cy=\"10\" r=\"2.7\" fill=\"#8c5a2b\"/><path d=\"M12.6 11.4q2.4 2.2 4.8 0\" fill=\"none\" stroke=\"#2e7d32\" stroke-width=\".7\"/></svg>"};
   function setLang(l) {
     state.lang = l; saveLang(l); store('bb_setup', '1');
+    syncAccount({ lang: l });
     if (goWithLang()) return;   // 카톡 등 앱 안 브라우저: 주소를 실제로 바꿔 다시 열기
     render();
   }
   function setSize(n) {
     state.size = n; store('bb_size', String(n)); store('bb_hint', '1'); store('bb_setup', '1');
+    syncAccount({ size: n });
     $('sizeHint').hidden = true;
     renderStatic(); measure();
     if (!$('setDialog').open) toast(T[state.lang].textSizeN[n - 1]);
   }
   function setTheme(m) {
     store('bb_theme', m);
+    syncAccount({ theme: m });
     try { document.cookie = 'bb_theme=' + m + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
     applyTheme(m); if ($('setDialog').open) renderSettings();
   }
@@ -1011,6 +1033,7 @@
   }
 
   if (goWithLang()) return;
+  mountAccount();
   renderStatic();
   load(state.week);
   loadVideos();
