@@ -68,6 +68,9 @@
   };
 
   // 개편(2026-12) 추가 문구
+  Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
+  Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
+  Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
   Object.assign(T.ko, { worship: '예배 안내', inDays: '{n}일 뒤', pastDay: '지난 일정', readProg: '읽을 곳', readMark: '읽음 표시', readOpen: '매일 성경에서 읽기', noReading: '이날은 읽을 곳이 없어요', events: '{n}건', hymnNo: '찬송', more: '+{n}' });
   Object.assign(T.en, { worship: 'Worship', inDays: 'In {n} days', pastDay: 'Past', readProg: 'Readings', readMark: 'Mark as read', readOpen: 'Read in Daily Bible', noReading: 'No reading for this day', events: '{n}', hymnNo: 'Hymn', more: '+{n}' });
   Object.assign(T.es, { worship: 'Culto', inDays: 'En {n} días', pastDay: 'Pasado', readProg: 'Lecturas', readMark: 'Marcar como leído', readOpen: 'Leer en Biblia Diaria', noReading: 'No hay lectura este día', events: '{n}', hymnNo: 'Himno', more: '+{n}' });
@@ -733,6 +736,7 @@
       body = '<p class="rd-none">' + esc(cur.refsTxt && !/^—$/.test(cur.refsTxt) ? cur.refsTxt : t('noReading')) + '</p>';
     }
     $('readings').innerHTML = strip + body;
+    $('bibleHome').hidden = store('bb_biblehome') === '1';
   }
 
   /* ── 암송 연습: 단어 일부를 가리고 눌러서 확인 ── */
@@ -970,6 +974,7 @@
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });
   $('serveSearch').addEventListener('input', filterServe);
+  $('bibleHome').addEventListener('click', function () { store('bb_biblehome', '1'); setTimeout(function () { $('bibleHome').hidden = true; }, 500); });
   $('serveTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-sweek]'); if (b) { state.serveWeek = b.getAttribute('data-sweek'); render(); } });
   $('readings').addEventListener('click', function (e) {
     var bt = e.target.closest('button.r-link');

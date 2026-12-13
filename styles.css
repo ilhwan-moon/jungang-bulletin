@@ -258,6 +258,13 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 @media (max-width: 360px) { .rd-grid { grid-template-columns: 1fr; } }
 html[data-size="3"] .rd-grid { grid-template-columns: 1fr; }
 
+.bible-home { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; padding: .8rem .9rem; border-radius: 18px; background: var(--primary-soft); color: var(--ink); text-decoration: none; }
+.bible-home img { flex: none; width: 44px; height: 44px; border-radius: 11px; box-shadow: var(--shadow); }
+.bh-txt { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.bh-txt b { font-weight: 700; font-size: .98rem; line-height: 1.35; }
+.bh-txt small { font-size: .84rem; color: var(--muted); line-height: 1.45; }
+.bh-go { flex: none; padding: .45rem .9rem; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: .9rem; }
+html[data-size="3"] .bible-home { flex-wrap: wrap; }
 /* ── 교회 소식 ── */
 .news-list { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: .55rem; }
 .news-list li { counter-increment: n; position: relative; padding: .8rem .9rem .8rem 3.1rem; border-radius: 16px; background: var(--surface-2); color: var(--ink); font-size: 1.02rem; line-height: 1.6; }
