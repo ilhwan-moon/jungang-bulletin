@@ -575,3 +575,15 @@ body { font-weight: 400; }
 .r-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .r-chip { padding: .3rem .75rem; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: .9rem; font-weight: 800; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
 .read-list li.today .r-chip { background: var(--primary-ink); color: var(--primary); }
+
+.sched-list li.sched-day { align-items: center; }
+.sched-dblk { flex: none; width: 3.6em; text-align: center; border-radius: 12px; padding: .35rem 0 .4rem; background: var(--accent-soft); color: var(--accent); }
+.sched-dblk small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; }
+.sched-dblk b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
+.sched-dblk span { font-size: .75rem; font-weight: 700; }
+.sched-day.today .sched-dblk { background: var(--accent); color: #fff; }
+.sched-day.past { opacity: .6; }
+.sched-evs { flex: 1; min-width: 0; display: grid; gap: .35rem; }
+.sched-dd { flex: none; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 800; background: var(--surface); color: var(--muted, inherit); border: 1px solid var(--line, #ddd); }
+.sched-dd.soon { background: var(--accent); color: #fff; border-color: transparent; }
+html[data-size="3"] .sched-list li.sched-day { flex-direction: row; }
