@@ -23,7 +23,7 @@
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
       iosTitle: '🍎 아이폰: 홈 화면에 추가하기', iosSteps: ['사파리 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요', '메뉴에서 <b>「공유」</b>를 누르세요', '목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요', '오른쪽 위 <b>「추가」</b>를 누르면 끝!'],
       andTitle: '🤖 안드로이드: 홈 화면에 추가하기', andSteps: ['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요', '<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요', '<b>「설치」</b>(또는 「추가」)를 누르면 끝!'],
-      inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'], watchVideo: '주일말씀 영상 보기', watchLive: '지금 라이브로 보기', ytChannel: '교회 유튜브 채널 보기', ytOpen: '누르면 유튜브로 연결됩니다', monthlyServe: '이달의 봉사', thisWeekServe: '이번 주', nextWeekServe: '다음 주', today: '오늘',
+      inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'], watchVideo: '주일말씀 영상 보기', watchLive: '지금 라이브로 보기', ytChannel: '교회 유튜브 채널 보기', ytOpen: '누르면 유튜브로 연결됩니다', monthlyServe: '이달의 봉사', thisWeekServe: '이번 주', nextWeekServe: '다음 주', today: '오늘', tomorrow: '내일',
     },
     en: {
       bulletin: 'Sunday Mobile Newsletter', textSize: 'Text size', settings: 'Language & text size', setTitle: 'Settings', welcome: 'Welcome! Choose your language and text size.', langLbl: 'Language', screenLbl: 'Display', done: 'Done', themeShort: { auto: 'Auto', light: 'Light', dark: 'Dark' }, sizeHint: 'Text too small? Tap a bigger “A” at the top right.', ok: 'Got it', themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }, textSizeN: ['Normal text', 'Large text', 'Extra large'],
@@ -43,7 +43,7 @@
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
       iosTitle: '🍎 iPhone: Add to Home Screen', iosSteps: ['Tap the <b>icon on the left of the address bar</b> {menu} at the bottom of Safari', 'Tap <b>“Share”</b> in the menu', 'Scroll up and tap <b>“Add to Home Screen”</b>', 'Tap <b>“Add”</b> at the top right. Done!'],
       andTitle: '🤖 Android: Add to Home Screen', andSteps: ['Tap <b>⋮ (3 dots)</b> at the top right of Chrome', 'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>', 'Tap <b>“Install”</b> (or “Add”). Done!'],
-      inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'], watchVideo: 'Watch the sermon', watchLive: 'Watch live now', ytChannel: 'Church YouTube channel', ytOpen: 'Opens in YouTube', monthlyServe: 'This month', thisWeekServe: 'This week', nextWeekServe: 'Next week', today: 'Today',
+      inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'], watchVideo: 'Watch the sermon', watchLive: 'Watch live now', ytChannel: 'Church YouTube channel', ytOpen: 'Opens in YouTube', monthlyServe: 'This month', thisWeekServe: 'This week', nextWeekServe: 'Next week', today: 'Today', tomorrow: 'Tomorrow',
     },
     es: {
       bulletin: 'Boletín Dominical Móvil', textSize: 'Tamaño de letra', settings: 'Idioma y letra', setTitle: 'Ajustes', welcome: '¡Bienvenido! Elija su idioma y tamaño de letra.', langLbl: 'Idioma', screenLbl: 'Pantalla', done: 'Listo', themeShort: { auto: 'Auto', light: 'Claro', dark: 'Oscuro' }, sizeHint: '¿Letra pequeña? Toque una “A” más grande arriba a la derecha.', ok: 'Entendido', themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' }, textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'],
@@ -63,7 +63,7 @@
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
       iosTitle: '🍎 iPhone: Agregar a inicio', iosSteps: ['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo en Safari', 'Toque <b>«Compartir»</b> en el menú', 'Deslice y toque <b>«Agregar a inicio»</b>', 'Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!'],
       andTitle: '🤖 Android: Agregar a inicio', andSteps: ['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome', 'Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>', 'Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!'],
-      inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'], watchVideo: 'Ver el sermón', watchLive: 'Ver en vivo ahora', ytChannel: 'Canal de YouTube de la iglesia', ytOpen: 'Se abre en YouTube', monthlyServe: 'Este mes', thisWeekServe: 'Esta semana', nextWeekServe: 'Próxima semana', today: 'Hoy',
+      inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'], watchVideo: 'Ver el sermón', watchLive: 'Ver en vivo ahora', ytChannel: 'Canal de YouTube de la iglesia', ytOpen: 'Se abre en YouTube', monthlyServe: 'Este mes', thisWeekServe: 'Esta semana', nextWeekServe: 'Próxima semana', today: 'Hoy', tomorrow: 'Mañana',
     },
   };
 
@@ -572,11 +572,13 @@
 
     // 소식 / 일정 / 봉사 / 기도
     list('news', 'announcements', 'sec-news', function (s) { return '<li>' + linkify(esc(s)) + '</li>'; });
-    list('schedule', 'schedule', 'sec-schedule', function (s) {
-      var p = split(s);
-      return p.length > 1 ? '<li><span class="sched-when">' + esc(p[0]) + '</span><span class="sched-what">' + esc(p.slice(1).join(' · ')) + '</span></li>'
-        : '<li><span class="sched-what">' + esc(s) + '</span></li>';
-    });
+    list('schedule', 'schedule', 'sec-schedule', function (g) {
+      if (!g.iso) return '<li><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
+      var dd = daysUntil(g.iso), badge = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : dd > 1 ? 'D-' + dd : '';
+      return '<li class="sched-day' + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + '"><div class="sched-dblk"><small>' + g.mo + (state.lang === 'ko' ? '월' : '') + '</small><b>' + g.da + '</b><span>' + esc(g.wd) + '</span></div>' +
+        '<div class="sched-evs">' + g.rows.map(function (r) { return '<div class="sched-ev"><span class="sched-what">' + esc(r.what) + '</span></div>'; }).join('') + '</div>' +
+        (badge ? '<span class="sched-dd' + (dd <= 7 ? ' soon' : '') + '">' + esc(badge) + '</span>' : '') + '</li>';
+    }, scheduleGroups(b, field('schedule').v || []), true);
     var mt2 = field('meetings');
     $('meetingsBlock').hidden = !has(mt2.v);
     $('meetings').innerHTML = (mt2.v || []).map(function (s) {
@@ -611,14 +613,34 @@
     measure();
   }
 
-  function list(elId, key, secId, tpl, items) {
-    var f = items ? { v: items, from: null } : field(key);
+  function list(elId, key, secId, tpl, items, keepFrom) {
+    var f = items ? { v: items, from: keepFrom ? field(key).from : null } : field(key);
     var items = f.v || [];
     $(secId).hidden = !items.length;
     $(elId).innerHTML = items.map(tpl).join('');
     var h = $(secId).querySelector('.eyebrow');
     var old = h.querySelector('.from'); if (old) old.remove();
     if (f.from && f.from !== state.lang) h.insertAdjacentHTML('beforeend', fromTag(f.from));
+  }
+
+  // 일정 줄('11/11(수) | 수요기도회 …')에서 날짜를 읽어 같은 날끼리 묶음 (날짜를 못 읽으면 한 줄씩 그대로)
+  function localISO(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function daysUntil(iso) { var n = new Date(); return Math.round((new Date(iso + 'T00:00') - new Date(localISO(n) + 'T00:00')) / 864e5); }
+  function scheduleGroups(b, lines) {
+    var base = (b && b.date && /^\d{4}-\d{2}-\d{2}/.test(b.date)) ? new Date(b.date.slice(0, 10) + 'T00:00') : new Date();
+    var groups = [], WD = DAYS[state.lang] || DAYS.ko;
+    lines.forEach(function (line) {
+      var p = split(line), head = p.length > 1 ? p[0] : '', what = p.length > 1 ? p.slice(1).join(' · ') : String(line);
+      var m = head.match(/(\d{1,2})\s*[\/.월]\s*(\d{1,2})/);
+      var mo = m && +m[1], da = m && +m[2], y = base.getFullYear();
+      if (!m || mo < 1 || mo > 12 || da < 1 || da > 31) { groups.push({ iso: '', rows: [{ what: String(line) }] }); return; }
+      if (mo < base.getMonth() + 1 - 6) y++; else if (mo > base.getMonth() + 1 + 6) y--;
+      var iso = y + '-' + String(mo).padStart(2, '0') + '-' + String(da).padStart(2, '0');
+      var g = groups[groups.length - 1];
+      if (g && g.iso === iso) g.rows.push({ what: what });
+      else groups.push({ iso: iso, mo: mo, da: da, wd: WD[new Date(iso + 'T00:00').getDay()], rows: [{ what: what }] });
+    });
+    return groups;
   }
 
   function linkify(s) {
