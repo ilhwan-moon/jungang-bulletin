@@ -101,6 +101,14 @@
     return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(q) + '&version=' + (VERSION[lang] || 'NKJV');
   }
 
+  /* 매일 성경 앱 바로가기: 첫 장(절)으로 열림. 앱의 book은 0부터 시작하는 책 번호(이 표와 같은 순서) */
+  var APP_URL = 'https://ilhwan-moon.github.io/bible/';
+  function appUrl(refs) {
+    var r = refs && refs[0];
+    if (!r || !(r.book >= 0 && r.book < BOOKS.length)) return APP_URL;
+    return APP_URL + '?book=' + r.book + '&chapter=' + r.c1 + (r.v1 ? '&verse=' + r.v1 : '');
+  }
+
   /* 개역한글 본문 불러오기 */
   var cache = {};
   function loadBook(i) {
@@ -129,7 +137,7 @@
     }));
   }
 
-  var api = { parse: parse, label: label, gatewayUrl: gatewayUrl, loadKorean: loadKorean, VERSION: VERSION, BOOKS: BOOKS };
+  var api = { parse: parse, label: label, gatewayUrl: gatewayUrl, appUrl: appUrl, loadKorean: loadKorean, VERSION: VERSION, BOOKS: BOOKS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BibleReader = api;
 })(typeof window !== 'undefined' ? window : this);
