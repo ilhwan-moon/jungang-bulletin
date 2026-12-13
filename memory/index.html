@@ -48,7 +48,7 @@ a{color:var(--blue)}
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0a6fb8,#22b2e9)}
 .hero .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease,transform 12s ease;transform:scale(1.06)}
 .hero .ph.on{opacity:1;transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,80,.18) 0%,rgba(0,45,90,.42) 45%,rgba(0,40,85,.78) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,30,.22) 0%,rgba(10,16,30,.45) 45%,rgba(10,16,30,.80) 100%)}
 .hero-in{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:clamp(40px,7vw,84px) max(4vw,16px) clamp(34px,5vw,56px);min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end}
 .tag{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
 .pill{background:#fff;color:var(--blue);font-weight:700;padding:4px 14px;border-radius:999px}
@@ -80,6 +80,7 @@ main{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 40px}
 .sc .img{height:132px;background:linear-gradient(135deg,#0a6fb8,#22b2e9) center/cover;position:relative}
 .sc .img span{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--blue);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
 .sc .body{padding:16px 20px 18px}
+.sc .lbl{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px;margin-bottom:8px}
 .sc .d{font-size:13px;color:var(--muted)}
 .sc h3{font-family:var(--serif);margin:4px 0 2px;font-size:22px;font-weight:700;color:var(--blue)}
 .sc .c{font-size:13px;color:var(--ink2)}
@@ -179,9 +180,11 @@ const P={
 };
 /* 말씀 주제 → 어울리는 풍경 */
 const THEME={'성경':['forest','river'],'하나님':['mountain','stars','sky'],'그리스도':['sky','sea'],'인생':['hills','forest'],'영혼':['lake','stars'],'죄':['sea','mountain'],'심판':['mountain','sea'],'율법':['mountain'],'속죄':['sky','sea'],'의':['sky','hills'],'구원':['sea','sky'],'영생':['stars','sky'],'소망':['sky','hills'],'평안':['lake','hills'],'성령':['river','forest'],'성결':['mountain','lake'],'기도':['forest','lake'],'교제':['hills','lake'],'순종':['river','hills'],'재림':['sky','mountain']};
-const url=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&q=75';
+/* 2026-12: 사진 대신 직접 그린 배경(../img/bg, 저작권 표시 필요 없음)을 랜덤으로 씁니다 */
+const BG=['dawn','forest','sea','stars','field','hills','lake','dunes'];
+const url=id=>'../img/bg/'+id+'.svg';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function poolFor(cat){const out=[];(THEME[cat]||['sky']).forEach(k=>shuffle(P[k]).forEach(id=>{if(!out.includes(id))out.push(id)}));return shuffle(out.slice(0,6)).concat(out.slice(6))}
+function poolFor(){return shuffle(BG)}
 /* 사진이 안 열리면 다음 사진으로, 모두 안 되면 파란 그라데이션 그대로 */
 function loadFirst(ids,w,cb){let i=0;const next=()=>{if(i>=ids.length)return;const u=url(ids[i++],w);const im=new Image();im.onload=()=>cb(u);im.onerror=next;im.src=u};next()}
 
@@ -236,7 +239,7 @@ function renderTop(){
   document.getElementById('church').textContent=t.church;
   document.getElementById('brand').textContent=t.brand;
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
-  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a href="../">'+esc(t.home)+'</a> · '+esc(t.credit)+': <a href="https://unsplash.com" rel="noopener">Unsplash</a>';
+  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a href="../">'+esc(t.home)+'</a>';
 }
 let sidePics={};
 function render(){
@@ -258,17 +261,11 @@ function render(){
     '<button class="btn memo" type="button" id="memoBtn" aria-pressed="'+!!done[iso(sun)]+'">'+esc(done[iso(sun)]?t.memoDone:t.memo)+'</button></div>';
   document.getElementById('side').innerHTML=[[-1,off?t.before:t.last],[1,off?t.after:t.next]].map(([n,lbl])=>{
     const s=addDays(sun,7*n),e=entryFor(s);
-    return '<article class="sc"><div class="img" id="img'+n+'"><span>'+esc(lbl)+'</span></div><div class="body">'+
+    return '<article class="sc"><div class="body"><span class="lbl">'+esc(lbl)+'</span>'+
       '<div class="d">'+esc(range(s))+'</div><h3>'+esc(e.r[L])+'</h3><div class="c">'+esc(e.c[L])+'</div>'+
       '<div class="t'+(hide[n]?' hide':'')+'">'+verses(e,hide[n])+'</div>'+(hide[n]?'<p class="hint2">'+esc(t.tap)+'</p>':'')+
       '<div class="row2">'+sayBtn(n,'btn2')+'<button class="btn2" type="button" data-hide="'+n+'" aria-pressed="'+hide[n]+'">'+esc(hide[n]?t.show:t.hide)+'</button></div></div></article>';
   }).join('');
-  [-1,1].forEach(n=>{
-    const el=document.getElementById('img'+n);
-    if(sidePics[n]){el.style.backgroundImage='url("'+sidePics[n]+'")';return}
-    const e=entryFor(addDays(sun,7*n));
-    loadFirst(poolFor(e.c[0]).filter(id=>id!==heroPool[heroIdx]),800,u=>{sidePics[n]=u;const x=document.getElementById('img'+n);if(x)x.style.backgroundImage='url("'+u+'")'});
-  });
 }
 
 /* 읽어주기 — 휴대폰·컴퓨터에 들어 있는 음성(Web Speech)을 씁니다. 따로 비용이나 설치가 없습니다 */
