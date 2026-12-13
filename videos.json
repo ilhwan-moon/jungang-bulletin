@@ -2,6 +2,11 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "WDR03qVAdMI",
+   "title": "Cuando mi fe crece - P.  Jacob Jeong",
+   "published": "2026-12-13T18:14:29+00:00"
+  },
+  {
    "id": "p6wLvr25TIE",
    "title": "La sustenta y la cuida - pastor Ezra Lee",
    "published": "2026-12-07T09:27:33+00:00"
@@ -147,11 +152,6 @@
    "id": "1-M5BNm0SIE",
    "title": "Ha Hecho Cosas Magníficas  - P. Ezra Lee",
    "published": "2026-09-07T07:50:57+00:00"
-  },
-  {
-   "id": "g0HNzE0JHXA",
-   "title": "Dios dador de la gracia de la salvación - P. Lucas Lee",
-   "published": "2026-08-31T07:42:22+00:00"
   }
  ]
 }
