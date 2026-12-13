@@ -19,7 +19,7 @@
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
       stale: '새 소식 확인 중…', offline: '인터넷에 연결되어 있지 않습니다.', failed: '새 소식을 불러오지 못했습니다.', previous: '아래는 이전 소식입니다: {date} 소식지', savedAt: '(저장: {time})', missed: '{date} 소식지는 불러오지 못했습니다.', savedTag: '이전 소식', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
       fromLang: '({lang})', sundayFmt: '{date} 주일',
-      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryApp: '성구암송 앱에서 보기', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 <b>매일 성경</b> 앱에서 그날 말씀을 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
+      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryApp: '성구암송 앱에서 보기', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '장을 누르면 <b>매일 성경</b> 앱에서 바로 읽고, 동그라미로 읽음 표시를 해요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
       iosTitle: '🍎 아이폰: 홈 화면에 추가하기', iosSteps: ['사파리 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요', '메뉴에서 <b>「공유」</b>를 누르세요', '목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요', '오른쪽 위 <b>「추가」</b>를 누르면 끝!'],
       andTitle: '🤖 안드로이드: 홈 화면에 추가하기', andSteps: ['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요', '<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요', '<b>「설치」</b>(또는 「추가」)를 누르면 끝!'],
@@ -39,7 +39,7 @@
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
       stale: 'Checking for updates…', offline: "You're offline.", failed: "Couldn't load the latest news.", previous: 'Below is earlier news: newsletter for {date}', savedAt: '(saved {time})', missed: "Couldn't load the newsletter for {date}.", savedTag: 'Earlier news', loading: 'Loading…', noName: 'No matching name.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryApp: 'Open in Memory Verse app', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read that day’s chapters in the <b>Daily Bible</b> app', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
+      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryApp: 'Open in Memory Verse app', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a chapter to read it in the <b>Daily Bible</b> app, and the circle to mark it read', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
       iosTitle: '🍎 iPhone: Add to Home Screen', iosSteps: ['Tap the <b>icon on the left of the address bar</b> {menu} at the bottom of Safari', 'Tap <b>“Share”</b> in the menu', 'Scroll up and tap <b>“Add to Home Screen”</b>', 'Tap <b>“Add”</b> at the top right. Done!'],
       andTitle: '🤖 Android: Add to Home Screen', andSteps: ['Tap <b>⋮ (3 dots)</b> at the top right of Chrome', 'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>', 'Tap <b>“Install”</b> (or “Add”). Done!'],
@@ -59,13 +59,18 @@
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
       stale: 'Buscando novedades…', offline: 'Sin conexión.', failed: 'No se pudieron cargar las novedades.', previous: 'Abajo hay noticias anteriores: boletín del {date}', savedAt: '(guardado: {time})', missed: 'No se pudo cargar el boletín del {date}.', savedTag: 'Anterior', loading: 'Cargando…', noName: 'No se encontró el nombre.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryApp: 'Abrir en la app de memorización', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer los capítulos en la app <b>Biblia diaria</b>', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
+      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryApp: 'Abrir en la app de memorización', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un capítulo para leerlo en la app <b>Biblia diaria</b> y el círculo para marcarlo', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
       iosTitle: '🍎 iPhone: Agregar a inicio', iosSteps: ['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo en Safari', 'Toque <b>«Compartir»</b> en el menú', 'Deslice y toque <b>«Agregar a inicio»</b>', 'Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!'],
       andTitle: '🤖 Android: Agregar a inicio', andSteps: ['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome', 'Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>', 'Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!'],
       inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'], watchVideo: 'Ver el sermón', watchLive: 'Ver en vivo ahora', ytChannel: 'Canal de YouTube de la iglesia', ytOpen: 'Se abre en YouTube', monthlyServe: 'Este mes', thisWeekServe: 'Esta semana', nextWeekServe: 'Próxima semana', today: 'Hoy', tomorrow: 'Mañana',
     },
   };
+
+  // 개편(2026-12) 추가 문구
+  Object.assign(T.ko, { worship: '예배 안내', inDays: '{n}일 뒤', pastDay: '지난 일정', readProg: '읽을 곳', readMark: '읽음 표시', readOpen: '매일 성경에서 읽기', noReading: '이날은 읽을 곳이 없어요', events: '{n}건', hymnNo: '찬송', more: '+{n}' });
+  Object.assign(T.en, { worship: 'Worship', inDays: 'In {n} days', pastDay: 'Past', readProg: 'Readings', readMark: 'Mark as read', readOpen: 'Read in Daily Bible', noReading: 'No reading for this day', events: '{n}', hymnNo: 'Hymn', more: '+{n}' });
+  Object.assign(T.es, { worship: 'Culto', inDays: 'En {n} días', pastDay: 'Pasado', readProg: 'Lecturas', readMark: 'Marcar como leído', readOpen: 'Leer en Biblia Diaria', noReading: 'No hay lectura este día', events: '{n}', hymnNo: 'Himno', more: '+{n}' });
 
   var ICONS = {
     bible: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/><path d="M12 7v6M9.5 9.5h5"/></svg>',
@@ -187,6 +192,18 @@
   }
   // 암송 말씀 위 자연 사진 (Unsplash License, 출처는 docs/photo-credits.md). 주마다 다른 사진, 못 받으면 숨김
   var NATURE = ['1506905925346-21bda4d32df4', '1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1501785888041-af3ef285b470', '1433086966358-54859d0ed716', '1470252649378-9c29740c9fa8', '1472214103451-9374bd1c798e', '1507525428034-b723cf961d3e', '1519681393784-d120267933ba'];
+  function photoUrl(id, w) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=70'; }
+  // 사진을 다 받은 뒤에만 배경으로 (못 받으면 색 배경 그대로)
+  function setPhoto(el, id, w) {
+    if (!el || el.getAttribute('data-id') === id) return;
+    el.setAttribute('data-id', id);
+    var u = photoUrl(id, w), im = new Image();
+    im.onload = function () { if (el.getAttribute('data-id') === id) { el.style.backgroundImage = 'url("' + u + '")'; el.classList.add('on'); } };
+    im.src = u;
+  }
+  var FOREST = ['1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1447752875215-b2761acb3c5d'];
+  function weekNo(iso) { return iso ? Math.floor(Date.parse(iso + 'T00:00:00Z') / 6048e5) : 0; }
+  function pick(list, n) { return list[((n % list.length) + list.length) % list.length]; }
   var photoFor = null;
   function showPhoto(iso) {
     var el = $('memPhoto'); if (!el) return;
@@ -360,7 +377,7 @@
   function applyTheme(m) {
     if (m === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m);
     var dark = m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', dark ? '#08294a' : '#005599');
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', dark ? '#17130F' : '#F9F5EF');
     $('themeIco').innerHTML = ICONS[m === 'light' ? 'sun' : m === 'dark' ? 'moon' : 'auto'];
     $('themeLabel').textContent = T[state.lang].themeN[m];
     $('themeBtn').setAttribute('title', T[state.lang].themeN[m]);
@@ -475,6 +492,10 @@
     var idx = state.weeks.indexOf(state.week);
     $('prevWeek').disabled = idx === -1 || idx >= state.weeks.length - 1;
     $('nextWeek').disabled = idx <= 0;
+    $('bannerTitle').textContent = b ? formatSunday(b.date, L) : '';
+    $('bannerSub').textContent = t('bulletin');
+    setPhoto($('bannerPhoto'), '1464822759023-fed622ff2c3b', 1400);
+    setPhoto($('heroPhoto'), pick(FOREST, weekNo(b && b.date)), 1000);
     $('weekTag').textContent = b ? (state.failed ? t('savedTag') : b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
 
     // 알림
@@ -505,9 +526,11 @@
     $('fellowship').innerHTML = esc(fel.v) + fromTag(fel.from);
     $('fellowshipRow').hidden = !has(fel.v);
     $('timesBlock').hidden = !has(tm.v);
+    $('sec-worship').hidden = !has(tm.v) && !has(fel.v) && !has(field('hymns').v) && !has(field('worshipOrder').v);
     $('serviceTimes').innerHTML = (tm.v || []).map(function (x) {
       var p = String(x).split(/\s+:\s+/);
-      return '<li><span class="t-k">' + esc(p[0]) + '</span><span class="t-v">' + esc(p.slice(1).join(' : ')) + '</span></li>';
+      var tv = p.slice(1).join(' : ').replace(/\s*(AM|PM)$/i, ' $1');
+      return '<li><span class="t-v">' + esc(tv || p[0]) + '</span><span class="t-k">' + esc(tv ? p[0] : '') + '</span></li>';
     }).join('');
     renderVideo(b);
     $('scriptureText').hidden = !has(scrText.v);
@@ -520,7 +543,7 @@
       var m = String(h).match(/^(?:새\s*)?(?:찬송가?|찬양|hymn(?:al)?|himnario|himno|no\.?|#)?\s*(?:no\.?|#)?\s*(\d{1,4})\s*(장|번)?\s*[.:\-–]?\s*(.*)$/i);
       if (m) {
         var num = L === 'ko' || m[2] ? m[1] + (m[2] || '장') : '#' + m[1];
-        return '<li><span class="hymn-num">' + esc(num) + '</span><span>' + esc(m[3] || '') + '</span></li>';
+        return '<li><span class="hymn-num"><small>' + esc(t('hymnNo')) + '</small>' + esc(num) + '</span><span class="hymn-t">' + esc(m[3] || '') + '</span></li>';
       }
       return '<li><span>' + esc(h) + '</span></li>';
     }).join('');
@@ -567,34 +590,26 @@
     var weekStart = pw ? new Date(pw.start + 'T00:00:00') : b ? new Date(b.date + 'T00:00:00') : null;
     var diff = weekStart ? Math.floor((new Date(laNow.getFullYear(), laNow.getMonth(), laNow.getDate()) - weekStart) / 86400000) : -1;
     var inWeek = diff >= 0 && diff < 7;
-    list('readings', 'readings', 'sec-readings', function (s, i) {
-      var p = split(s);
-      var cur = inWeek && i === todayIdx;
-      var refsTxt = p.slice(1).join(' ');
-      var refs = window.BibleReader ? BibleReader.parse(refsTxt) : [];
-      var inner = '<span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-txt">' + esc(refsTxt) + '</span>';
-      if (!refs.length) return '<li' + (cur ? ' class="today"' : '') + '>' + inner + '</li>';
-      var go = '<span class="r-go">' + esc(t('readBtn')) + ' ↗</span>';
-      if (refs.length > 1) {
-        // 앱은 한 장씩 열리므로 하루 범위가 여러 장이면 장마다 링크
-        return '<li' + (cur ? ' class="today"' : '') + '><div class="r-multi"><span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-chips">' +
-          refs.map(function (r) { return '<a class="r-chip" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener">' + esc(BibleReader.label(r, state.lang)) + ' ↗</a>'; }).join('') + '</span></div></li>';
-      }
-      return '<li' + (cur ? ' class="today"' : '') + '><a class="r-link" href="' + esc(BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + inner + go + '</a></li>';
-    }, pw ? pw.items : null);
+    renderReadings(pw ? pw.items : (field('readings').v || []), weekStart, inWeek ? todayIdx : -1, pw ? null : field('readings').from);
     $('readHint').innerHTML = (pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
       ((pw || has(field('readings').v)) && window.BibleReader ? t('readHint') : '');
 
 
     // 소식 / 일정 / 봉사 / 기도
     list('news', 'announcements', 'sec-news', function (s) { return '<li>' + linkify(esc(s)) + '</li>'; });
+    var groups = scheduleGroups(b, field('schedule').v || []);
     list('schedule', 'schedule', 'sec-schedule', function (g) {
-      if (!g.iso) return '<li><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
-      var dd = daysUntil(g.iso), badge = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : dd > 1 ? 'D-' + dd : '';
-      return '<li class="sched-day' + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + '"><div class="sched-dblk"><small>' + g.mo + (state.lang === 'ko' ? '월' : '') + '</small><b>' + g.da + '</b><span>' + esc(g.wd) + '</span></div>' +
-        '<div class="sched-evs">' + g.rows.map(function (r) { return '<div class="sched-ev"><span class="sched-what">' + esc(r.what) + '</span></div>'; }).join('') + '</div>' +
-        (badge ? '<span class="sched-dd' + (dd <= 7 ? ' soon' : '') + '">' + esc(badge) + '</span>' : '') + '</li>';
-    }, scheduleGroups(b, field('schedule').v || []), true);
+      if (!g.iso) return '<li class="sched-free"><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
+      var dd = daysUntil(g.iso);
+      var rel = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : dd > 1 ? fmt(t('inDays'), { n: dd }) : t('pastDay');
+      var dlabel = state.lang === 'ko' ? g.mo + '월 ' + g.da + '일 ' + g.wd + '요일' : new Date(g.iso + 'T00:00').toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      return '<li class="sched-day' + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + '"><div class="sd-head"><b>' + esc(rel) + '</b><span>' + esc(dlabel) + '</span><em>' + esc(fmt(t('events'), { n: g.rows.length })) + '</em></div>' +
+        g.rows.map(function (r) {
+          var m = String(r.what).match(/^((?:오전|오후)\s*\d{1,2}(?::\d{2})?\s*시?|\d{1,2}(?::\d{2})?\s*(?:AM|PM|am|pm|a\.m\.|p\.m\.)|\d{1,2}:\d{2})\s*·\s*(.+)$/);
+          return '<div class="sd-ev' + (m ? '' : ' nt') + '"><span class="sd-time">' + esc(m ? m[1] : '') + '</span><span class="sd-what">' + esc(m ? m[2] : r.what) + '</span></div>';
+        }).join('') + '</li>';
+    }, groups, true);
+    renderMiniCal(b, groups);
     var mt2 = field('meetings');
     $('meetingsBlock').hidden = !has(mt2.v);
     $('meetings').innerHTML = (mt2.v || []).map(function (s) {
@@ -663,9 +678,70 @@
     return groups;
   }
 
+  /* ── 일정 위 2주 달력: 소식지 주일부터 2주, 일정 있는 날 점 ── */
+  function renderMiniCal(b, groups) {
+    var el = $('miniCal');
+    var dated = groups.filter(function (g) { return g.iso; });
+    if (!dated.length || !b || !DATE_RE.test(String(b.date).slice(0, 10))) { el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
+    var start = new Date(String(b.date).slice(0, 10) + 'T00:00'); start.setDate(start.getDate() - start.getDay());
+    var has = {}; dated.forEach(function (g) { has[g.iso] = (has[g.iso] || 0) + g.rows.length; });
+    var todayISO = localISO(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })));
+    var WD = DAYS[state.lang] || DAYS.ko;
+    var head = state.lang === 'ko' ? start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월' : start.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long', year: 'numeric' });
+    var cells = '';
+    for (var i = 0; i < 14; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + i);
+      var iso = localISO(d);
+      cells += '<span class="mc-d' + (iso === todayISO ? ' today' : '') + (iso < todayISO ? ' past' : '') + (d.getDay() === 0 ? ' sun' : '') + '">' + d.getDate() + (has[iso] ? '<i></i>' : '') + '</span>';
+    }
+    el.innerHTML = '<div class="mc-head"><b>' + esc(head) + '</b></div><div class="mc-grid">' + WD.map(function (w, i) { return '<span class="mc-w' + (i === 0 ? ' sun' : '') + '">' + esc(w) + '</span>'; }).join('') + cells + '</div>';
+  }
+
   function linkify(s) {
     return s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
       .replace(/(\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/g, function (m) { return '<a href="tel:' + m.replace(/\D/g, '') + '">' + m + '</a>'; });
+  }
+
+  /* ── 이번 주 읽을 곳 (매일 성경 앱 「이번 주 읽을 곳」과 같은 모양): 요일 → 장 타일, 읽음 표시는 이 기기에 저장 ── */
+  function readStore() { try { return JSON.parse(store('bb_read') || '{}') || {}; } catch (e) { return {}; } }
+  function renderReadings(items, weekStart, todayIdx, from) {
+    $('sec-readings').hidden = !items.length;
+    var h = $('sec-readings').querySelector('.eyebrow'), old = h.querySelector('.from'); if (old) old.remove();
+    if (from && from !== state.lang) h.insertAdjacentHTML('beforeend', fromTag(from));
+    if (!items.length) { $('readings').innerHTML = ''; return; }
+    if (state.readDay == null || state.readDay >= items.length) state.readDay = todayIdx >= 0 && todayIdx < items.length ? todayIdx : 0;
+    var done = readStore();
+    var days = items.map(function (s, i) {
+      var p = split(s), d = null;
+      if (weekStart) { d = new Date(weekStart); d.setDate(weekStart.getDate() + i); }
+      var refsTxt = p.slice(1).join(' ');
+      var refs = window.BibleReader ? BibleReader.parse(refsTxt) : [];
+      var key = (d ? isoOf(d) : 'w' + i);
+      return { label: p[0], date: d, refsTxt: refsTxt, refs: refs, key: key };
+    });
+    var cur = days[state.readDay];
+    var strip = '<div class="days" role="tablist">' + days.map(function (d, i) {
+      var n = d.refs.length, got = d.refs.filter(function (r) { return done[d.key + '|' + BibleReader.label(r, 'ko')]; }).length;
+      return '<button type="button" class="day' + (i === todayIdx ? ' now' : '') + (n && got === n ? ' full' : '') + '" data-rday="' + i + '" role="tab" aria-selected="' + (i === state.readDay) + '"><span>' + esc(d.label) + '</span><i>' + (d.date ? d.date.getDate() : '') + '</i></button>';
+    }).join('') + '</div>';
+    var body;
+    if (cur.refs.length) {
+      var got = 0;
+      var tiles = cur.refs.map(function (r) {
+        var lb = BibleReader.label(r, state.lang), id = cur.key + '|' + BibleReader.label(r, 'ko'), on = !!done[id];
+        if (on) got++;
+        var m = lb.match(/^(.*?)\s*(\d[\d\s:\-–,]*\S*)$/) || [null, lb, ''];
+        return '<div class="rd-tile' + (on ? ' on' : '') + '"><a class="rd-go" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener" title="' + esc(t('readOpen')) + '"><small>' + esc(m[1]) + '</small><b>' + esc(m[2] || '') + '</b></a>' +
+          '<button type="button" class="chk" data-rchk="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc(lb + ' ' + t('readMark')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+      }).join('');
+      var pct = Math.round(got * 100 / cur.refs.length);
+      body = '<div class="rd-prog"><div class="rd-prog-top"><span>' + esc((state.readDay === todayIdx ? t('today') + ' ' : cur.label + ' · ') + t('readProg')) + '</span><b>' + got + '/' + cur.refs.length + '</b></div><div class="rd-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="rd-grid">' + tiles + '</div>';
+    } else {
+      body = '<p class="rd-none">' + esc(cur.refsTxt && !/^—$/.test(cur.refsTxt) ? cur.refsTxt : t('noReading')) + '</p>';
+    }
+    $('readings').innerHTML = strip + body;
   }
 
   /* ── 암송 연습: 단어 일부를 가리고 눌러서 확인 ── */
@@ -749,29 +825,37 @@
     }
     add(cur, 'cur'); add(nxt, 'nxt');
     var hasNext = nxt.length > 0;
+    if (!hasNext) state.serveWeek = 'this';
+    var which = state.serveWeek === 'next' ? 'nxt' : 'cur';
     var dCur = b ? shortDate(b.date, 0) : '', dNxt = b ? shortDate(b.date, 7) : '';
-    var lblCur = esc(t('thisWeekServe')) + (dCur ? ' <b>' + dCur + '</b>' : '');
-    var lblNxt = esc(t('nextWeekServe')) + (dNxt ? ' <b>' + dNxt + '</b>' : '');
-    $('serve').innerHTML = order.map(function (role) {
-      var m = map[role];
-      var s = (role + ' ' + m.cur + ' ' + m.nxt).toLowerCase();
+    $('serveTabs').hidden = !hasNext;
+    $('serveTabs').innerHTML = hasNext ? [['this', t('thisWeekServe'), dCur], ['next', t('nextWeekServe'), dNxt]].map(function (x) {
+      return '<button type="button" role="tab" data-sweek="' + x[0] + '" aria-selected="' + (state.serveWeek === x[0]) + '">' + esc(x[1]) + (x[2] ? ' <small>' + x[2] + '</small>' : '') + '</button>';
+    }).join('') : '';
+    $('serve').innerHTML = order.filter(function (role) { return map[role][which]; }).map(function (role) {
+      var m = map[role], names = m[which];
+      var s = (role + ' ' + names).toLowerCase();
       var cat = serveCat(role);
-      return '<li class="serve-item sc-' + cat[0] + '" data-s="' + esc(s) + '">' +
-        (role ? '<div class="si-role"><span class="si-emoji" aria-hidden="true">' + cat[1] + '</span><span class="hl">' + esc(role) + '</span></div>' : '') +
-        '<div class="si-weeks' + (hasNext ? '' : ' one') + '">' +
-        '<div class="si-row cur"><span class="wk">' + lblCur + '</span><span class="si-names hl">' + esc(m.cur || '—') + '</span></div>' +
-        (hasNext ? '<div class="si-row nxt"><span class="wk">' + lblNxt + '</span><span class="si-names hl">' + esc(m.nxt || '—') + '</span></div>' : '') +
-        '</div></li>';
+      return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s) + '">' +
+        '<span class="sr-role hl">' + esc(role || '—') + '</span><span class="sr-names hl">' + esc(names) + '</span>' + avatars(names) + '</li>';
     }).join('');
     $('serveMonthlyBlock').hidden = !mon.length;
     $('serveMonthly').innerHTML = mon.map(function (s) {
       var p = split(s);
       var cat = serveCat(p[0]);
-      return '<li class="sc-' + cat[0] + '" data-s="' + esc(s.toLowerCase()) + '"><span class="serve-role"><span class="si-emoji" aria-hidden="true">' + cat[1] + '</span><span class="hl">' + esc(p[0]) + '</span></span><span class="serve-names hl">' + esc(p.slice(1).join(', ')) + '</span></li>';
+      return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s.toLowerCase()) + '"><span class="sr-role hl">' + esc(p[0]) + '</span><span class="sr-names hl">' + esc(p.slice(1).join(', ')) + '</span>' + avatars(p.slice(1).join(', ')) + '</li>';
     }).join('');
     $('sec-serve').hidden = !order.length && !mon.length;
     $('serveSearchWrap').hidden = order.length + mon.length < 5;
     filterServe();
+  }
+
+  // 이름 머리글자 동그라미 (최대 4개 + 나머지 수). 괄호 안 영어 이름 등은 빼고 셉니다
+  function avatars(names) {
+    var list = String(names || '').replace(/\([^)]*\)/g, '').split(/\s*[,،、·]\s*/).map(function (x) { return x.replace(/^(?:[A-Z]\.\s*)/, '').trim(); }).filter(Boolean);
+    if (!list.length) return '';
+    var shown = list.slice(0, 4).map(function (n, i) { return '<i class="av av' + (i % 4) + '">' + esc(n.charAt(0).toUpperCase()) + '</i>'; }).join('');
+    return '<span class="avs" aria-hidden="true">' + shown + (list.length > 4 ? '<i class="av more">' + esc(fmt(t('more'), { n: list.length - 4 })) + '</i>' : '') + '</span>';
   }
 
   function filterServe() {
@@ -873,6 +957,7 @@
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });
   $('serveSearch').addEventListener('input', filterServe);
+  $('serveTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-sweek]'); if (b) { state.serveWeek = b.getAttribute('data-sweek'); render(); } });
   $('readings').addEventListener('click', function (e) {
     var bt = e.target.closest('button.r-link');
     if (bt) openReader(bt.getAttribute('data-day'), bt.getAttribute('data-refs'));
@@ -898,6 +983,12 @@
     if (fd) { var dd = $('readerBody').querySelectorAll('details.rc')[Number(fd.getAttribute('data-fold'))]; dd.open = false; dd.scrollIntoView({ block: 'nearest' }); }
   });
   $('readerDialog').addEventListener('click', function (e) { if (e.target === $('readerDialog')) $('readerDialog').close(); });
+  $('readings').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-rday]');
+    if (d) { state.readDay = Number(d.getAttribute('data-rday')); render(); return; }
+    var c = e.target.closest('[data-rchk]');
+    if (c) { var m = readStore(), k = c.getAttribute('data-rchk'); if (m[k]) delete m[k]; else m[k] = Date.now(); store('bb_read', JSON.stringify(m)); render(); }
+  });
   $('themeBtn').addEventListener('click', function () {
     var next = { auto: 'light', light: 'dark', dark: 'auto' }[themeMode()];
     setTheme(next);
