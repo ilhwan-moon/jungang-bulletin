@@ -104,6 +104,7 @@
               <span class="meta-v" id="sermonLocation"></span>
             </div>
           </div>
+          <div class="hero-acts" id="heroActs" hidden><a class="hero-btn" id="readScripture" target="_blank" rel="noopener"><span class="ico" data-ico="book"></span><span data-i18n="readScripture"></span></a></div>
           <div class="video" id="videoBlock"></div>
           <p class="scripture-text" id="scriptureText" hidden></p>
         </section>
@@ -177,10 +178,10 @@
           <h2 class="eyebrow" id="h-schedule"><span class="badge"><span class="ico" data-ico="calendar"></span></span><span data-i18n="schedule"></span></h2>
           <div class="mini-cal" id="miniCal"></div>
           <ul class="sched-list" id="schedule"></ul>
-          <div id="meetingsBlock">
-            <h3 class="sub2" data-i18n="meetings"></h3>
+          <details class="fold" id="meetingsBlock">
+            <summary><span data-i18n="meetings"></span> <em id="meetingsN"></em></summary>
             <ul class="meet-list" id="meetings"></ul>
-          </div>
+          </details>
         </section>
 
         <section class="card" id="sec-serve" aria-labelledby="h-serve">
@@ -190,11 +191,13 @@
             <label for="serveSearch" class="sr" data-i18n="findName"></label>
             <input id="serveSearch" type="search" autocomplete="off">
           </div>
+          <div class="my-serve" id="myServe"></div>
           <ul class="serve-list" id="serve"></ul>
-          <div id="serveMonthlyBlock">
-            <h3 class="sub2" data-i18n="monthlyServe"></h3>
+          <button type="button" class="more-btn" id="serveMore" hidden></button>
+          <details class="fold" id="serveMonthlyBlock">
+            <summary><span data-i18n="monthlyServe"></span> <em id="serveMonthlyN"></em></summary>
             <ul class="serve-month" id="serveMonthly"></ul>
-          </div>
+          </details>
         </section>
 
         <section class="card" id="sec-prayer" aria-labelledby="h-prayer">
