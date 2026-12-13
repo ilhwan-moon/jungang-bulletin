@@ -19,7 +19,7 @@
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
       stale: '새 소식 확인 중…', offline: '인터넷에 연결되어 있지 않습니다.', failed: '새 소식을 불러오지 못했습니다.', previous: '아래는 이전 소식입니다: {date} 소식지', savedAt: '(저장: {time})', missed: '{date} 소식지는 불러오지 못했습니다.', savedTag: '이전 소식', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
       fromLang: '({lang})', sundayFmt: '{date} 주일',
-      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 그날 말씀 전체를 <b>개역한글</b>로 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
+      location: '장소', serviceTimes: '예배 시간', fellowship: '예배 후 교제', memoryApp: '성구암송 앱에서 보기', memoryNext: '다음 주 암송 미리 보기', memoryLast: '지난주 암송 다시 보기', readings: '이번 주 묵상 말씀', planNote: '이번 주 소식지가 아직 없어 <b>묵상 일정표</b>로 보여 드려요 ({range})', review: '복습/묵상', readHint: '요일을 누르면 <b>매일 성경</b> 앱에서 그날 말씀을 바로 읽을 수 있어요', readBtn: '읽기', readerClose: '닫기 ✕', readerSource: '성경전서 개역한글판 · 대한성서공회', readerFail: '말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', readerTip: '👇 읽을 장을 <b>누르면</b> 말씀이 펼쳐집니다', rcOpen: '눌러서 읽기', rcClose: '접기', rcNext: '다음 읽기', verses: '절', updatedReload: '새 내용으로 바뀌었습니다', loadingShort: '불러오는 중…',
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
       iosTitle: '🍎 아이폰: 홈 화면에 추가하기', iosSteps: ['사파리 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요', '메뉴에서 <b>「공유」</b>를 누르세요', '목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요', '오른쪽 위 <b>「추가」</b>를 누르면 끝!'],
       andTitle: '🤖 안드로이드: 홈 화면에 추가하기', andSteps: ['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요', '<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요', '<b>「설치」</b>(또는 「추가」)를 누르면 끝!'],
@@ -39,7 +39,7 @@
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
       stale: 'Checking for updates…', offline: "You're offline.", failed: "Couldn't load the latest news.", previous: 'Below is earlier news: newsletter for {date}', savedAt: '(saved {time})', missed: "Couldn't load the newsletter for {date}.", savedTag: 'Earlier news', loading: 'Loading…', noName: 'No matching name.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read all of that day’s chapters (<b>NKJV</b>) on Bible Gateway', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
+      location: 'Location', serviceTimes: 'Service times', fellowship: 'After service', memoryApp: 'Open in Memory Verse app', memoryNext: 'Preview next week’s verse', memoryLast: 'Review last week’s verse', readings: 'This Week’s Meditation Chapters', planNote: 'No newsletter yet this week. Showing the <b>reading plan</b> ({range})', review: 'Review/Meditation', readHint: 'Tap a day to read that day’s chapters in the <b>Daily Bible</b> app', readBtn: 'Read', readerClose: 'Close ✕', readerSource: '', readerFail: 'Could not load the passage.', readerTip: '', rcOpen: 'Tap to read', rcClose: 'Close', rcNext: 'Next', verses: 'verses', updatedReload: 'Updated to the latest version', loadingShort: 'Loading…',
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
       iosTitle: '🍎 iPhone: Add to Home Screen', iosSteps: ['Tap the <b>icon on the left of the address bar</b> {menu} at the bottom of Safari', 'Tap <b>“Share”</b> in the menu', 'Scroll up and tap <b>“Add to Home Screen”</b>', 'Tap <b>“Add”</b> at the top right. Done!'],
       andTitle: '🤖 Android: Add to Home Screen', andSteps: ['Tap <b>⋮ (3 dots)</b> at the top right of Chrome', 'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>', 'Tap <b>“Install”</b> (or “Add”). Done!'],
@@ -59,7 +59,7 @@
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
       stale: 'Buscando novedades…', offline: 'Sin conexión.', failed: 'No se pudieron cargar las novedades.', previous: 'Abajo hay noticias anteriores: boletín del {date}', savedAt: '(guardado: {time})', missed: 'No se pudo cargar el boletín del {date}.', savedTag: 'Anterior', loading: 'Cargando…', noName: 'No se encontró el nombre.',
       fromLang: '({lang})', sundayFmt: '{date}',
-      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer todos los capítulos (<b>RVR1960</b>) en Bible Gateway', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
+      location: 'Lugar', serviceTimes: 'Horario', fellowship: 'Después del culto', memoryApp: 'Abrir en la app de memorización', memoryNext: 'Ver versículo de la próxima semana', memoryLast: 'Repasar versículo de la semana pasada', readings: 'Lectura de la semana', planNote: 'Aún no hay boletín esta semana. Se muestra el <b>plan de lectura</b> ({range})', review: 'Repaso/Meditación', readHint: 'Toque un día para leer los capítulos en la app <b>Biblia diaria</b>', readBtn: 'Leer', readerClose: 'Cerrar ✕', readerSource: '', readerFail: 'No se pudo cargar el pasaje.', readerTip: '', rcOpen: 'Toque para leer', rcClose: 'Cerrar', rcNext: 'Siguiente', verses: 'versículos', updatedReload: 'Actualizado a la última versión', loadingShort: 'Cargando…',
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
       iosTitle: '🍎 iPhone: Agregar a inicio', iosSteps: ['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo en Safari', 'Toque <b>«Compartir»</b> en el menú', 'Deslice y toque <b>«Agregar a inicio»</b>', 'Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!'],
       andTitle: '🤖 Android: Agregar a inicio', andSteps: ['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome', 'Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>', 'Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!'],
@@ -119,6 +119,7 @@
     view: null,
     videos: null,
     plan: null,
+    mem: null,
     sample: null,
   };
 
@@ -183,6 +184,15 @@
   function loadPlan() {
     fetch('data/reading-plan.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.plan) { state.plan = d.plan; render(); } }).catch(function () {});
+  }
+  // 성구암송 앱과 같은 데이터(memory/data.json)
+  function loadMem() {
+    fetch('memory/data.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.entries) { state.mem = d; render(); } }).catch(function () {});
+  }
+  function memParts(iso, add) {
+    if (!state.mem || !window.MemoryData || !iso) return null;
+    return MemoryData.parts(MemoryData.entryFor(state.mem, MemoryData.addWeeks(MemoryData.sundayISO(iso), add)), state.lang);
   }
   var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'] };
   // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
@@ -509,6 +519,12 @@
 
     // 암송
     var mt = field('memoryVerseText'), mr = field('memoryVerseRef');
+    // 주보에 암송 구절이 없으면 성구암송 앱과 같은 데이터로 채운다 (주보에 있으면 주보가 우선)
+    var wk = b && b.date, mcur = memParts(wk, 0);
+    if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
+    state.memText = mt.v || '';
+    $('memoryAppLink').hidden = !mcur;
+    if (wk) $('memoryAppLink').href = 'memory/#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
@@ -517,11 +533,13 @@
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
     $('memoryTheme').hidden = !has(th.v);
-    var lt = field('memoryLastText'), lr = field('memoryLastRef');
+    var lt = field('memoryLastText'), lr = field('memoryLastRef'), mlast = memParts(wk, -1);
+    if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
     $('memoryLastBlock').hidden = !has(lt.v);
     $('memoryLastText').textContent = lt.v || '';
     $('memoryLastRef').textContent = has(lr.v) ? '— ' + nbh(lr.v) : '';
-    var nt = field('memoryNextText'), nr = field('memoryNextRef');
+    var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
+    if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
     $('memoryNextBlock').hidden = !has(nt.v);
     $('memoryNextText').textContent = nt.v || '';
     $('memoryNextRef').textContent = has(nr.v) ? '— ' + nbh(nr.v) : '';
@@ -540,10 +558,13 @@
       var refs = window.BibleReader ? BibleReader.parse(refsTxt) : [];
       var inner = '<span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-txt">' + esc(refsTxt) + '</span>';
       if (!refs.length) return '<li' + (cur ? ' class="today"' : '') + '>' + inner + '</li>';
-      var go = '<span class="r-go">' + esc(t('readBtn')) + ' ' + (readLang() === 'ko' ? '›' : '↗') + '</span>';
-      return '<li' + (cur ? ' class="today"' : '') + '>' + (readLang() === 'ko'
-        ? '<button type="button" class="r-link" data-day="' + esc(p[0]) + '" data-refs="' + esc(refsTxt) + '">' + inner + go + '</button>'
-        : '<a class="r-link" href="' + esc(BibleReader.gatewayUrl(refs, readLang())) + '" target="_blank" rel="noopener">' + inner + go + '</a>') + '</li>';
+      var go = '<span class="r-go">' + esc(t('readBtn')) + ' ↗</span>';
+      if (refs.length > 1) {
+        // 앱은 한 장씩 열리므로 하루 범위가 여러 장이면 장마다 링크
+        return '<li' + (cur ? ' class="today"' : '') + '><div class="r-multi"><span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-chips">' +
+          refs.map(function (r) { return '<a class="r-chip" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener">' + esc(BibleReader.label(r, state.lang)) + ' ↗</a>'; }).join('') + '</span></div></li>';
+      }
+      return '<li' + (cur ? ' class="today"' : '') + '><a class="r-link" href="' + esc(BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + inner + go + '</a></li>';
     }, pw ? pw.items : null);
     $('readHint').innerHTML = (pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
       ((pw || has(field('readings').v)) && window.BibleReader ? t('readHint') : '');
@@ -806,7 +827,7 @@
     var w = window.open('present.html?' + p.toString(), 'lacc-present');
     if (!w) location.href = 'present.html?' + p.toString();
   });
-  $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(field('memoryVerseText').v || ''); });
+  $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(state.memText || ''); });
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });
   $('serveSearch').addEventListener('input', filterServe);
@@ -866,7 +887,7 @@
    * 홈 화면 앱은 닫아도 메모리에 남아 있다가 그대로 다시 보여서, 바뀐 내용이 안 보일 수 있습니다.
    * 앱으로 돌아올 때마다 ① 사이트 파일이 바뀌었는지 확인해 바뀌었으면 페이지를 다시 불러오고
    * ② 소식지·영상 데이터는 항상 새로 가져옵니다. */
-  var APP_FILES = ['index.html', 'app.js', 'styles.css', 'lacc-parser.js', 'bible.js'];
+  var APP_FILES = ['index.html', 'app.js', 'styles.css', 'lacc-parser.js', 'bible.js', 'memory-data.js'];
   var fileSigs = null, lastResume = Date.now();
   function readSigs() {
     return Promise.all(APP_FILES.map(function (f) {
@@ -952,4 +973,5 @@
   load(state.week);
   loadVideos();
   loadPlan();
+  loadMem();
 })();

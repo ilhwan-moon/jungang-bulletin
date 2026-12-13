@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
   <script src="config.js"></script>
   <script src="lacc-parser.js"></script>
+  <script src="memory-data.js"></script>
   <style>
     :root { --bg1: #04213f; --bg2: #00427a; --ink: #ffffff; --ink2: #cfe4f6; --gold: #7fd3f7; --accent: #ffb703; }
     * { box-sizing: border-box; }
@@ -177,6 +178,22 @@
   fetch(url, { redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (d) {
     var b = d.bulletin || (d.bulletins && d.bulletins[week || d.weeks[0]]);
     view = window.LACCParser ? window.LACCParser.fromBulletin(b) : null;
+    // 주보에 암송 구절이 없으면 성구암송 앱과 같은 데이터(memory/data.json)로 채움 (주보가 우선)
+    return fetch('memory/data.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (md) {
+      var iso = (b && b.date) || week || '';
+      if (md && window.MemoryData && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        var sun = MemoryData.sundayISO(iso);
+        view = view || {};
+        ORDER.forEach(function (l) {
+          view[l] = view[l] || {};
+          [['', 0, 'memoryVerse'], ['last', -1, 'memoryLast'], ['next', 1, 'memoryNext']].forEach(function (k) {
+            var pt = MemoryData.parts(MemoryData.entryFor(md, MemoryData.addWeeks(sun, k[1])), l);
+            if (pt && !view[l][k[2] + 'Text']) { view[l][k[2] + 'Text'] = pt.text; view[l][k[2] + 'Ref'] = pt.ref; if (!view[l].memoryVerseTheme) view[l].memoryVerseTheme = pt.theme; }
+          });
+        });
+      }
+    });
+  }).then(function () {
     $('loading').remove(); build();
     if (document.fonts && document.fonts.load) {
       // 슬라이드에 쓰인 글꼴을 미리 불러온 뒤 다시 맞춤
