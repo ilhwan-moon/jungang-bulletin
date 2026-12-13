@@ -521,7 +521,8 @@
     var mt = field('memoryVerseText'), mr = field('memoryVerseRef');
     // 주보에 암송 구절이 없으면 성구암송 앱과 같은 데이터로 채운다 (주보에 있으면 주보가 우선)
     var wk = b && b.date, mcur = memParts(wk, 0);
-    if (mcur && !has(mt.v) && !has(mr.v)) { mt = { v: mcur.text, from: null }; mr = { v: mcur.ref, from: null }; }
+    if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
+    state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
     if (wk) $('memoryAppLink').href = 'memory/#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
@@ -558,6 +559,11 @@
       var inner = '<span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-txt">' + esc(refsTxt) + '</span>';
       if (!refs.length) return '<li' + (cur ? ' class="today"' : '') + '>' + inner + '</li>';
       var go = '<span class="r-go">' + esc(t('readBtn')) + ' ↗</span>';
+      if (refs.length > 1) {
+        // 앱은 한 장씩 열리므로 하루 범위가 여러 장이면 장마다 링크
+        return '<li' + (cur ? ' class="today"' : '') + '><div class="r-multi"><span class="r-day">' + esc(p[0]) + (cur ? ' <em>' + esc(t('today')) + '</em>' : '') + '</span><span class="r-chips">' +
+          refs.map(function (r) { return '<a class="r-chip" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener">' + esc(BibleReader.label(r, state.lang)) + ' ↗</a>'; }).join('') + '</span></div></li>';
+      }
       return '<li' + (cur ? ' class="today"' : '') + '><a class="r-link" href="' + esc(BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + inner + go + '</a></li>';
     }, pw ? pw.items : null);
     $('readHint').innerHTML = (pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
@@ -821,7 +827,7 @@
     var w = window.open('present.html?' + p.toString(), 'lacc-present');
     if (!w) location.href = 'present.html?' + p.toString();
   });
-  $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(field('memoryVerseText').v || ''); });
+  $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(state.memText || ''); });
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });
   $('serveSearch').addEventListener('input', filterServe);
