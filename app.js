@@ -185,6 +185,21 @@
     fetch('data/reading-plan.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.plan) { state.plan = d.plan; render(); } }).catch(function () {});
   }
+  // 암송 말씀 위 자연 사진 (Unsplash License, 출처는 docs/photo-credits.md). 주마다 다른 사진, 못 받으면 숨김
+  var NATURE = ['1506905925346-21bda4d32df4', '1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1501785888041-af3ef285b470', '1433086966358-54859d0ed716', '1470252649378-9c29740c9fa8', '1472214103451-9374bd1c798e', '1507525428034-b723cf961d3e', '1519681393784-d120267933ba'];
+  var photoFor = null;
+  function showPhoto(iso) {
+    var el = $('memPhoto'); if (!el) return;
+    var wk = iso && window.MemoryData ? MemoryData.sundayISO(iso) : '';
+    var n = wk ? Math.floor(Date.parse(wk + 'T00:00:00Z') / 6048e5) : 0;
+    var id = NATURE[((n % NATURE.length) + NATURE.length) % NATURE.length];
+    if (photoFor === id) return;
+    photoFor = id; el.hidden = true;
+    var u = 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=900&q=70', im = new Image();
+    im.onload = function () { if (photoFor === id) { el.style.backgroundImage = 'url("' + u + '")'; el.hidden = false; } };
+    im.onerror = function () { if (photoFor === id) photoFor = null; };
+    im.src = u;
+  }
   // 성구암송 앱과 같은 데이터(memory/data.json)
   function loadMem() {
     fetch('memory/data.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
@@ -526,6 +541,7 @@
     $('memoryAppLink').hidden = !mcur;
     if (wk) $('memoryAppLink').href = 'memory/#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
+    if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + esc(nbh(mr.v)) + fromTag(mr.from || mt.from) : '';
