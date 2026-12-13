@@ -123,17 +123,6 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .wk-tag:empty { display: none; }
 @media (max-width: 420px) { .wk-arrow span { display: none; } .wk-center { flex-direction: column; gap: 2px; } .wk-date { font-size: 15px; } }
 
-/* ── 머리 사진 ── */
-.banner { position: relative; margin: 16px 0 0; min-height: 168px; border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg, #3B3029, #6B5446); color: #fff; box-shadow: var(--shadow-2); }
-.banner-photo { position: absolute; inset: 0; background: center 40% / cover no-repeat; opacity: 0; transition: opacity .6s; }
-.banner-photo.on { opacity: 1; }
-.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,14,10,.05) 20%, rgba(20,14,10,.62)); }
-.banner-in { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 168px; padding: 22px 24px; }
-.banner-k { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; opacity: .92; }
-.banner-k .dot { width: 7px; height: 7px; border-radius: 50%; background: #9FD8A9; box-shadow: 0 0 0 4px rgba(159,216,169,.25); }
-.banner-t { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.25; letter-spacing: -.01em; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
-.banner-s { margin: 2px 0 0; font-size: .95rem; opacity: .85; }
-@media (min-width: 900px) { .banner, .banner-in { min-height: 200px; } .banner-in { padding: 28px 32px; } .banner-t { font-size: 2.1rem; } }
 
 /* ── 알림 ── */
 .notice { margin: 14px 0 0; padding: .8rem 1rem; border-radius: 14px; background: var(--primary-soft); color: var(--ink); border: 1px solid var(--line); font-size: .95rem; }
@@ -154,11 +143,8 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .sub2 { margin: 1.2rem 0 .5rem; font-size: .88rem; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
 
 /* ── 주일 말씀: 자연 사진 카드 ── */
-.hero { overflow: hidden; color: #fff; border: 0; background: linear-gradient(160deg, #2F3B32, #1F2622); padding: 1.4rem 1.3rem 1.4rem; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow-2); }
-.hero-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .6s; }
-.hero-photo.on { opacity: 1; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(12,14,12,.25) 0%, rgba(12,14,12,.55) 45%, rgba(12,14,12,.82) 100%); }
-.hero > *:not(.hero-photo) { position: relative; z-index: 1; }
+.hero { overflow: hidden; color: #fff; border: 0; background: radial-gradient(120% 90% at 100% 0%, rgba(224,138,99,.28), transparent 55%), linear-gradient(160deg, #3A4A3E, #243028); padding: 1.4rem 1.3rem 1.4rem; display: flex; flex-direction: column; box-shadow: var(--shadow-2); }
+.hero > * { position: relative; z-index: 1; }
 .hero .eyebrow { color: rgba(255,255,255,.92); font-size: .85rem; font-weight: 600; margin-bottom: .6rem; }
 .hero .eyebrow .ico svg { width: 1.05rem; height: 1.05rem; }
 .hero .eyebrow { display: inline-flex; align-self: flex-start; padding: .25rem .75rem; border-radius: 999px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -449,131 +435,14 @@ details.rc[open] .rc-close { display: inline; }
 }
 @media (max-width: 380px) { .brand img { display: none; } }
 
-/* ── 성구암송: 지난주 → 이번 주 → 다음 주, 발표 버튼 ── */
-.mem-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.present-btn { padding: .35rem .75rem; }
-.next-verse.last { margin: .2rem 0 .7rem; border-top: 0; border-bottom: 1px dashed var(--line); padding: 0 0 .4rem; }
-.verse-when { margin: .2rem 0 .3rem; font-size: .82rem; font-weight: 800; color: var(--primary); letter-spacing: .02em; }
-.verse-when + .verse-theme { margin-left: 0; }
-.mem-btns { flex-wrap: nowrap; }
-.present-btn { padding: 0; width: 44px; justify-content: center; font-size: 1.15rem; display: inline-grid; place-items: center; }
-#sec-memory .card-head .eyebrow { margin-bottom: .4rem; }
-
-/* ───────── 글씨 굵기 정리: 중요한 것만 굵게 ─────────
-   700 = 꼭 눈에 띄어야 할 것 (설교 제목·본문·찬송 번호·암송 장절·날짜·제목·이번 주 봉사자)
-   500~600 = 보조 (이름표·버튼·작은 설명)
-   400 = 본문 (소식·일정 내용·이름 목록·읽을 범위) */
-body { font-weight: 400; }
-.brand-name { font-weight: 700; }
-.wk-date { font-weight: 700; }
-.wk-tag { font-weight: 600; }
-.eyebrow { font-weight: 700; }
-.seg button, .tabs button, .chip-btn, .btn, .set-btn { font-weight: 600; }
-.bottomnav a, .quicknav a { font-weight: 600; }
-/* 주일 말씀 */
-.sermon-title { font-weight: 700; }
-.meta-k { font-weight: 500; }
-.meta-v { font-weight: 500; }
-.meta-v.scripture { font-weight: 700; }
-.hero .sub { font-weight: 600; }
-.hymn-list li { font-weight: 500; }
-.hymn-num { font-weight: 700; }
-.order summary { font-weight: 500; }
-.order-list .o-k { font-weight: 500; }
-.t-k { font-weight: 500; }
-.t-v { font-weight: 600; }
-.fellow-k { font-weight: 500; }
-#fellowship { font-weight: 500; }
-.yt-text b { font-weight: 700; }
-.yt-title { font-weight: 500; }
-.yt-text small { font-weight: 500; }
-.yt-link { font-weight: 500; }
-/* 암송 */
-.verse { font-weight: 500; }
-.verse-ref { font-weight: 700; }
-.verse-theme { font-weight: 600; }
-.next-verse summary { font-weight: 500; }
-.next-text { font-weight: 400; }
-/* 묵상 */
-.read-hint b { font-weight: 600; }
-.r-day { font-weight: 700; }
-.r-day em { font-weight: 500; }
-.r-txt { font-weight: 400; }
-.r-go { font-weight: 600; }
-/* 소식 · 일정 */
-.news-list li { font-weight: 400; }
-.news-list li::before { font-weight: 700; }
-.sched-when { font-weight: 600; }
-.sched-what { font-weight: 400; }
-.sub2 { font-weight: 600; }
-.m-name { font-weight: 500; }
-.m-time { font-weight: 500; }
-/* 봉사 */
-.si-role { font-weight: 700; }
-.si-row .wk { font-weight: 500; }
-.si-row .wk b { font-weight: 700; }
-.si-row.cur .si-names { font-weight: 700; }
-.si-row.nxt .si-names { font-weight: 400; }
-.serve-role, .serve-month li .serve-role { font-weight: 600; }
-.serve-names { font-weight: 400; }
-/* 읽기 화면 · 설정 · 안내 */
-.rc-name { font-weight: 700; }
-.rc-name small { font-weight: 500; }
-.rc-act, .rc-next, .rc-fold, .reader-close { font-weight: 600; }
-.vn { font-weight: 600; }
-.reader-tip, .sheet-welcome { font-weight: 500; }
-.sheet-title, .ins-title, .qr-title { font-weight: 700; }
-.set-langs button, .set-sizes button, .set-themes button { font-weight: 500; }
-.set-sizes .sz { font-weight: 700; }
-.install-txt b { font-weight: 700; }
-.install-txt small { font-weight: 400; }
-.size-hint, .size-hint button { font-weight: 600; }
-
-/* ── 선교회 색 맞춤: 찬송 번호 · 암송 주제 · 위쪽 막대 ── */
-.hymn-num { background: #dff1fc; color: #005599; }
-.verse-theme { background: color-mix(in srgb, var(--sky) 16%, var(--surface)); color: var(--gold); }
-.memory { border-left-color: var(--sky); }
-.topbar { border-bottom: 3px solid var(--primary); }
-.weekbar { background: var(--surface-2); }
-.wk-tag { color: var(--accent); }
-.reader-tip, .sheet-welcome { background: #e3f4fd; color: #0b3f6b; }
-:root[data-theme="dark"] .reader-tip, :root[data-theme="dark"] .sheet-welcome { background: #12324f; color: #cfe8fb; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reader-tip, :root:not([data-theme="light"]) .sheet-welcome { background: #12324f; color: #cfe8fb; } }
-.plan-note { display: block; margin-bottom: .45rem; padding: .5rem .7rem; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: .9rem; }
-.plan-note b { color: var(--accent); }
-.mem-app{margin:.6rem 0 0;font-size:.9rem}.mem-app a{color:var(--accent);text-decoration:underline}
-
-.read-list li:has(.r-multi) { display: block; padding: 0; }
-.r-multi { display: grid; grid-template-columns: 4.2em 1fr; gap: .7rem; align-items: center; padding: .65rem .7rem; }
-.r-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-.r-chip { padding: .3rem .75rem; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: .9rem; font-weight: 800; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
-.read-list li.today .r-chip { background: var(--primary-ink); color: var(--primary); }
-
-.sched-list li.sched-day { align-items: center; }
-.sched-dblk { flex: none; width: 3.6em; text-align: center; border-radius: 12px; padding: .35rem 0 .4rem; background: var(--accent-soft); color: var(--accent); }
-.sched-dblk small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; }
-.sched-dblk b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
-.sched-dblk span { font-size: .75rem; font-weight: 700; }
-.sched-day.today .sched-dblk { background: var(--accent); color: #fff; }
-.sched-day.past { opacity: .6; }
-.sched-evs { flex: 1; min-width: 0; display: grid; gap: .35rem; }
-.sched-dd { flex: none; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 800; background: var(--surface); color: var(--muted, inherit); border: 1px solid var(--line, #ddd); }
-.sched-dd.soon { background: var(--accent); color: #fff; border-color: transparent; }
-html[data-size="3"] .sched-list li.sched-day { flex-direction: row; }
-
-.mem-photo { position: relative; margin: .2rem 0 .7rem; height: 150px; border-radius: 14px; overflow: hidden; background: #2f4a3a center / cover no-repeat; }
-.mem-photo[hidden] { display: none; }
-.mem-photo figcaption { position: absolute; right: .5rem; bottom: .4rem; font-size: .7rem; }
-.mem-photo figcaption a { color: #fff; text-decoration: none; background: rgba(0,0,0,.78); padding: .15rem .55rem; border-radius: 999px; }
-@media print { .mem-photo { display: none !important; } }
-
 /* 구글 계정 버튼 (account.js) */
 .acct-slot { display: flex; margin-left: auto; flex: none; }
+.acct-slot .ca-btn { border-color: var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 
 @media print {
-  .topbar, .weekbar, .bottomnav, .foot-actions, .serve-search, .chip-btn, .theme-btn, .banner, .mem-photo, .hero-photo, .tabs { display: none !important; }
+  .topbar, .weekbar, .bottomnav, .foot-actions, .serve-search, .chip-btn, .theme-btn, .mem-photo, .tabs { display: none !important; }
   body { background: #fff; padding-bottom: 0; }
   .hero, .memory { color: #000; background: #fff; border: 1px solid #000; min-height: 0; }
   .hero *, .memory * { color: #000 !important; text-shadow: none !important; }
-  .hero::before, .memory::before { display: none; }
+  .memory::before { display: none; }
 }
