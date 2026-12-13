@@ -591,4 +591,5 @@ html[data-size="3"] .sched-list li.sched-day { flex-direction: row; }
 .mem-photo { position: relative; margin: .2rem 0 .7rem; height: 150px; border-radius: 14px; overflow: hidden; background: #2f4a3a center / cover no-repeat; }
 .mem-photo[hidden] { display: none; }
 .mem-photo figcaption { position: absolute; right: .5rem; bottom: .4rem; font-size: .7rem; }
-.mem-photo figcaption a { color: #fff; text-decoration: none; background: rgba(0,0,0,.4); padding: .1rem .5rem; border-radius: 999px; }
+.mem-photo figcaption a { color: #fff; text-decoration: none; background: rgba(0,0,0,.78); padding: .15rem .55rem; border-radius: 999px; }
+@media print { .mem-photo { display: none !important; } }
