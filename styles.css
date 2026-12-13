@@ -143,8 +143,11 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .sub2 { margin: 1.2rem 0 .5rem; font-size: .88rem; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
 
 /* ── 주일 말씀: 자연 사진 카드 ── */
-.hero { overflow: hidden; color: #fff; border: 0; background: radial-gradient(120% 90% at 100% 0%, rgba(224,138,99,.28), transparent 55%), linear-gradient(160deg, #3A4A3E, #243028); padding: 1.4rem 1.3rem 1.4rem; display: flex; flex-direction: column; box-shadow: var(--shadow-2); }
-.hero > * { position: relative; z-index: 1; }
+.hero { overflow: hidden; color: #fff; border: 0; background: linear-gradient(160deg, #2F3B32, #1F2622); padding: 1.4rem 1.3rem 1.4rem; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow-2); }
+.hero-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .6s; }
+.hero-photo.on { opacity: 1; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(12,14,12,.25) 0%, rgba(12,14,12,.55) 45%, rgba(12,14,12,.82) 100%); }
+.hero > *:not(.hero-photo) { position: relative; z-index: 2; }
 .hero .eyebrow { color: rgba(255,255,255,.92); font-size: .85rem; font-weight: 600; margin-bottom: .6rem; }
 .hero .eyebrow .ico svg { width: 1.05rem; height: 1.05rem; }
 .hero .eyebrow { display: inline-flex; align-self: flex-start; padding: .25rem .75rem; border-radius: 999px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -198,12 +201,11 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 .order-list .o-who { color: var(--muted); text-align: right; }
 
 /* ── 암송: 사진 위 명조 말씀 ── */
-.memory { overflow: hidden; color: #fff; border: 0; background: linear-gradient(160deg, #36464F, #222B30); text-align: center; padding: 1.25rem 1.2rem 1.2rem; min-height: 340px; display: flex; flex-direction: column; box-shadow: var(--shadow-2); }
+.memory { overflow: hidden; padding: 0; text-align: center; }
+.mem-stage { position: relative; color: #fff; background: linear-gradient(160deg, #36464F, #222B30); padding: 1.25rem 1.2rem 1.2rem; min-height: 320px; display: flex; flex-direction: column; }
 .mem-photo { position: absolute; inset: 0; margin: 0; background: center / cover no-repeat; z-index: 0; }
-.memory::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,16,22,.58), rgba(14,16,22,.66) 45%, rgba(14,16,22,.86)); }
-.memory > *:not(.mem-photo) { position: relative; z-index: 1; }
-.mem-photo figcaption { position: absolute; right: .7rem; bottom: .55rem; z-index: 2; font-size: .68rem; }
-.mem-photo figcaption a { color: rgba(255,255,255,.75); text-decoration: none; }
+.mem-stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(14,16,22,.58), rgba(14,16,22,.66) 45%, rgba(14,16,22,.86)); }
+.mem-stage > *:not(.mem-photo) { position: relative; z-index: 2; }
 .memory .card-head { justify-content: space-between; }
 .memory .eyebrow { margin: 0; font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: .02em; padding: .25rem .75rem; border-radius: 999px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .memory .eyebrow .ico svg { width: 1rem; height: 1rem; }
@@ -221,11 +223,10 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 .mem-app { margin: .9rem 0 0; font-size: .9rem; }
 .mem-app a { color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 999px; background: rgba(255,255,255,.16); }
 .mem-app a::after { content: " ›"; margin-left: .25em; }
-.next-verse { margin-top: .5rem; text-align: left; border-top: 1px solid rgba(255,255,255,.18); padding-top: .2rem; }
-.next-verse + .next-verse { margin-top: 0; }
-.next-verse summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; color: rgba(255,255,255,.85); font-size: .92rem; }
-.next-text { margin: .1rem 0 .3rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,.92); }
-.next-verse .verse-ref { display: block; padding: 0; border: 0; text-align: left; font-size: .85rem; color: rgba(255,255,255,.7); margin: 0 0 .6rem; }
+.next-verse { text-align: left; border-top: 1px solid var(--line-2); padding: .1rem 1.15rem; }
+.next-verse summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; color: var(--ink); font-size: .95rem; }
+.next-text { margin: .1rem 0 .3rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.75; color: var(--ink); }
+.next-verse .verse-ref { display: block; padding: 0; border: 0; text-align: left; font-size: .85rem; color: var(--muted); margin: 0 0 .8rem; }
 
 /* ── 이번 주 읽을 곳 (매일 성경 앱 모양) ── */
 .read-hint { margin: -.3rem 0 .8rem; font-size: .9rem; color: var(--muted); }
@@ -442,7 +443,7 @@ details.rc[open] .rc-close { display: inline; }
 @media print {
   .topbar, .weekbar, .bottomnav, .foot-actions, .serve-search, .chip-btn, .theme-btn, .mem-photo, .tabs { display: none !important; }
   body { background: #fff; padding-bottom: 0; }
-  .hero, .memory { color: #000; background: #fff; border: 1px solid #000; min-height: 0; }
-  .hero *, .memory * { color: #000 !important; text-shadow: none !important; }
-  .memory::before { display: none; }
+  .hero, .memory, .mem-stage { color: #000; background: #fff; border: 1px solid #000; min-height: 0; }
+  .hero *, .memory *, .mem-stage * { color: #000 !important; text-shadow: none !important; }
+  .mem-stage::before { display: none; } .hero-photo { display: none !important; }
 }

@@ -87,6 +87,7 @@
       <div class="col-main">
         <!-- 가장 중요한 주일 말씀 -->
         <section class="card hero" id="sec-sermon" aria-labelledby="h-sermon">
+          <div class="hero-photo" id="heroPhoto"></div>
           <h2 class="eyebrow" id="h-sermon"><span class="ico" data-ico="bible"></span><span data-i18n="sermon"></span></h2>
           <p class="sermon-title" id="sermonTitle"></p>
           <div class="sermon-meta">
@@ -126,6 +127,8 @@
 
         <!-- 암송 -->
         <section class="card memory" id="sec-memory" aria-labelledby="h-memory">
+          <div class="mem-stage">
+          <div class="mem-photo" id="memPhoto" hidden aria-hidden="true"></div>
           <div class="card-head">
             <h2 class="eyebrow" id="h-memory"><span class="ico" data-ico="heart"></span><span data-i18n="memory"></span></h2>
             <div class="mem-btns">
@@ -133,12 +136,12 @@
               <button type="button" class="chip-btn present-btn" id="presentBtn"><span aria-hidden="true">📽</span><span class="sr" data-i18n="present"></span></button>
             </div>
           </div>
-          <div class="mem-photo" id="memPhoto" hidden aria-hidden="true"></div>
           <p class="verse-theme" id="memoryTheme"></p>
           <blockquote class="verse" id="memoryText"></blockquote>
           <p class="verse-ref" id="memoryRef"></p>
           <p class="hint" id="practiceHint" hidden data-i18n="practiceHint"></p>
           <p class="mem-app"><a id="memoryAppLink" href="memory/" hidden data-i18n="memoryApp"></a></p>
+          </div>
           <details class="next-verse" id="memoryLastBlock">
             <summary data-i18n="memoryLast"></summary>
             <p class="next-text" id="memoryLastText"></p>

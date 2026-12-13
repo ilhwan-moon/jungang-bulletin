@@ -190,6 +190,18 @@
     fetch('data/reading-plan.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.plan) { state.plan = d.plan; render(); } }).catch(function () {});
   }
+  // 주일 말씀 카드: 자연 사진(Unsplash License, docs/photo-credits.md). 주마다 다른 사진, 받은 뒤에만 보임
+  var FOREST = ['1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1447752875215-b2761acb3c5d'];
+  function setHeroPhoto(iso) {
+    var el = $('heroPhoto'); if (!el) return;
+    var n = iso ? Math.floor(Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z') / 6048e5) : 0;
+    var id = FOREST[((n % FOREST.length) + FOREST.length) % FOREST.length];
+    if (isNaN(n) || el.getAttribute('data-id') === id) return;
+    el.setAttribute('data-id', id);
+    var u = 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=1000&q=70', im = new Image();
+    im.onload = function () { if (el.getAttribute('data-id') === id) { el.style.backgroundImage = 'url("' + u + '")'; el.classList.add('on'); } };
+    im.src = u;
+  }
   // 암송 말씀 배경: 직접 그린 그림(img/bg, 저작권 표시 필요 없음) 중 하나를 들어올 때마다 랜덤으로
   var BG = ['dawn', 'forest', 'sea', 'stars', 'field', 'hills', 'lake', 'dunes'];
   var bgPick = BG[Math.floor(Math.random() * BG.length)];
@@ -474,6 +486,7 @@
     var idx = state.weeks.indexOf(state.week);
     $('prevWeek').disabled = idx === -1 || idx >= state.weeks.length - 1;
     $('nextWeek').disabled = idx <= 0;
+    setHeroPhoto(b && b.date);
     $('weekTag').textContent = b ? (state.failed ? t('savedTag') : b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
 
     // 알림
