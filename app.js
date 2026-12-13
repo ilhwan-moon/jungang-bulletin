@@ -68,6 +68,12 @@
   };
 
   // 개편(2026-12) 추가 문구
+  Object.assign(T.ko, { readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
+  Object.assign(T.en, { readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
+  Object.assign(T.es, { readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
+  Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
+  Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
+  Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
   Object.assign(T.ko, { worship: '예배 안내', inDays: '{n}일 뒤', pastDay: '지난 일정', readProg: '읽을 곳', readMark: '읽음 표시', readOpen: '매일 성경에서 읽기', noReading: '이날은 읽을 곳이 없어요', events: '{n}건', hymnNo: '찬송', more: '+{n}' });
   Object.assign(T.en, { worship: 'Worship', inDays: 'In {n} days', pastDay: 'Past', readProg: 'Readings', readMark: 'Mark as read', readOpen: 'Read in Daily Bible', noReading: 'No reading for this day', events: '{n}', hymnNo: 'Hymn', more: '+{n}' });
   Object.assign(T.es, { worship: 'Culto', inDays: 'En {n} días', pastDay: 'Pasado', readProg: 'Lecturas', readMark: 'Marcar como leído', readOpen: 'Leer en Biblia Diaria', noReading: 'No hay lectura este día', events: '{n}', hymnNo: 'Himno', more: '+{n}' });
@@ -509,6 +515,9 @@
     $('sermonTitle').innerHTML = has(title.v) ? esc(title.v) + fromTag(title.from) : (b ? '<span class="empty">' + esc(t('none')) + '</span>' : '');
     $('scripture').innerHTML = esc(nbh(scr.v)) + fromTag(scr.from);
     $('scriptureRow').hidden = !has(scr.v);
+    var sRefs = has(scr.v) && window.BibleReader ? BibleReader.parse(String(scr.v)) : [];
+    $('heroActs').hidden = !sRefs.length;
+    if (sRefs.length) $('readScripture').href = BibleReader.appUrl(sRefs);
     $('preacher').innerHTML = esc(pre.v) + fromTag(pre.from);
     $('preacherRow').hidden = !has(pre.v);
     var loc = field('sermonLocation'), fel = field('fellowship'), tm = field('serviceTimes');
@@ -587,7 +596,7 @@
 
 
     // 소식 / 일정 / 봉사 / 기도
-    list('news', 'announcements', 'sec-news', function (s) { return '<li>' + linkify(esc(s)) + '</li>'; });
+    list('news', 'announcements', 'sec-news', function (s) { var c = newsCat(s); return '<li class="nc-' + c + '"><span class="news-chip">' + esc(t('nc_' + c)) + '</span>' + linkify(esc(s)) + '</li>'; });
     var groups = scheduleGroups(b, field('schedule').v || []);
     list('schedule', 'schedule', 'sec-schedule', function (g) {
       if (!g.iso) return '<li class="sched-free"><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
@@ -603,6 +612,7 @@
     renderMiniCal(b, groups);
     var mt2 = field('meetings');
     $('meetingsBlock').hidden = !has(mt2.v);
+    $('meetingsN').textContent = has(mt2.v) ? (mt2.v || []).length : '';
     $('meetings').innerHTML = (mt2.v || []).map(function (s) {
       var p = split(s);
       return '<li><span class="m-name">' + esc(p[0]) + '</span><span class="m-time">' + esc(p.slice(1).join(' ')) + '</span></li>';
@@ -733,6 +743,7 @@
       body = '<p class="rd-none">' + esc(cur.refsTxt && !/^—$/.test(cur.refsTxt) ? cur.refsTxt : t('noReading')) + '</p>';
     }
     $('readings').innerHTML = strip + body;
+    $('bibleHome').hidden = store('bb_biblehome') === '1';
   }
 
   /* ── 암송 연습: 단어 일부를 가리고 눌러서 확인 ── */
@@ -807,10 +818,11 @@
     var cur = field('volunteers').v || [], nxt = field('volunteersNext').v || [], mon = field('volunteersMonthly').v || [];
     var order = [], map = {};
     function add(list, which) {
-      list.forEach(function (s) {
+      list.forEach(function (s, idx) {
         var p = split(s);
         var role = p.length > 1 ? p[0] : '', names = p.length > 1 ? p.slice(1).join(', ') : s;
-        if (!map[role]) { map[role] = { cur: '', nxt: '' }; order.push(role); }
+        if (!map[role]) { map[role] = { cur: '', nxt: '', curI: [], nxtI: [] }; order.push(role); }
+        map[role][which + 'I'].push(idx);
         map[role][which] = map[role][which] ? map[role][which] + ', ' + names : names;
       });
     }
@@ -823,18 +835,36 @@
     $('serveTabs').innerHTML = hasNext ? [['this', t('thisWeekServe'), dCur], ['next', t('nextWeekServe'), dNxt]].map(function (x) {
       return '<button type="button" role="tab" data-sweek="' + x[0] + '" aria-selected="' + (state.serveWeek === x[0]) + '">' + esc(x[1]) + (x[2] ? ' <small>' + x[2] + '</small>' : '') + '</button>';
     }).join('') : '';
-    $('serve').innerHTML = order.filter(function (role) { return map[role][which]; }).map(function (role) {
-      var m = map[role], names = m[which];
-      var s = (role + ' ' + names).toLowerCase();
-      var cat = serveCat(role);
-      return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s) + '">' +
-        '<span class="sr-role hl">' + esc(role || '—') + '</span><span class="sr-names hl">' + esc(names) + '</span>' + avatars(names) + '</li>';
+    var mine = myName().toLowerCase();
+    var rows = order.filter(function (role) { return map[role][which]; }).map(function (role) {
+      var names = map[role][which];
+      return { role: role, names: names, s: (role + ' ' + names).toLowerCase(), idx: map[role][which + 'I'] };
+    });
+    // 내 이름은 다른 언어 소식지(같은 줄 순서)에서도 찾아, 영어·스페인어 화면에서도 내 봉사를 알아봅니다
+    var myIdx = {};
+    if (mine && state.view) LANGS.forEach(function (lg) {
+      var arr = state.view[lg] && state.view[lg][which === 'nxt' ? 'volunteersNext' : 'volunteers'];
+      (arr || []).forEach(function (x, i) { if (String(x).toLowerCase().indexOf(mine) !== -1) myIdx[i] = 1; });
+    });
+    var myRoles = [];
+    if (mine) {
+      rows.forEach(function (r) { r.mine = r.s.indexOf(mine) !== -1 || r.idx.some(function (i) { return myIdx[i]; }); if (r.mine) myRoles.push(r.role || '—'); });
+      rows.sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0); });
+    }
+    var LIMIT = rows.length > 6 ? 5 : rows.length;
+    $('serve').innerHTML = rows.map(function (r, i) {
+      var cat = serveCat(r.role), shown = nameLang(r.names);
+      return '<li class="serve-row sc-' + cat[0] + (r.mine ? ' mine' : '') + (i >= LIMIT ? ' extra' : '') + '" data-s="' + esc(r.s) + '">' +
+        '<span class="sr-role"><span class="hl">' + esc(r.role || '—') + '</span>' + (r.mine ? ' <em class="my-badge">' + esc(t('myBadge')) + '</em>' : '') + '</span><span class="sr-names hl">' + esc(shown) + '</span>' + avatars(shown) + '</li>';
     }).join('');
+    state.serveExtra = Math.max(0, rows.length - LIMIT);
+    state.myRoles = myRoles;
     $('serveMonthlyBlock').hidden = !mon.length;
+    $('serveMonthlyN').textContent = mon.length || '';
     $('serveMonthly').innerHTML = mon.map(function (s) {
       var p = split(s);
-      var cat = serveCat(p[0]);
-      return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s.toLowerCase()) + '"><span class="sr-role hl">' + esc(p[0]) + '</span><span class="sr-names hl">' + esc(p.slice(1).join(', ')) + '</span>' + avatars(p.slice(1).join(', ')) + '</li>';
+      var cat = serveCat(p[0]), shown = nameLang(p.slice(1).join(', '));
+      return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s.toLowerCase()) + '"><span class="sr-role hl">' + esc(p[0]) + '</span><span class="sr-names hl">' + esc(shown) + '</span>' + avatars(shown) + '</li>';
     }).join('');
     $('sec-serve').hidden = !order.length && !mon.length;
     $('serveSearchWrap').hidden = order.length + mon.length < 5;
@@ -849,12 +879,55 @@
     return '<span class="avs" aria-hidden="true">' + shown + (list.length > 4 ? '<i class="av more">' + esc(fmt(t('more'), { n: list.length - 4 })) + '</i>' : '') + '</span>';
   }
 
+  /* ── 내 봉사: 이름을 이 휴대폰에만 저장(서버로 보내지 않음) ── */
+  function myName() { return (store('bb_myname') || '').trim(); }
+  function renderMy(q, any) {
+    var n = myName(), h = '';
+    if (n) {
+      var roles = state.myRoles || [];
+      h = '<div class="my-line"><span class="my-chip">' + esc(fmt(t('myName'), { n: n })) + '</span><button type="button" class="my-btn" data-my="clear">' + esc(t('myChange')) + '</button></div>' +
+        '<p class="my-sum">' + (roles.length ? '<b>' + esc(t('myBadge')) + '</b> · ' + roles.map(esc).join(', ') : esc(t('myNone'))) + '</p>';
+    } else if (q && any && q.length >= 2) {
+      h = '<button type="button" class="my-save" data-my="save">' + esc(fmt(t('mySave'), { n: $('serveSearch').value.trim() })) + '</button>';
+    } else {
+      h = '<p class="my-hint">' + esc(t('myHint')) + '</p>';
+    }
+    $('myServe').innerHTML = h;
+  }
+  // 이름 표시: 한국어면 한글 이름, 영어·스페인어면 괄호 안 영어 이름 (검색은 둘 다 됨)
+  function pickName(main, par) {
+    var hm = /[가-힣]/.test(main), hp = /[가-힣]/.test(par);
+    if (hm === hp) return null;
+    var pre = (main.match(/^([A-Z]\.\s*)/) || ['', ''])[1];
+    if (state.lang === 'ko' && !hm && pre) return pre + par;
+    if (state.lang === 'ko') return hm ? main : par;
+    return hm ? par : main;
+  }
+  function nameLang(s) {
+    s = String(s || '');
+    var w = s.match(/^([^()]+?)\s*\(([^()]*,[^()]*)\)\s*$/);
+    if (w) { var c = pickName(w[1], w[2]); if (c) return c.trim(); }
+    return s.replace(/([^,()]+?)\s*\(([^()]*)\)/g, function (all, main, par) { var c = pickName(main.trim(), par.trim()); return c === null ? all : (/^\s/.test(main) ? ' ' : '') + c; });
+  }
+  /* ── 소식 분류 ── */
+  var NEWS_CATS = [
+    ['offering', /헌금|offering|ofrenda|diezmo/i],
+    ['family', /장례|결혼|출산|별세|소천|축하|위로|funeral|wedding|birth|condolence|boda|funeral|nacimiento/i],
+    ['welcome', /새가족|새 가족|환영|방문|welcome|bienvenid/i],
+    ['prayer', /기도|prayer|oraci/i],
+    ['serve', /봉사|자원|volunteer|servicio|voluntari/i],
+    ['event', /수련회|행사|세미나|모임|캠프|성경공부|retreat|event|seminar|camp|meeting|retiro|evento|campamento|reuni/i],
+  ];
+  function newsCat(s) { for (var i = 0; i < NEWS_CATS.length; i++) if (NEWS_CATS[i][1].test(s)) return NEWS_CATS[i][0]; return 'notice'; }
+
   function filterServe() {
     var q = ($('serveSearch').value || '').trim().toLowerCase();
     var any = false;
+    var monthHit = false;
     document.querySelectorAll('#serve > li, #serveMonthly > li').forEach(function (li) {
       var hit = !q || li.getAttribute('data-s').indexOf(q) !== -1;
-      li.hidden = !hit; if (hit) any = true;
+      li.hidden = !hit || (!q && !state.serveAll && li.classList.contains('extra')); if (hit) any = true;
+      if (q && hit && li.parentNode.id === 'serveMonthly') monthHit = true;
       li.querySelectorAll('.hl').forEach(function (sp) {
         var txt = sp.textContent;
         sp.innerHTML = q && hit ? esc(txt).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '<mark>$&</mark>') : esc(txt);
@@ -862,6 +935,11 @@
     });
     var msg = $('serve').querySelector('.nomatch'); if (msg) msg.remove();
     if (q && !any) $('serve').insertAdjacentHTML('beforeend', '<li class="full nomatch"><span class="empty">' + esc(t('noName')) + '</span></li>');
+    if (monthHit) $('serveMonthlyBlock').open = true;
+    var extra = state.serveExtra || 0;
+    $('serveMore').hidden = !!q || !extra;
+    $('serveMore').textContent = state.serveAll ? t('less') : fmt(t('moreN'), { n: extra });
+    renderMy(q, any);
   }
 
   function syncUrl() {
@@ -897,9 +975,10 @@
     window.ChurchAccount.mount($('acctSlot'), {
       app: 'bulletin',
       getLang: function () { return state.lang; },
-      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode() }; },
-      merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme }; },
+      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode(), read: readStore() }; },
+      merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme, read: Object.assign({}, local.read || {}, server.read || {}) }; },
       apply: function (m) {
+        if (m.read && typeof m.read === 'object' && JSON.stringify(m.read) !== JSON.stringify(readStore())) { store('bb_read', JSON.stringify(m.read)); render(); }
         if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); }
         var redraw = false;
         if ([1, 2, 3].indexOf(Number(m.size)) >= 0 && Number(m.size) !== state.size) { state.size = Number(m.size); store('bb_size', String(state.size)); redraw = true; }
@@ -970,6 +1049,14 @@
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });
   $('serveSearch').addEventListener('input', filterServe);
+  $('bibleHome').addEventListener('click', function () { store('bb_biblehome', '1'); setTimeout(function () { $('bibleHome').hidden = true; }, 500); });
+  $('serveMore').addEventListener('click', function () { state.serveAll = !state.serveAll; filterServe(); });
+  $('myServe').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-my]'); if (!b) return;
+    if (b.getAttribute('data-my') === 'save') { store('bb_myname', $('serveSearch').value.trim()); $('serveSearch').value = ''; }
+    else { try { localStorage.removeItem('bb_myname'); } catch (x) {} $('serveSearch').focus(); }
+    render();
+  });
   $('serveTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-sweek]'); if (b) { state.serveWeek = b.getAttribute('data-sweek'); render(); } });
   $('readings').addEventListener('click', function (e) {
     var bt = e.target.closest('button.r-link');
@@ -1000,7 +1087,7 @@
     var d = e.target.closest('[data-rday]');
     if (d) { state.readDay = Number(d.getAttribute('data-rday')); render(); return; }
     var c = e.target.closest('[data-rchk]');
-    if (c) { var m = readStore(), k = c.getAttribute('data-rchk'); if (m[k]) delete m[k]; else m[k] = Date.now(); store('bb_read', JSON.stringify(m)); render(); }
+    if (c) { var m = readStore(), k = c.getAttribute('data-rchk'); if (m[k]) delete m[k]; else m[k] = Date.now(); store('bb_read', JSON.stringify(m)); syncAccount({ read: m }); render(); }
   });
   $('themeBtn').addEventListener('click', function () {
     var next = { auto: 'light', light: 'dark', dark: 'auto' }[themeMode()];
