@@ -41,6 +41,8 @@ a{color:var(--blue)}
 .seg{display:flex;background:#e8eef5;border-radius:999px;padding:3px}
 .seg button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+#lang{margin-left:auto}
+@media (max-width:420px){.seg button{padding:0 9px}.bar-in{gap:6px}.bar-in .ca-btn{width:40px;min-width:40px;height:40px}}
 
 /* 이번 주 — 자연 사진 위의 말씀 */
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0a6fb8,#22b2e9)}
@@ -121,6 +123,7 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
       <button type="button" data-l="en" lang="en">EN</button>
       <button type="button" data-l="es" lang="es">ES</button>
     </div>
+    <span id="acct" style="display:flex"></span>
   </div>
 </header>
 
@@ -141,6 +144,7 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
 </main>
 <dialog id="insDlg"><div class="ins-box"><p class="ins-title" id="insTitle"></p><ol class="ins-steps" id="insSteps"></ol><div class="ins-arrow" id="insArrow" aria-hidden="true">↓</div><button type="button" class="ok" id="insOk"></button></div></dialog>
 
+<script src="../account.js"></script>
 <script>
 {
 const T={
@@ -148,17 +152,17 @@ const T={
     ios:['🍎 아이폰 (사파리)',['화면 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요','메뉴에서 <b>「공유」</b> {share} 를 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!<small>홈 화면에 「성구암송」 아이콘이 생깁니다</small>']],
     iosChrome:['🍎 아이폰 (크롬)',['주소창 <b>오른쪽 공유 버튼</b> {share} 을 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!']],
     and:['🤖 안드로이드 (크롬)',['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요','<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요','<b>「설치」</b>(또는 「추가」)를 누르면 끝!']],
-    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.'},
+    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.',memo:'외웠어요',memoDone:'✓ 외웠어요'},
   en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',inst:'Add to Home Screen',instSub:'Open it like an app, in one tap',instGo:'Show me how',later:'Later',ok:'OK',installed:'Added to Home Screen',
     ios:['🍎 iPhone (Safari)',['Tap the <b>icon left of the address bar</b> {menu} at the bottom','Tap <b>“Share”</b> {share} in the menu','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     iosChrome:['🍎 iPhone (Chrome)',['Tap the <b>Share button</b> {share} at the right of the address bar','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     and:['🤖 Android (Chrome)',['Tap <b>⋮ (3 dots)</b> at the top right of Chrome','Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>','Tap <b>“Install”</b> (or “Add”). Done!']],
-    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.'},
+    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.',memo:'Memorized',memoDone:'✓ Memorized'},
   es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',inst:'Agregar a inicio',instSub:'Ábralo como una app, con un toque',instGo:'Ver cómo',later:'Después',ok:'Entendido',installed:'Agregado a la pantalla de inicio',
     ios:['🍎 iPhone (Safari)',['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo','Toque <b>«Compartir»</b> {share} en el menú','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     iosChrome:['🍎 iPhone (Chrome)',['Toque el <b>botón Compartir</b> {share} a la derecha de la barra','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     and:['🤖 Android (Chrome)',['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome','Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>','Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!']],
-    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.'}
+    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.',memo:'Memorizado',memoDone:'✓ Memorizado'}
 };
 const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
 
@@ -194,6 +198,9 @@ function pickLang(){
 }
 function saveLang(l){store('bb_lang',l);try{document.cookie='bb_lang='+l+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
 
+/* 「외웠어요」: 주(일요일 날짜)마다 표시. 로그인하면 구글 계정에 저장돼 다른 기기와 같습니다 (account.js) */
+let done=(()=>{try{return JSON.parse(store('mem_done')||'{}')||{}}catch(e){return {}}})();
+function saveDone(){store('mem_done',JSON.stringify(done));if(window.ChurchAccount)ChurchAccount.save({done})}
 let lang=pickLang(),data=null,off=0,hide={'-1':false,'0':false,'1':false},heroPool=[],heroIdx=0,flip=false;
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -247,7 +254,8 @@ function render(){
     '<p class="hint">'+(hide[0]?esc(t.tap):'')+'</p>'+
     '<div class="tools">'+sayBtn(0,'btn')+'<button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
     '<button class="btn" type="button" id="copyBtn">'+esc(t.copy)+'</button>'+
-    '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button></div>';
+    '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button>'+
+    '<button class="btn memo" type="button" id="memoBtn" aria-pressed="'+!!done[iso(sun)]+'">'+esc(done[iso(sun)]?t.memoDone:t.memo)+'</button></div>';
   document.getElementById('side').innerHTML=[[-1,off?t.before:t.last],[1,off?t.after:t.next]].map(([n,lbl])=>{
     const s=addDays(sun,7*n),e=entryFor(s);
     return '<article class="sc"><div class="img" id="img'+n+'"><span>'+esc(lbl)+'</span></div><div class="body">'+
@@ -349,7 +357,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)go(0);else if(h!==iso(base()))goDate(h)});
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-l]');
-  if(b){stopSay();lang=b.dataset.l;saveLang(lang);render();return}
+  if(b){stopSay();lang=b.dataset.l;saveLang(lang);render();if(window.ChurchAccount)ChurchAccount.repaint();return}
+  if(ev.target.closest('#memoBtn')){const k=iso(base());if(done[k])delete done[k];else done[k]=Date.now();saveDone();render();return}
   const sb=ev.target.closest('[data-say]');if(sb){say(sb.dataset.say);return}
   const hb=ev.target.closest('[data-hide]');if(hb){const k=hb.dataset.hide;hide[k]=!hide[k];render();return}
   if(ev.target.closest('#photoBtn')){heroIdx=(heroIdx+1)%heroPool.length;setHero();return}
@@ -359,6 +368,12 @@ document.addEventListener('click',ev=>{
     try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=T[lang].copied;setTimeout(()=>{c.textContent=T[lang].copy},1600)},()=>{})}catch(err){}}
 });
 
+if(window.ChurchAccount)ChurchAccount.mount(document.getElementById('acct'),{
+  app:'memory',getLang:()=>lang,
+  collect:()=>({done}),
+  merge:(server,local)=>({done:Object.assign({},local.done||{},server.done||{})}),
+  apply:m=>{done=m.done||{};store('mem_done',JSON.stringify(done));render()}
+});
 renderTop();
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   data=d;
