@@ -57,7 +57,24 @@
         logout: function () { return a.signOut(auth); },
         pull: function (uid) { return f.getDoc(ref(uid)).then(function (s) { return s.exists() ? s.data() : null; }); },
         // mergeFields: 준 칸만 통째로 바꿉니다(merge:true 는 안쪽 맵을 합쳐서 지운 「외웠어요」가 되살아남)
-        push: function (uid, patch) { return f.setDoc(ref(uid), patch, { mergeFields: Object.keys(patch) }); }
+        push: function (uid, patch) { return f.setDoc(ref(uid), patch, { mergeFields: Object.keys(patch) }); },
+        // 매일 성경 앱의 기록(users/{uid}.state: log·done·plans). 읽기만 하거나, 최신 값을 읽은 뒤 바꿔 씁니다
+        bibleGet: function (uid) { return f.getDoc(f.doc(db, 'users', uid)).then(function (s) { return s.exists() && s.data().state || null; }); },
+        bibleUpdate: function (uid, fn) {
+          var r = f.doc(db, 'users', uid);
+          return f.runTransaction(db, function (tx) {
+            return tx.get(r).then(function (snap) {
+              var st = snap.exists() && snap.data().state || {};
+              var cur = { log: st.log || {}, done: st.done || {}, plans: st.plans || [] };
+              fn(cur);
+              var now = Date.now();
+              // updatedAt 을 올려야 매일 성경 앱이 다음에 열 때 이 기록을 받아 합칩니다
+              if (snap.exists()) tx.update(r, { 'state.log': cur.log, 'state.done': cur.done, 'state.updatedAt': now });
+              else tx.set(r, { state: { log: cur.log, done: cur.done, updatedAt: now } });
+              return { log: cur.log, done: cur.done, plans: cur.plans, updatedAt: now };
+            });
+          });
+        }
       };
       a.onAuthStateChanged(auth, onUser);
       return api;
@@ -159,6 +176,11 @@
     /* 로그인돼 있으면 바뀐 값을 저장합니다. 아니면 아무것도 하지 않습니다 */
     save: function (patch) { if (user && api) return api.push(user.uid, patch).catch(function () {}); return Promise.resolve(); },
     user: function () { return user; },
+    /* 매일 성경 기록: 로그인 안 했으면 null */
+    bible: {
+      get: function () { return user && api ? api.bibleGet(user.uid) : Promise.resolve(null); },
+      update: function (fn) { return user && api ? api.bibleUpdate(user.uid, fn) : Promise.resolve(null); }
+    },
     repaint: paint
   };
 })();

@@ -68,9 +68,9 @@
   };
 
   // 개편(2026-12) 추가 문구
-  Object.assign(T.ko, { readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
-  Object.assign(T.en, { readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
-  Object.assign(T.es, { readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
+  Object.assign(T.ko, { readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
+  Object.assign(T.en, { readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
+  Object.assign(T.es, { readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
   Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
   Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
   Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
@@ -705,6 +705,70 @@
   }
 
   /* ── 이번 주 읽을 곳 (매일 성경 앱 「이번 주 읽을 곳」과 같은 모양): 요일 → 장 타일, 읽음 표시는 이 기기에 저장 ── */
+  /* ── 읽음 표시: 로그인하면 매일 성경 앱과 같은 기록(계정의 log·done)을 쓰고, 아니면 이 기기에만 저장 ──
+     매일 성경의 교회 묵상 일정표는 data/reading-plan.json 을 장 단위로 펼친 것이라, 같은 방법으로 칸 번호를 맞춥니다 */
+  function chaptersOf(r) { var out = []; for (var c = r.c1; c <= (r.c2 || r.c1); c++) out.push(r.book + '.' + c); return out; }
+  function planItems(d) {
+    var out = [];
+    ((state.plan && state.plan[d]) || []).forEach(function (e) {
+      if (/^\s*\(/.test(e)) return;
+      BibleReader.parse(e).forEach(function (r) { if (!r.v1) out = out.concat(chaptersOf(r)); });
+    });
+    return out;
+  }
+  function churchKey(plans, d) {
+    var p = (plans || []).filter(function (x) { return String(x.id).indexOf('church:') === 0 && String(x.year) === d.slice(0, 4) && x.start <= d; })[0];
+    return p ? p.year + ':' + p.id : null;
+  }
+  function weekDates(d) { var out = [], x = new Date(d + 'T00:00'); for (var i = 0; i < 7; i++) { out.push(isoOf(x)); x.setDate(x.getDate() + 1); } return out; }
+  function chapterRead(bs, d, ch) {
+    var key = churchKey(bs.plans, d), idx = planItems(d).indexOf(ch);
+    if (key && idx >= 0 && bs.done[key] && bs.done[key][d] && bs.done[key][d][idx]) return true;
+    return weekDates(d).some(function (x) { return (bs.log[x] || []).indexOf(ch) !== -1; });
+  }
+  function tileOn(day, r) {
+    if (state.bible && day.date) { var d = isoOf(day.date); return chaptersOf(r).every(function (ch) { return chapterRead(state.bible, d, ch); }); }
+    return !!readStore()[day.key + '|' + BibleReader.label(r, 'ko')];
+  }
+  function laToday() { return localISO(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }))); }
+  function applyRead(bs, d, chs, on) {
+    var key = churchKey(bs.plans, d), items = planItems(d), today = laToday();
+    chs.forEach(function (ch) {
+      var idx = items.indexOf(ch);
+      if (on) {
+        if (key && idx >= 0) ((bs.done[key] = bs.done[key] || {})[d] = bs.done[key][d] || {})[idx] = today;
+        var log = (bs.log[today] = bs.log[today] || []); if (log.indexOf(ch) === -1) log.push(ch);
+      } else {
+        if (key && idx >= 0 && bs.done[key] && bs.done[key][d]) { delete bs.done[key][d][idx]; if (!Object.keys(bs.done[key][d]).length) delete bs.done[key][d]; if (!Object.keys(bs.done[key]).length) delete bs.done[key]; }
+        weekDates(d).concat([today]).forEach(function (x) { var l = bs.log[x]; if (!l) return; var i = l.indexOf(ch); if (i !== -1) l.splice(i, 1); if (!l.length) delete bs.log[x]; });
+      }
+    });
+  }
+  function toggleRead(day, r, localId, on) {
+    if (!day || !r) return;
+    if (state.bible && day.date && window.ChurchAccount) {
+      var d = isoOf(day.date), chs = chaptersOf(r);
+      applyRead(state.bible, d, chs, on); render(); // 바로 보이게
+      window.ChurchAccount.bible.update(function (cur) { applyRead(cur, d, chs, on); })
+        .then(function (res) { if (res) { state.bible = res; render(); } })
+        .catch(function () { toast(t('saveFail')); loadBible(); });
+      return;
+    }
+    var m = readStore(); if (on) m[localId] = Date.now(); else delete m[localId];
+    store('bb_read', JSON.stringify(m)); render();
+  }
+  function loadBible() {
+    if (!window.ChurchAccount || !window.ChurchAccount.user()) return;
+    window.ChurchAccount.bible.get().then(function (st) {
+      if (!window.ChurchAccount.user()) return;
+      st = st || {};
+      state.bible = { log: st.log || {}, done: st.done || {}, plans: st.plans || [] };
+      render();
+    }).catch(function () {});
+  }
+  // 매일 성경에서 읽고 돌아오면 새 기록을 다시 받아 옵니다
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && state.bible) loadBible(); });
+
   function readStore() { try { return JSON.parse(store('bb_read') || '{}') || {}; } catch (e) { return {}; } }
   function renderReadings(items, weekStart, todayIdx, from) {
     $('sec-readings').hidden = !items.length;
@@ -712,7 +776,6 @@
     if (from && from !== state.lang) h.insertAdjacentHTML('beforeend', fromTag(from));
     if (!items.length) { $('readings').innerHTML = ''; return; }
     if (state.readDay == null || state.readDay >= items.length) state.readDay = todayIdx >= 0 && todayIdx < items.length ? todayIdx : 0;
-    var done = readStore();
     var days = items.map(function (s, i) {
       var p = split(s), d = null;
       if (weekStart) { d = new Date(weekStart); d.setDate(weekStart.getDate() + i); }
@@ -722,19 +785,20 @@
       return { label: p[0], date: d, refsTxt: refsTxt, refs: refs, key: key };
     });
     var cur = days[state.readDay];
+    state.readCur = cur;
     var strip = '<div class="days" role="tablist">' + days.map(function (d, i) {
-      var n = d.refs.length, got = d.refs.filter(function (r) { return done[d.key + '|' + BibleReader.label(r, 'ko')]; }).length;
+      var n = d.refs.length, got = d.refs.filter(function (r) { return tileOn(d, r); }).length;
       return '<button type="button" class="day' + (i === todayIdx ? ' now' : '') + (n && got === n ? ' full' : '') + '" data-rday="' + i + '" role="tab" aria-selected="' + (i === state.readDay) + '"><span>' + esc(d.label) + '</span><i>' + (d.date ? d.date.getDate() : '') + '</i></button>';
     }).join('') + '</div>';
     var body;
     if (cur.refs.length) {
       var got = 0;
       var tiles = cur.refs.map(function (r) {
-        var lb = BibleReader.label(r, state.lang), id = cur.key + '|' + BibleReader.label(r, 'ko'), on = !!done[id];
+        var lb = BibleReader.label(r, state.lang), id = cur.key + '|' + BibleReader.label(r, 'ko'), on = tileOn(cur, r);
         if (on) got++;
         var m = lb.match(/^(.*?)\s*(\d[\d\s:\-–,]*\S*)$/) || [null, lb, ''];
         return '<div class="rd-tile' + (on ? ' on' : '') + '"><a class="rd-go" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener" title="' + esc(t('readOpen')) + '"><small>' + esc(m[1]) + '</small><b>' + esc(m[2] || '') + '</b></a>' +
-          '<button type="button" class="chk" data-rchk="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc(lb + ' ' + t('readMark')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+          '<button type="button" class="chk" data-rchk="' + esc(id) + '" data-ri="' + cur.refs.indexOf(r) + '" aria-pressed="' + on + '" aria-label="' + esc(lb + ' ' + t('readMark')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
       }).join('');
       var pct = Math.round(got * 100 / cur.refs.length);
       body = '<div class="rd-prog"><div class="rd-prog-top"><span>' + esc((state.readDay === todayIdx ? t('today') + ' ' : cur.label + ' · ') + t('readProg')) + '</span><b>' + got + '/' + cur.refs.length + '</b></div><div class="rd-bar"><i style="width:' + pct + '%"></i></div></div>' +
@@ -975,10 +1039,10 @@
     window.ChurchAccount.mount($('acctSlot'), {
       app: 'bulletin',
       getLang: function () { return state.lang; },
-      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode(), read: readStore() }; },
-      merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme, read: Object.assign({}, local.read || {}, server.read || {}) }; },
+      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode() }; },
+      merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme }; },
+      onUser: function (u) { state.bible = null; render(); if (u) loadBible(); },
       apply: function (m) {
-        if (m.read && typeof m.read === 'object' && JSON.stringify(m.read) !== JSON.stringify(readStore())) { store('bb_read', JSON.stringify(m.read)); render(); }
         if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); }
         var redraw = false;
         if ([1, 2, 3].indexOf(Number(m.size)) >= 0 && Number(m.size) !== state.size) { state.size = Number(m.size); store('bb_size', String(state.size)); redraw = true; }
@@ -1087,7 +1151,7 @@
     var d = e.target.closest('[data-rday]');
     if (d) { state.readDay = Number(d.getAttribute('data-rday')); render(); return; }
     var c = e.target.closest('[data-rchk]');
-    if (c) { var m = readStore(), k = c.getAttribute('data-rchk'); if (m[k]) delete m[k]; else m[k] = Date.now(); store('bb_read', JSON.stringify(m)); syncAccount({ read: m }); render(); }
+    if (c) toggleRead(state.readCur, state.readCur.refs[Number(c.getAttribute('data-ri'))], c.getAttribute('data-rchk'), c.getAttribute('aria-pressed') !== 'true');
   });
   $('themeBtn').addEventListener('click', function () {
     var next = { auto: 'light', light: 'dark', dark: 'auto' }[themeMode()];
