@@ -200,7 +200,7 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 /* ── 암송: 사진 위 명조 말씀 ── */
 .memory { overflow: hidden; color: #fff; border: 0; background: linear-gradient(160deg, #36464F, #222B30); text-align: center; padding: 1.25rem 1.2rem 1.2rem; min-height: 340px; display: flex; flex-direction: column; box-shadow: var(--shadow-2); }
 .mem-photo { position: absolute; inset: 0; margin: 0; background: center / cover no-repeat; z-index: 0; }
-.memory::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,18,20,.45), rgba(14,18,20,.62) 50%, rgba(14,18,20,.86)); }
+.memory::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,16,22,.58), rgba(14,16,22,.66) 45%, rgba(14,16,22,.86)); }
 .memory > *:not(.mem-photo) { position: relative; z-index: 1; }
 .mem-photo figcaption { position: absolute; right: .7rem; bottom: .55rem; z-index: 2; font-size: .68rem; }
 .mem-photo figcaption a { color: rgba(255,255,255,.75); text-decoration: none; }
@@ -212,7 +212,7 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 .chip-btn[aria-pressed="true"] { background: #fff; color: #261D17; border-color: #fff; }
 .present-btn { padding: 0; width: 40px; display: inline-grid; place-items: center; font-size: 1.05rem; }
 .verse-theme { align-self: center; margin: 1.4rem 0 .2rem; padding: .15rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #F3D9A4; letter-spacing: .04em; border: 1px solid rgba(243,217,164,.45); }
-.verse { margin: 1rem auto .6rem; max-width: 30em; font-family: var(--serif); font-size: 1.42rem; line-height: 1.85; font-weight: 500; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.35); flex: 1; display: flex; align-items: center; justify-content: center; }
+.verse { margin: 1rem auto .6rem; max-width: 30em; font-family: var(--serif); font-size: 1.42rem; line-height: 1.85; font-weight: 500; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.45); flex: 1; display: flex; align-items: center; justify-content: center; }
 .verse.practice { display: block; }
 .verse .w { border-radius: 6px; transition: background .15s; }
 .verse.practice .w.h { background: rgba(255,255,255,.28); color: transparent; cursor: pointer; }
