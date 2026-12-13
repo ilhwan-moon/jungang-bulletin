@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#005599">
+  <meta name="theme-color" content="#F9F5EF">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -79,6 +79,14 @@
   </div>
 
   <main id="main" class="wrap">
+    <section class="banner" id="banner" aria-hidden="true">
+      <div class="banner-photo" id="bannerPhoto"></div>
+      <div class="banner-in">
+        <p class="banner-k"><span class="dot"></span><span data-church></span></p>
+        <p class="banner-t" id="bannerTitle"></p>
+        <p class="banner-s" id="bannerSub"></p>
+      </div>
+    </section>
     <div id="notice" class="notice" hidden></div>
 
     <nav class="quicknav" aria-label="Sections" id="quicknav"></nav>
@@ -87,6 +95,7 @@
       <div class="col-main">
         <!-- 가장 중요한 주일 말씀 -->
         <section class="card hero" id="sec-sermon" aria-labelledby="h-sermon">
+          <div class="hero-photo" id="heroPhoto"></div>
           <h2 class="eyebrow" id="h-sermon"><span class="ico" data-ico="bible"></span><span data-i18n="sermon"></span></h2>
           <p class="sermon-title" id="sermonTitle"></p>
           <div class="sermon-meta">
@@ -104,13 +113,17 @@
             </div>
           </div>
           <div class="video" id="videoBlock"></div>
+          <p class="scripture-text" id="scriptureText" hidden></p>
+        </section>
+
+        <!-- 예배 안내 -->
+        <section class="card worship" id="sec-worship" aria-labelledby="h-worship">
+          <h2 class="eyebrow" id="h-worship"><span class="badge"><span class="ico" data-ico="clock"></span></span><span data-i18n="worship"></span></h2>
           <div class="times" id="timesBlock">
-            <h3 class="sub"><span class="ico" data-ico="clock"></span><span data-i18n="serviceTimes"></span></h3>
             <ul class="time-list" id="serviceTimes"></ul>
           </div>
-          <p class="scripture-text" id="scriptureText" hidden></p>
           <div class="hymns" id="hymnsBlock">
-            <h3 class="sub"><span class="ico" data-ico="music"></span><span data-i18n="hymns"></span></h3>
+            <h3 class="sub"><span data-i18n="hymns"></span></h3>
             <ol class="hymn-list" id="hymns"></ol>
           </div>
           <p class="fellow" id="fellowshipRow"><span class="fellow-k" data-i18n="fellowship"></span> <span id="fellowship"></span></p>
@@ -129,7 +142,7 @@
               <button type="button" class="chip-btn present-btn" id="presentBtn"><span aria-hidden="true">📽</span><span class="sr" data-i18n="present"></span></button>
             </div>
           </div>
-          <figure class="mem-photo" id="memPhoto" hidden><figcaption><a href="https://unsplash.com" target="_blank" rel="noopener">Photo: Unsplash</a></figcaption></figure>
+          <figure class="mem-photo" id="memPhoto" hidden><figcaption><a href="https://unsplash.com" target="_blank" rel="noopener">Photo · Unsplash</a></figcaption></figure>
           <p class="verse-theme" id="memoryTheme"></p>
           <blockquote class="verse" id="memoryText"></blockquote>
           <p class="verse-ref" id="memoryRef"></p>
@@ -149,20 +162,21 @@
 
         <!-- 이번 주 묵상 말씀 -->
         <section class="card" id="sec-readings" aria-labelledby="h-readings">
-          <h2 class="eyebrow" id="h-readings"><span class="ico" data-ico="book"></span><span data-i18n="readings"></span></h2>
+          <h2 class="eyebrow" id="h-readings"><span class="badge"><span class="ico" data-ico="book"></span></span><span data-i18n="readings"></span></h2>
           <p class="read-hint" id="readHint"></p>
-          <ul class="read-list" id="readings"></ul>
+          <div class="read-week" id="readings"></div>
         </section>
       </div>
 
       <div class="col-side">
         <section class="card" id="sec-news" aria-labelledby="h-news">
-          <h2 class="eyebrow" id="h-news"><span class="ico" data-ico="bell"></span><span data-i18n="news"></span></h2>
+          <h2 class="eyebrow" id="h-news"><span class="badge"><span class="ico" data-ico="bell"></span></span><span data-i18n="news"></span></h2>
           <ol class="news-list" id="news"></ol>
         </section>
 
         <section class="card" id="sec-schedule" aria-labelledby="h-schedule">
-          <h2 class="eyebrow" id="h-schedule"><span class="ico" data-ico="calendar"></span><span data-i18n="schedule"></span></h2>
+          <h2 class="eyebrow" id="h-schedule"><span class="badge"><span class="ico" data-ico="calendar"></span></span><span data-i18n="schedule"></span></h2>
+          <div class="mini-cal" id="miniCal"></div>
           <ul class="sched-list" id="schedule"></ul>
           <div id="meetingsBlock">
             <h3 class="sub2" data-i18n="meetings"></h3>
@@ -171,7 +185,8 @@
         </section>
 
         <section class="card" id="sec-serve" aria-labelledby="h-serve">
-          <h2 class="eyebrow" id="h-serve"><span class="ico" data-ico="hands"></span><span data-i18n="serve"></span></h2>
+          <h2 class="eyebrow" id="h-serve"><span class="badge"><span class="ico" data-ico="hands"></span></span><span data-i18n="serve"></span></h2>
+          <div class="tabs" id="serveTabs" role="tablist" hidden></div>
           <div class="serve-search" id="serveSearchWrap">
             <label for="serveSearch" class="sr" data-i18n="findName"></label>
             <input id="serveSearch" type="search" autocomplete="off">
@@ -184,7 +199,7 @@
         </section>
 
         <section class="card" id="sec-prayer" aria-labelledby="h-prayer">
-          <h2 class="eyebrow" id="h-prayer"><span class="ico" data-ico="pray"></span><span data-i18n="prayer"></span></h2>
+          <h2 class="eyebrow" id="h-prayer"><span class="badge"><span class="ico" data-ico="pray"></span></span><span data-i18n="prayer"></span></h2>
           <ul class="prayer-list" id="prayer"></ul>
         </section>
 
