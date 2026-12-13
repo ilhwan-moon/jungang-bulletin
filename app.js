@@ -625,7 +625,7 @@
 
   // 일정 줄('11/11(수) | 수요기도회 …')에서 날짜를 읽어 같은 날끼리 묶음 (날짜를 못 읽으면 한 줄씩 그대로)
   function localISO(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function daysUntil(iso) { var n = new Date(); return Math.round((new Date(iso + 'T00:00') - new Date(localISO(n) + 'T00:00')) / 864e5); }
+  function daysUntil(iso) { var n = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })); return Math.round((new Date(iso + 'T00:00') - new Date(localISO(n) + 'T00:00')) / 864e5); }
   function scheduleGroups(b, lines) {
     var base = (b && b.date && /^\d{4}-\d{2}-\d{2}/.test(b.date)) ? new Date(b.date.slice(0, 10) + 'T00:00') : new Date();
     var groups = [], WD = DAYS[state.lang] || DAYS.ko;
@@ -633,12 +633,16 @@
       var p = split(line), head = p.length > 1 ? p[0] : '', what = p.length > 1 ? p.slice(1).join(' · ') : String(line);
       var m = head.match(/(\d{1,2})\s*[\/.월]\s*(\d{1,2})/);
       var mo = m && +m[1], da = m && +m[2], y = base.getFullYear();
-      if (!m || mo < 1 || mo > 12 || da < 1 || da > 31) { groups.push({ iso: '', rows: [{ what: String(line) }] }); return; }
-      if (mo < base.getMonth() + 1 - 6) y++; else if (mo > base.getMonth() + 1 + 6) y--;
-      var iso = y + '-' + String(mo).padStart(2, '0') + '-' + String(da).padStart(2, '0');
-      var g = groups[groups.length - 1];
-      if (g && g.iso === iso) g.rows.push({ what: what });
-      else groups.push({ iso: iso, mo: mo, da: da, wd: WD[new Date(iso + 'T00:00').getDay()], rows: [{ what: what }] });
+      if (m && mo >= 1 && mo <= 12) { if (mo < base.getMonth() + 1 - 6) y++; else if (mo > base.getMonth() + 1 + 6) y--; }
+      var dt = m ? new Date(y, mo - 1, da) : null;
+      if (!dt || dt.getMonth() !== mo - 1 || dt.getDate() !== da) { groups.push({ iso: '', rows: [{ what: String(line) }] }); return; }
+      var iso = localISO(dt);
+      // 날짜 앞칸의 남은 글(시간 등)은 제목 앞에 붙여 보존: '2/24 7 PM | 행사' → '7 PM · 행사'
+      var rest = head.replace(m[0], '').replace(/[()（）]/g, ' ').replace(/(주일|일|월|화|수|목|금|토|Sun|Mon|Tue|Wed|Thu|Fri|Sat|Dom|Lun|Mar|Mié|Mie|Jue|Vie|Sáb|Sab)\.?(?![A-Za-z가-힣])/gi, ' ').replace(/\s+/g, ' ').trim();
+      if (rest) what = rest + ' · ' + what;
+      var g = groups.filter(function (x) { return x.iso === iso; })[0];
+      if (g) g.rows.push({ what: what });
+      else groups.push({ iso: iso, mo: mo, da: da, wd: WD[dt.getDay()], rows: [{ what: what }] });
     });
     return groups;
   }
