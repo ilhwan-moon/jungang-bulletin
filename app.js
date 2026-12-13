@@ -192,18 +192,6 @@
   }
   // 암송 말씀 위 자연 사진 (Unsplash License, 출처는 docs/photo-credits.md). 주마다 다른 사진, 못 받으면 숨김
   var NATURE = ['1506905925346-21bda4d32df4', '1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1501785888041-af3ef285b470', '1433086966358-54859d0ed716', '1470252649378-9c29740c9fa8', '1472214103451-9374bd1c798e', '1507525428034-b723cf961d3e', '1519681393784-d120267933ba'];
-  function photoUrl(id, w) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=70'; }
-  // 사진을 다 받은 뒤에만 배경으로 (못 받으면 색 배경 그대로)
-  function setPhoto(el, id, w) {
-    if (!el || el.getAttribute('data-id') === id) return;
-    el.setAttribute('data-id', id);
-    var u = photoUrl(id, w), im = new Image();
-    im.onload = function () { if (el.getAttribute('data-id') === id) { el.style.backgroundImage = 'url("' + u + '")'; el.classList.add('on'); } };
-    im.src = u;
-  }
-  var FOREST = ['1441974231531-c6227db76b6e', '1418065460487-3e41a6c84dc5', '1511497584788-876760111969', '1447752875215-b2761acb3c5d'];
-  function weekNo(iso) { return iso ? Math.floor(Date.parse(iso + 'T00:00:00Z') / 6048e5) : 0; }
-  function pick(list, n) { return list[((n % list.length) + list.length) % list.length]; }
   var photoFor = null;
   function showPhoto(iso) {
     var el = $('memPhoto'); if (!el) return;
@@ -492,10 +480,6 @@
     var idx = state.weeks.indexOf(state.week);
     $('prevWeek').disabled = idx === -1 || idx >= state.weeks.length - 1;
     $('nextWeek').disabled = idx <= 0;
-    $('bannerTitle').textContent = b ? formatSunday(b.date, L) : '';
-    $('bannerSub').textContent = t('bulletin');
-    setPhoto($('bannerPhoto'), '1464822759023-fed622ff2c3b', 1400);
-    setPhoto($('heroPhoto'), pick(FOREST, weekNo(b && b.date)), 1000);
     $('weekTag').textContent = b ? (state.failed ? t('savedTag') : b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
 
     // 알림
