@@ -293,14 +293,14 @@ function doGet(e) {
 }
 
 /* 주일 소식 방문자 수 (그 주 소식지만). 페이지가 hit=1 을 보낼 때만 셉니다.
- * c = 이 기기에서 이미 센 주 목록 → 같은 기기는 한 주에 한 번만. 이름·IP 같은 개인 정보는 저장하지 않습니다. */
+ * seen = 이 기기에서 이미 센 주 목록 → 같은 기기는 한 주에 한 번만. 이름·IP 같은 개인 정보는 저장하지 않습니다. */
 function withViews_(body, p) {
   try {
     const target = (JSON.parse(body).bulletin || {}).date;
     if (!target || !/^\d{4}-\d{2}-\d{2}$/.test(target)) return body;
     const props = PropertiesService.getScriptProperties(), key = 'views_' + target;
     let n = Number(props.getProperty(key) || 0);
-    const seen = String((p && p.c) || '').split(',');
+    const seen = String((p && p.seen) || '').split(',');
     if (p && p.hit === '1' && seen.indexOf(target) === -1) {
       const lock = LockService.getScriptLock();
       if (lock.tryLock(3000)) {

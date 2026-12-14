@@ -290,7 +290,7 @@
     }
     var req;
     if (CFG.API_URL) {
-      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 'hit=1&c=' + encodeURIComponent(counted().join(',')) + '&t=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
+      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 'hit=1&seen=' + encodeURIComponent(counted().join(',')) + '&t=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     } else {
       state.demo = true;
