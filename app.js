@@ -68,9 +68,9 @@
   };
 
   // 개편(2026-12) 추가 문구
-  Object.assign(T.ko, { readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
-  Object.assign(T.en, { readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
-  Object.assign(T.es, { readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
+  Object.assign(T.ko, { views: '{n}명 봤어요', readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
+  Object.assign(T.en, { views: '{n} views', readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
+  Object.assign(T.es, { views: '{n} visitas', readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
   Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
   Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
   Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
@@ -265,6 +265,10 @@
     return !!d && Array.isArray(d.weeks) && (d.bulletin === null || (typeof d.bulletin === 'object' && DATE_RE.test(d.bulletin.date)));
   }
   // 항상 새 소식을 먼저 받아 옵니다. 저장본은 받지 못했을 때만 씁니다. 겹친 요청은 마지막 것만 반영합니다.
+  /* 방문자 수: 이 기기에서 이미 센 주(최근 12주)를 서버에 알려 한 기기는 한 주에 한 번만 셉니다 */
+  function counted() { try { var a = JSON.parse(store('bb_counted') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function markCounted(w) { var a = counted(); if (a.indexOf(w) === -1) { a.push(w); store('bb_counted', JSON.stringify(a.slice(-12))); } }
+
   function load(week) {
     week = week || '';
     var cacheKey = 'bb_cache_' + (week || 'latest');
@@ -286,7 +290,7 @@
     }
     var req;
     if (CFG.API_URL) {
-      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
+      req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 'hit=1&c=' + encodeURIComponent(counted().join(',')) + '&t=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     } else {
       state.demo = true;
@@ -305,6 +309,7 @@
       state.checking = false;
       state.failed = false;
       data.savedAt = Date.now();
+      if (data.bulletin && typeof data.views === 'number') markCounted(data.bulletin.date);
       apply(data);
       // 서버는 없는 주를 물으면 최신 주를 줍니다. 다른 주를 그 주의 저장본으로 남기지 않습니다.
       if (!week || (data.bulletin && data.bulletin.date === week)) store(cacheKey, JSON.stringify(data));
@@ -493,6 +498,9 @@
     $('prevWeek').disabled = idx === -1 || idx >= state.weeks.length - 1;
     $('nextWeek').disabled = idx <= 0;
     setHeroPhoto(b && b.date);
+    var vc = state.resp && b && state.resp.bulletin === b && !state.failed ? state.resp.views : null;
+    $('weekViews').hidden = typeof vc !== 'number' || vc < 1;
+    if (typeof vc === 'number') $('weekViews').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + esc(fmt(t('views'), { n: vc.toLocaleString() }));
     $('weekTag').textContent = b ? (state.failed ? t('savedTag') : b.date === upcomingSundayISO() ? t('thisWeek') : idx === 0 ? t('latest') : '') : '';
 
     // 알림
