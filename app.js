@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var CFG = window.BULLETIN_CONFIG || {};
+  if (CFG.PENDING) return;   // 준비 중인 교회: 안내 화면만 (churches.js가 그린다). 다른 교회 데이터를 읽지 않는다.
   var LANGS = ['ko', 'en', 'es'];
   var LANG_NAME = { ko: '한국어', en: 'English', es: 'Español' };
 
@@ -108,7 +109,10 @@
   ];
 
   /* ── 저장소 (실패해도 동작) ── */
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  // 교회마다 저장 공간을 나눈다(LA는 예전 키 그대로). 언어·글씨·화면 모드는 교회와 상관없는 내 설정이라 공통.
+  var SHARED_KEYS = /^bb_(lang|size|theme|hint|setup|updated|church)$/;
+  var CKEY = (CFG.CHURCH && CFG.CHURCH.key) || '';
+  function store(k, v) { try { if (CKEY && !SHARED_KEYS.test(k)) k = CKEY + k; if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
@@ -219,6 +223,7 @@
   }
   // 성구암송 앱과 같은 데이터(memory/data.json)
   function loadMem() {
+    if (CFG.MEMORY === false) return;
     fetch('memory/data.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.entries) { state.mem = d; render(); } }).catch(function () {});
   }
@@ -335,7 +340,7 @@
   function buildView(data) {
     var b = data && data.bulletin;
     if (!b) return null;
-    var parsed = window.LACCParser ? window.LACCParser.fromBulletin(b) : null;
+    var parsed = window.LACCParser && CFG.PARSER !== 'generic' ? window.LACCParser.fromBulletin(b) : null;
     var manual = (data.apiVersion || 0) >= 2;
     var view = {};
     LANGS.forEach(function (l) {
@@ -407,9 +412,11 @@
   }
 
   /* ── 유튜브: 그 주일의 설교 영상 찾기 (videos.json은 GitHub Actions가 자동 갱신) ── */
-  var YT_CHANNEL = 'https://www.youtube.com/@jbchlacentral';
+  var YT_CHANNEL = CFG.CHURCH && CFG.CHURCH.key ? (CFG.YT_CHANNEL || '') : (CFG.YT_CHANNEL || 'https://www.youtube.com/@jbchlacentral');
   function loadVideos() {
-    fetch('videos.json?t=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : null; })
+    var vurl = CFG.CHURCH && CFG.CHURCH.key ? CFG.VIDEOS_URL : (CFG.VIDEOS_URL || 'videos.json');
+    if (!vurl) return;
+    fetch(vurl + '?t=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.videos) { state.videos = d.videos; render(); } }).catch(function () {});
   }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -444,7 +451,7 @@
     // 주일 예배 시간(LA 오전 10시~오후 2시)에는 라이브 바로가기
     var la = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
     var todayISO = la.getFullYear() + '-' + String(la.getMonth() + 1).padStart(2, '0') + '-' + String(la.getDate()).padStart(2, '0');
-    if (b && b.date === todayISO && la.getHours() >= 10 && la.getHours() < 14) {
+    if (YT_CHANNEL && b && b.date === todayISO && la.getHours() >= 10 && la.getHours() < 14) {
       el.innerHTML = '<a class="yt-live" href="' + YT_CHANNEL + '/live" target="_blank" rel="noopener"><span class="dot"></span>' + esc(t('watchLive')) + ' <small>YouTube ↗</small></a>';
       return;
     }
@@ -459,7 +466,8 @@
     var cname = church[L] || church.ko || '';
     document.title = cname;
     // 홈 화면 바로가기 이름도 언어에 맞게: 한국어 → LA 중앙교회 / English·Español → LA Central Church
-    var appName = L === 'ko' ? 'LA 중앙교회' : 'LA Central Church';
+    var an = CFG.APP_NAME || { ko: 'LA 중앙교회', en: 'LA Central Church' };
+    var appName = L === 'ko' ? an.ko : an.en;
     var mf = document.querySelector('link[rel="manifest"]');
     var mfHref = L === 'ko' ? 'manifest.webmanifest' : 'manifest.' + L + '.webmanifest';
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);
