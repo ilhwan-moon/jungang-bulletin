@@ -1,0 +1,82 @@
+// ─────────────────────────────────────────────────────────────
+//  교회 레지스트리 (코드 복제 없이 교회를 추가하는 곳)
+//  - 교회 추가 = 아래 CHURCHES에 항목 하나 + 그 교회 전용 Apps Script/시트 연결.
+//  - 교회마다 데이터 출처(API_URL·VIDEOS_URL)와 브라우저 저장 공간이 따로라 서로 섞이지 않는다.
+//  - LA 중앙교회(lacc)는 config.js 값을 그대로 쓰고 저장 키도 예전 그대로다.
+//  - status: 'active' 운영 중 · 'pending' 준비 중(주보 출처 등 확인 전, 안내 화면만 보인다)
+// ─────────────────────────────────────────────────────────────
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory;
+  else factory(root);
+})(typeof window !== 'undefined' ? window : this, function (win, env) {
+  'use strict';
+  env = env || {};
+  var DEFAULT = 'lacc';
+  // 새 교회 값은 일환님 확인 후 채운다(정식 이름·출처·유튜브). name은 임시 표기.
+  var CHURCHES = {
+    lacc: { status: 'active', name: null },   // config.js 값을 그대로 사용
+    sf: { status: 'pending', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church', es: 'Iglesia de San Francisco' },
+      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
+    lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
+      APP_NAME: { ko: '라스베가스 교회', en: 'Las Vegas Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
+    corona: { status: 'pending', name: { ko: '코로나 교회', en: 'Corona Church', es: 'Iglesia de Corona' },
+      APP_NAME: { ko: '코로나 교회', en: 'Corona Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
+  };
+  var SLUG_RE = /^[a-z][a-z0-9-]{1,19}$/;
+
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  // 주소의 ?church= → 전에 고른 교회 → 기본(LA). 등록되지 않은 값은 무시한다.
+  function resolve(search, saved) {
+    var m = /(?:^|[?&])church=([^&#]*)/.exec(search || '');
+    var want = m ? decodeURIComponent(m[1]).toLowerCase() : '';
+    if (SLUG_RE.test(want) && has(CHURCHES, want)) return { slug: want, explicit: true };
+    if (SLUG_RE.test(saved || '') && has(CHURCHES, saved)) return { slug: saved, explicit: false };
+    return { slug: DEFAULT, explicit: false };
+  }
+  function build(base, slug) {
+    var c = CHURCHES[slug], cfg = {};
+    Object.keys(base || {}).forEach(function (k) { cfg[k] = base[k]; });
+    if (slug !== DEFAULT) {
+      // 다른 교회는 LA 값(API·주소·전화·사이트)을 물려받지 않는다.
+      ['API_URL', 'ADDRESS', 'PHONE', 'WEBSITE', 'CHURCH_NAME'].forEach(function (k) { cfg[k] = k === 'API_URL' ? '' : (k === 'CHURCH_NAME' ? {} : ''); });
+      Object.keys(c).forEach(function (k) { if (k !== 'name' && k !== 'status') cfg[k] = c[k]; });
+      cfg.CHURCH_NAME = c.name;
+    }
+    cfg.CHURCH = { slug: slug, status: c.status, key: slug === DEFAULT ? '' : slug + '_' };
+    cfg.PENDING = c.status !== 'active';
+    return cfg;
+  }
+  function list() { return Object.keys(CHURCHES).map(function (s) { return { slug: s, status: CHURCHES[s].status, name: CHURCHES[s].name }; }); }
+
+  // 준비 중인 교회: LA 화면·데이터 없이 안내만 보여 준다(교회 이름은 textContent로만 넣는다).
+  function showPending(w, cfg, slug) {
+    var L = /^(en|es)/.test((w.navigator && w.navigator.language) || '') ? RegExp.$1 : 'ko';
+    var MSG = { ko: '교회소식 앱을 준비하고 있습니다. 곧 열립니다.', en: 'The church news app is being prepared. Coming soon.', es: 'La app de noticias de la iglesia está en preparación. Muy pronto.' };
+    var BACK = { ko: 'LA 중앙교회 소식 보기', en: 'Open LA Central Church news', es: 'Ver noticias de LA Central Church' };
+    function draw() {
+      var d = w.document, box = d.createElement('div');
+      box.id = 'churchPending';
+      box.setAttribute('role', 'main');
+      box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#F9F5EF;color:#222;font:16px/1.6 "Noto Sans KR",sans-serif';
+      var h = d.createElement('h1'); h.style.cssText = 'font-size:1.4rem;margin:0'; h.textContent = (cfg.CHURCH_NAME && (cfg.CHURCH_NAME[L] || cfg.CHURCH_NAME.ko)) || slug;
+      var p = d.createElement('p'); p.style.margin = '0'; p.textContent = MSG[L];
+      var a = d.createElement('a'); a.href = '?church=' + DEFAULT; a.textContent = BACK[L]; a.style.cssText = 'color:#005599;font-weight:600';
+      box.appendChild(h); box.appendChild(p); box.appendChild(a);
+      d.title = h.textContent;
+      d.body.appendChild(box);
+    }
+    if (w.document.body) draw(); else w.document.addEventListener('DOMContentLoaded', draw);
+  }
+
+  var api = { resolve: resolve, build: build, list: list, DEFAULT: DEFAULT, CHURCHES: CHURCHES };
+  if (!win || !win.document) return api;
+
+  var saved = null;
+  try { saved = win.localStorage.getItem('bb_church'); } catch (e) {}
+  var pick = resolve(win.location.search, saved);
+  try { if (pick.explicit) win.localStorage.setItem('bb_church', pick.slug); } catch (e) {}
+  win.BULLETIN_CONFIG = build(win.BULLETIN_CONFIG, pick.slug);
+  win.ChurchRegistry = api;
+  if (win.BULLETIN_CONFIG.PENDING) showPending(win, win.BULLETIN_CONFIG, pick.slug);
+  return api;
+});
