@@ -1,0 +1,32 @@
+{
+  "id": "./?church=sf",
+  "name": "샌프란시스코 교회 소식",
+  "short_name": "샌프란시스코 교회",
+  "description": "샌프란시스코 교회 소식",
+  "start_url": "./?church=sf&lang=ko&source=home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8c2f39",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-sf-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-sf-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-sf-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
