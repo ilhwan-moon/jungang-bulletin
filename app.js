@@ -470,8 +470,13 @@
     var an = CFG.APP_NAME || { ko: 'LA 중앙교회', en: 'LA Central Church' };
     var appName = L === 'ko' ? an.ko : an.en;
     var mf = document.querySelector('link[rel="manifest"]');
-    var mfHref = L === 'ko' ? 'manifest.webmanifest' : 'manifest.' + L + '.webmanifest';
+    var cslug = CFG.CHURCH && CFG.CHURCH.key ? CFG.CHURCH.slug : '';   // LA가 아닌 교회는 이름·아이콘·시작 주소가 그 교회 전용 매니페스트
+    var mfHref = cslug ? 'manifest.' + cslug + '.' + (L === 'ko' ? 'ko' : 'en') + '.webmanifest' : (L === 'ko' ? 'manifest.webmanifest' : 'manifest.' + L + '.webmanifest');
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);
+    if (cslug) {
+      var ti = document.querySelector('link[rel="apple-touch-icon"]'); if (ti) ti.setAttribute('href', 'apple-touch-icon-' + cslug + '.png');
+      document.querySelectorAll('link[rel="icon"]').forEach(function (ic) { ic.setAttribute('href', ic.getAttribute('sizes') === '32x32' ? 'favicon-' + cslug + '-32.png' : 'icon-' + cslug + '-192.png'); });
+    }
     var at = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     if (at) at.setAttribute('content', appName);
     document.querySelectorAll('[data-church]').forEach(function (el) { el.textContent = cname; });
@@ -1045,6 +1050,7 @@
     // 보고 있는 언어를 주소에 남겨 둠: 카톡 → 사파리/크롬으로 열기, 홈 화면에 추가할 때 언어가 그대로 따라감
     var p = new URLSearchParams(location.search);
     p.set('lang', state.lang);
+    if (CFG.CHURCH && CFG.CHURCH.key) p.set('church', CFG.CHURCH.slug);   // 홈 화면에 추가할 때 그 교회 주소가 따라가게
     p.delete('source');
     if (state.week && state.weeks[0] !== state.week) p.set('week', state.week); else p.delete('week');
     p.delete('size');
