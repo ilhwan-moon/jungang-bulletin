@@ -23,8 +23,16 @@ a = open(''); assert.strictEqual(a.cfg.CHURCH.slug, 'lacc');
 s = { bb_lang: 'ko', bb_size: '2' }; open = dev(s);
 a = open('?church=sf'); assert.strictEqual(a.cfg.CHURCH.visiting, true); assert.strictEqual(s.bb_church, 'lacc');
 a = open(''); assert.strictEqual(a.cfg.CHURCH.slug, 'lacc'); assert.strictEqual(a.cfg.API_URL, 'LA');
-// 아무 흔적 없는 사람이 주소 없이 열면 LA가 기본
-s = {}; open = dev(s); a = open(''); assert.strictEqual(a.cfg.CHURCH.slug, 'lacc'); assert.strictEqual(s.bb_church, 'lacc');
+// 아무 흔적 없는 처음 방문자가 교회 없는 주소로 열면 선택 화면(저장 안 함, 앱 데이터 안 읽음)
+s = {}; open = dev(s); a = open(''); assert.strictEqual(a.cfg.PICK, true); assert.strictEqual(s.bb_church, undefined);
+a = open('?lang=en'); assert.strictEqual(a.cfg.PICK, true);
+// 선택 화면에서 고른 교회 링크(?church=sf)를 열면 기본 교회로 저장, 이후 교회 없는 주소는 바로 그 교회
+a = open('?church=sf&lang=ko'); assert.strictEqual(a.cfg.PICK, false); assert.strictEqual(s.bb_church, 'sf');
+a = open(''); assert.strictEqual(a.cfg.PICK, false); assert.strictEqual(a.cfg.CHURCH.slug, 'sf');
+// 선택 화면 카드에서 준비 중 교회(lv)는 기본이 되지 않아 다시 선택 화면
+s = {}; open = dev(s); a = open('?church=lv'); assert.strictEqual(a.cfg.PICK, false); assert.strictEqual(s.bb_church, undefined); a = open(''); assert.strictEqual(a.cfg.PICK, true);
+// 이전 사용 흔적 있는 기기는 선택 화면 없이 LA
+s = { bb_size: '1' }; open = dev(s); a = open(''); assert.strictEqual(a.cfg.PICK, false); assert.strictEqual(a.cfg.CHURCH.slug, 'lacc'); assert.strictEqual(s.bb_church, 'lacc');
 // 준비 중인 교회 링크는 기본이 되지 않는다
 s = {}; open = dev(s); a = open('?church=lv'); assert.strictEqual(s.bb_church, undefined); assert.strictEqual(a.cfg.PENDING, true);
 console.log('default-church-browser ok');

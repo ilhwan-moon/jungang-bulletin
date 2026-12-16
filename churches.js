@@ -49,7 +49,9 @@
       return { slug: want, explicit: true, defaultSlug: DEFAULT, visiting: want !== DEFAULT, persist: !!legacy || want === DEFAULT };
     }
     if (def) return { slug: def, explicit: false, defaultSlug: def, visiting: false, persist: false };
-    return { slug: DEFAULT, explicit: false, defaultSlug: DEFAULT, visiting: false, persist: true };
+    // 기억된 교회도, 주소의 교회도 없다. 이전 사용 흔적이 있는 기기는 LA(기존 동작), 완전히 처음이면 교회 선택 화면(needPick).
+    if (legacy) return { slug: DEFAULT, explicit: false, defaultSlug: DEFAULT, visiting: false, persist: true };
+    return { slug: DEFAULT, explicit: false, defaultSlug: DEFAULT, visiting: false, persist: false, needPick: true };
   }
   function build(base, slug, pick) {
     var c = CHURCHES[slug], cfg = {};
@@ -63,6 +65,7 @@
     cfg.CHURCH = { slug: slug, status: c.status, key: slug === DEFAULT ? '' : slug + '_',
       defaultSlug: pick ? pick.defaultSlug : slug, visiting: !!(pick && pick.visiting) };
     cfg.PENDING = c.status !== 'active';
+    cfg.PICK = !!(pick && pick.needPick);   // 처음 방문자: 교회 선택 화면만 보이고 앱 데이터는 읽지 않는다
     return cfg;
   }
   function list() { return Object.keys(CHURCHES).map(function (s) { return { slug: s, status: CHURCHES[s].status, name: CHURCHES[s].name }; }); }
@@ -87,6 +90,40 @@
     if (w.document.body) draw(); else w.document.addEventListener('DOMContentLoaded', draw);
   }
 
+  // 처음 방문자 교회 선택 화면: 큰 카드 4개. 열린 교회를 고르면 그 교회 전용 주소로 이동하면서 기본 교회로 기억된다(resolve 규칙 2).
+  // 준비 중인 교회 카드는 안내 화면으로만 간다(기본 교회로 저장 안 됨).
+  var ORDER = ['lacc', 'sf', 'lv', 'corona'];
+  var PICK_TXT = {
+    ko: { h: '어느 교회 소식을 볼까요?', p: '한 번만 고르시면 다음부터는 바로 열립니다.', soon: '준비 중' },
+    en: { h: 'Which church would you like to see?', p: 'Choose once and it opens directly next time.', soon: 'Coming soon' },
+    es: { h: '¿Qué iglesia desea ver?', p: 'Elija una vez y la próxima vez se abrirá directamente.', soon: 'Próximamente' } };
+  function showPicker(w, search) {
+    var L = /^(en|es)/.test((w.navigator && w.navigator.language) || '') ? RegExp.$1 : 'ko';
+    var lm = /(?:^|[?&])lang=(ko|en|es)(?:&|$)/.exec(search || ''); if (lm) L = lm[1];
+    var T = PICK_TXT[L];
+    function draw() {
+      var d = w.document, box = d.createElement('main');
+      box.id = 'churchPicker';
+      box.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;padding:24px 16px;background:#F9F5EF;color:#222;font:16px/1.6 "Noto Sans KR",sans-serif;text-align:center';
+      var h = d.createElement('h1'); h.style.cssText = 'font-size:1.5rem;margin:8px 0'; h.textContent = T.h;
+      var p = d.createElement('p'); p.style.cssText = 'margin:0 0 18px;color:#555'; p.textContent = T.p;
+      var grid = d.createElement('div'); grid.style.cssText = 'display:grid;gap:14px;max-width:420px;margin:0 auto';
+      ORDER.forEach(function (slug) {
+        var c = CHURCHES[slug]; if (!c) return;
+        var a = d.createElement('a'); a.setAttribute('data-pick', slug);
+        a.href = '?church=' + slug + '&lang=' + L;
+        a.style.cssText = 'display:block;padding:26px 16px;border-radius:16px;background:#fff;border:2px solid #005599;color:#005599;font-weight:700;font-size:1.25rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)';
+        a.textContent = (c.name && (c.name[L] || c.name.ko)) || slug;
+        if (c.status !== 'active') { var sm = d.createElement('small'); sm.style.cssText = 'display:block;font-weight:400;font-size:.9rem;color:#777'; sm.textContent = T.soon; a.appendChild(sm); }
+        grid.appendChild(a);
+      });
+      box.appendChild(h); box.appendChild(p); box.appendChild(grid);
+      d.title = T.h;
+      d.body.appendChild(box);
+    }
+    if (w.document.body) draw(); else w.document.addEventListener('DOMContentLoaded', draw);
+  }
+
   var api = { resolve: resolve, build: build, list: list, usable: usable, DEFAULT: DEFAULT, CHURCHES: CHURCHES };
   if (!win || !win.document) return api;
 
@@ -104,6 +141,8 @@
   api.usable = usable;
   win.BULLETIN_CONFIG = build(win.BULLETIN_CONFIG, pick.slug, pick);
   win.ChurchRegistry = api;
-  if (win.BULLETIN_CONFIG.PENDING) showPending(win, win.BULLETIN_CONFIG, pick.slug);
+  api.showPicker = function () { showPicker(win, win.location.search); };
+  if (win.BULLETIN_CONFIG.PICK) showPicker(win, win.location.search);
+  else if (win.BULLETIN_CONFIG.PENDING) showPending(win, win.BULLETIN_CONFIG, pick.slug);
   return api;
 });
