@@ -25,9 +25,19 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
   assert.strictEqual(c.ADDRESS + c.PHONE + c.WEBSITE, '', s);
   assert.notStrictEqual(c.CHURCH_NAME.ko, 'LA 중앙교회', s);
   assert.strictEqual(c.CHURCH.key, s + '_');
-  assert.strictEqual(c.PENDING, true, s);
+  assert.strictEqual(c.PENDING, s !== 'sf', s);   // 샌프란시스코만 열림, 나머지는 준비 중
   assert.strictEqual(c.MEMORY, false, s);
 });
+// 샌프란시스코: 영·한 2개 언어, 연결 값은 비어 있고(나중에 채움), 공용 Firebase는 churchId로 분리
+const sf = R.build(base, 'sf');
+assert.deepStrictEqual(sf.LANGS, ['ko', 'en']);
+assert.strictEqual(sf.CHURCH_ID, 'sf');
+assert.strictEqual(sf.DRIVE_FOLDER_ID, '');
+assert.deepStrictEqual(sf.ADMIN_EMAILS, []);
+assert.strictEqual(sf.PLAN, false);
+assert.strictEqual(R.build(base, 'lacc').LANGS, undefined);   // LA 설정은 그대로(3개 언어)
+// 교회 ID는 서로 달라야 한다(같은 Firebase 안에서 섞이지 않게)
+assert.strictEqual(new Set(['sf', 'lv', 'corona'].map(s => R.CHURCHES[s].CHURCH_ID || s)).size, 3);
 // 원본 base는 바뀌지 않는다
 assert.strictEqual(base.API_URL, 'https://script.google.com/macros/s/LA/exec');
 // 키 접두사가 서로 달라야 한다

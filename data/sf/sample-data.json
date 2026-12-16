@@ -1,0 +1,114 @@
+{
+ "church": {
+  "ko": "샌프란시스코 교회",
+  "en": "San Francisco Church"
+ },
+ "weeks": [
+  "2026-12-13"
+ ],
+ "lastUpdated": "2026-12-13T18:00:00Z",
+ "lastChecked": "2026-12-13T18:00:00Z",
+ "bulletins": {
+  "2026-12-13": {
+   "date": "2026-12-13",
+   "ko": {
+    "weekPlan": [
+     "일 | 주일예배 오전 11:00",
+     "월 | 휴식",
+     "화 | 새벽기도 오전 6:00",
+     "수 | 수요예배 오후 7:30",
+     "목 | 구역모임",
+     "금 | 청년부 모임 오후 7:30",
+     "토 | 새벽기도 오전 6:00"
+    ],
+    "announcements": [
+     "12/20(주일) 성탄 전야 준비 모임이 예배 후 있습니다.",
+     "새가족 환영회가 예배 후 친교실에서 있습니다."
+    ],
+    "schedule": [
+     "12/20(주일) | 성탄 준비 모임 예배 후",
+     "12/24(목) | 성탄 전야 예배 오후 7:00"
+    ],
+    "volunteers": [
+     "식사 및 유아봉사 | (예시) 1조",
+     "찬송 및 암송 인도 | (예시) 2조"
+    ],
+    "volunteersNext": [
+     "식사 및 유아봉사 | (예시) 2조",
+     "찬송 및 암송 인도 | (예시) 3조"
+    ],
+    "memoryLastRef": "시편 23:1",
+    "memoryLastText": "여호와는 나의 목자시니 내가 부족함이 없으리로다",
+    "memoryVerseRef": "요한복음 3:16",
+    "memoryVerseText": "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라",
+    "memoryNextRef": "빌립보서 4:13",
+    "memoryNextText": "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라",
+    "prayer": [
+     "교회와 성도들을 위하여",
+     "새가족이 잘 정착하도록",
+     "성탄을 맞아 이웃을 섬길 수 있도록"
+    ],
+    "monthPlan": [
+     "12/6 | 주일예배",
+     "12/13 | 주일예배 · 구역모임",
+     "12/20 | 성탄 준비 모임",
+     "12/24 | 성탄 전야 예배",
+     "12/27 | 송년 주일예배"
+    ],
+    "offering": [
+     "Zelle | (설정 전: 수신 이름·이메일은 관리자가 입력)",
+     "헌금 QR은 관리자 설정 후 표시됩니다."
+    ]
+   },
+   "en": {
+    "weekPlan": [
+     "SUN | Sunday Service 11:00 AM",
+     "MON | Rest",
+     "TUE | Early Morning Prayer 6:00 AM",
+     "WED | Wednesday Service 7:30 PM",
+     "THU | Small Groups",
+     "FRI | Young Adults 7:30 PM",
+     "SAT | Early Morning Prayer 6:00 AM"
+    ],
+    "announcements": [
+     "Christmas Eve preparation meeting after service on 12/20.",
+     "New family welcome in the fellowship hall after service."
+    ],
+    "schedule": [
+     "12/20(Sun) | Christmas prep meeting after service",
+     "12/24(Thu) | Christmas Eve Service 7:00 PM"
+    ],
+    "volunteers": [
+     "Meal & Childcare | (sample) Team 1",
+     "Worship & Memory Verse Lead | (sample) Team 2"
+    ],
+    "volunteersNext": [
+     "Meal & Childcare | (sample) Team 2",
+     "Worship & Memory Verse Lead | (sample) Team 3"
+    ],
+    "memoryLastRef": "Psalm 23:1",
+    "memoryLastText": "The Lord is my shepherd; I shall not want.",
+    "memoryVerseRef": "John 3:16",
+    "memoryVerseText": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+    "memoryNextRef": "Philippians 4:13",
+    "memoryNextText": "I can do all this through him who gives me strength.",
+    "prayer": [
+     "For the church and its members",
+     "For new families to settle in",
+     "For serving neighbors this Christmas"
+    ],
+    "monthPlan": [
+     "12/6 | Sunday Service",
+     "12/13 | Sunday Service · Small Groups",
+     "12/20 | Christmas prep meeting",
+     "12/24 | Christmas Eve Service",
+     "12/27 | Year-end Sunday Service"
+    ],
+    "offering": [
+     "Zelle | (not set yet: recipient name/email to be entered by admin)",
+     "The offering QR appears once an admin sets it."
+    ]
+   }
+  }
+ }
+}

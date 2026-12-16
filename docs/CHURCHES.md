@@ -17,3 +17,9 @@
 ## 남은 작업 (이 PR 범위 밖)
 - 교회별 홈 화면 매니페스트(설치 이름·아이콘), 교회별 영상 갱신 워크플로(`scripts/fetch_videos.py`), 구글 로그인(account.js) 교회별 분리.
 - 설계: 160행 마스터 설계(church-platform-design-20261211). 이 PR은 그중 공개 교회소식 앱의 레지스트리 1단계다.
+
+## 샌프란시스코(sf) 현황 — 263행
+- 열림(active): `?church=sf`. 영·한 2개 언어, 예시 데이터(`data/sf/sample-data.json`)로 화면 표시. LA 데이터·읽기표·암송은 쓰지 않는다.
+- 새 칸: 주간 계획(`weekPlan`), 월간 계획(`monthPlan`), 헌금 안내(`offering`, QR은 `offeringQr`). 형식은 "요일/날짜 | 내용" 한 줄씩. 기도 부탁은 기존 `prayer`.
+- 설정값(지금은 비어 있음, 나중에 `churches.js`의 `sf`에 채우면 됨): `DRIVE_FOLDER_ID`(소식지 드라이브 폴더), `ADMIN_EMAILS`(관리자), `API_URL`(그 교회 Apps Script 주소). `CHURCH_ID: 'sf'`는 공용 Firebase(bible-app-c778a)에서 교회별 데이터를 나누는 값.
+- 남은 일: 드라이브 연결 뒤 Apps Script가 PDF에서 SF 양식을 읽도록 SF 파서 추가(PDF가 디자인 이미지라 폴더 확정 후 실측), 교회별 og/홈 화면 이름, 관리자 기능은 통합 관리자 페이지(churchId)와 연결.
