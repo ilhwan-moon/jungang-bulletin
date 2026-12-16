@@ -3,11 +3,10 @@ const R = require('../churches.js')(undefined, {});   // 브라우저 밖: 순�
 const base = { API_URL: 'https://script.google.com/macros/s/LA/exec', CHURCH_NAME: { ko: 'LA 중앙교회' }, ADDRESS: 'LA addr', PHONE: '123', WEBSITE: 'https://la' };
 
 // 선택 규칙: 기본 LA, 주소 우선, 저장값, 등록 안 된/이상한 값은 무시
-assert.deepStrictEqual(R.resolve('', null), { slug: 'lacc', explicit: false });
+assert.strictEqual(R.resolve('', null).slug, 'lacc');
 assert.strictEqual(R.resolve('?church=sf', null).slug, 'sf');
 assert.strictEqual(R.resolve('?church=SF', null).slug, 'sf');
 assert.strictEqual(R.resolve('?x=1&church=corona', 'lv').slug, 'corona');
-assert.strictEqual(R.resolve('', 'lv').slug, 'lv');
 ['?church=nope', '?church=__proto__', '?church=constructor', '?church=../x', '?church='].forEach(q => assert.strictEqual(R.resolve(q, null).slug, 'lacc', q));
 assert.strictEqual(R.resolve('', 'constructor').slug, 'lacc');
 
@@ -43,3 +42,30 @@ assert.strictEqual(base.API_URL, 'https://script.google.com/macros/s/LA/exec');
 // 키 접두사가 서로 달라야 한다
 assert.strictEqual(new Set(R.list().map(c => R.build(base, c.slug).CHURCH.key)).size, R.list().length);
 console.log('church-registry ok');
+
+// ── 기본 교회 규칙 (295행) ──
+const r = (q, saved, legacy) => R.resolve(q, saved, legacy);
+// 처음 전용 링크로 들어오면 그 교회가 기본으로 기억된다
+let x = r('?church=sf', null, false);
+assert.deepStrictEqual([x.slug, x.defaultSlug, x.persist, x.visiting], ['sf', 'sf', true, false]);
+// 다음부터는 주소 없이 열어도 기본 교회가 바로 열린다(고르게 하지 않음)
+x = r('', 'sf'); assert.deepStrictEqual([x.slug, x.defaultSlug, x.visiting, x.persist], ['sf', 'sf', false, false]);
+x = r('?church=sf', 'sf'); assert.deepStrictEqual([x.slug, x.visiting, x.persist], ['sf', false, false]);
+// 다른 교회 둘러보기: 기본 교회는 바뀌지 않는다(persist 없음)
+x = r('?church=lacc', 'sf'); assert.deepStrictEqual([x.slug, x.defaultSlug, x.visiting, x.persist], ['lacc', 'sf', true, false]);
+x = r('?church=sf', 'lacc'); assert.deepStrictEqual([x.slug, x.defaultSlug, x.visiting, x.persist], ['sf', 'lacc', true, false]);
+// 주소 없이 처음 열면 LA가 기본(기존 LA 사용자 포함)
+x = r('', null, true); assert.deepStrictEqual([x.slug, x.defaultSlug, x.persist], ['lacc', 'lacc', true]);
+// 이전에 쓰던 기기(legacy)는 처음 연 링크가 SF여도 기본은 LA, SF는 둘러보기
+x = r('?church=sf', null, true); assert.deepStrictEqual([x.slug, x.defaultSlug, x.visiting, x.persist], ['sf', 'lacc', true, true]);
+// 준비 중인 교회·잘못된 값은 기본 교회가 될 수 없다
+x = r('?church=lv', null, false); assert.deepStrictEqual([x.defaultSlug, x.visiting, x.persist], ['lacc', true, false]);
+x = r('', 'lv'); assert.deepStrictEqual([x.slug, x.defaultSlug], ['lacc', 'lacc']);
+x = r('?church=sf', 'lv'); assert.deepStrictEqual([x.slug, x.defaultSlug, x.persist], ['sf', 'sf', true]);
+x = r('?church=%E0%A4%A', null); assert.strictEqual(x.slug, 'lacc');
+// build가 기본·둘러보기 상태를 싣는다
+assert.deepStrictEqual([R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.visiting, R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.defaultSlug], [true, 'lacc']);
+// 둘러보는 교회도 격리: LA 값이 SF로, SF 값이 LA로 새지 않는다
+assert.strictEqual(R.build(base, 'sf', r('?church=sf', 'lacc')).API_URL, '');
+assert.strictEqual(R.build(base, 'lacc', r('?church=lacc', 'sf')).API_URL, base.API_URL);
+console.log('default-church ok');

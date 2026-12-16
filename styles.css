@@ -494,3 +494,12 @@ details.rc[open] .rc-close { display: inline; }
 .plan-list .p-k { font-weight: 700; color: var(--primary); }
 .plan-list li > .p-v:only-child { grid-column: 1 / -1; }
 .offer-qr { display: block; margin: .8rem auto 0; max-width: 60%; height: auto; background: #fff; padding: .4rem; border-radius: .6rem; }
+
+/* 내 교회 / 다른 교회 둘러보기 */
+.visitbar { background: var(--card, #fff7e6); color: inherit; border-bottom: 1px solid rgba(128,128,128,.3); padding: 8px 14px; font-size: .9rem; text-align: center; }
+.visitbar a { font-weight: 700; margin-left: 8px; white-space: nowrap; }
+.sheet-note { margin: 0 0 .5rem; font-size: .85rem; color: var(--muted); }
+.set-other { margin-top: .8rem; font-size: .85rem; color: var(--muted); }
+.set-other summary { cursor: pointer; padding: 6px 0; }
+.set-others { display: flex; flex-wrap: wrap; gap: 8px; }
+.set-others a { padding: 8px 12px; border: 1px solid rgba(128,128,128,.4); border-radius: 10px; text-decoration: none; color: inherit; }

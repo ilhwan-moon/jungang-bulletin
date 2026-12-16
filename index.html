@@ -70,6 +70,8 @@
     <button type="button" id="sizeHintClose" data-i18n="ok"></button>
   </div>
 
+  <div class="visitbar" id="visitBar" role="status" hidden><span id="visitTxt"></span> <a id="visitBack" href="./"></a></div>
+
   <div class="weekbar">
     <button type="button" class="wk-arrow" id="prevWeek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="prev"></span></button>
     <div class="wk-center">
@@ -273,6 +275,12 @@
       <div class="set-sizes" id="setSizes"></div>
       <h3 class="sheet-h" id="setHTheme"></h3>
       <div class="set-themes" id="setThemes"></div>
+      <div id="setChurchBox" hidden>
+        <h3 class="sheet-h" id="setHChurch"></h3>
+        <p class="sheet-note" id="setChurchNote"></p>
+        <div class="set-themes" id="setChurches"></div>
+        <details class="set-other"><summary id="setOtherSum"></summary><p class="sheet-note" id="setOtherNote"></p><div class="set-others" id="setOthers"></div></details>
+      </div>
       <button type="button" class="btn primary wide" id="setDone"></button>
     </div>
   </dialog>
