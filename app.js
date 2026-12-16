@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var CFG = window.BULLETIN_CONFIG || {};
-  if (CFG.PENDING) return;   // 준비 중인 교회: 안내 화면만 (churches.js가 그린다). 다른 교회 데이터를 읽지 않는다.
+  if (CFG.PENDING || CFG.PICK) return;   // 준비 중인 교회: 안내 화면만 (churches.js가 그린다). 다른 교회 데이터를 읽지 않는다.
   var LANGS = (CFG.LANGS && CFG.LANGS.length ? CFG.LANGS : ['ko', 'en', 'es']).slice();   // 교회별 지원 언어(샌프란시스코: ko·en)
   var LANG_NAME = { ko: '한국어', en: 'English', es: 'Español' };
 
