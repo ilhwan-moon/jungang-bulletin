@@ -2,7 +2,7 @@
   'use strict';
   var CFG = window.BULLETIN_CONFIG || {};
   if (CFG.PENDING) return;   // 준비 중인 교회: 안내 화면만 (churches.js가 그린다). 다른 교회 데이터를 읽지 않는다.
-  var LANGS = ['ko', 'en', 'es'];
+  var LANGS = (CFG.LANGS && CFG.LANGS.length ? CFG.LANGS : ['ko', 'en', 'es']).slice();   // 교회별 지원 언어(샌프란시스코: ko·en)
   var LANG_NAME = { ko: '한국어', en: 'English', es: 'Español' };
 
   var T = {
@@ -15,7 +15,7 @@
       openOriginal: '{lang} 원본 보기', rawText: '소식지 전체 글 보기', findName: '내 이름 찾기', findPh: '이름으로 찾기 (예: 김영희)',
       share: '공유하기', qr: 'QR 코드', qrTitle: '휴대폰 카메라로 찍으면 소식지가 열립니다', close: '닫기', toTop: '맨 위로',
       copied: '링크를 복사했습니다', updated: '마지막 업데이트', checked: '마지막 확인',
-      nav: { sermon: '말씀', memory: '암송', readings: '묵상', news: '소식', schedule: '일정', serve: '봉사', prayer: '기도' },
+      nav: { weekplan: '주간', monthplan: '월간', offering: '헌금', sermon: '말씀', memory: '암송', readings: '묵상', news: '소식', schedule: '일정', serve: '봉사', prayer: '기도' },
       none: '이번 주에는 내용이 없습니다.', noBulletin: '이번 주 소식지가 아직 올라오지 않았습니다. 토요일·주일에 자동으로 업데이트됩니다.',
       fallback: '{lang} 소식지가 아직 없어 {other}(으)로 보여 드립니다.', demo: '예시 화면입니다. 실제 소식지가 연결되면 자동으로 바뀝니다.',
       stale: '새 소식 확인 중…', offline: '인터넷에 연결되어 있지 않습니다.', failed: '새 소식을 불러오지 못했습니다.', previous: '아래는 이전 소식입니다: {date} 소식지', savedAt: '(저장: {time})', missed: '{date} 소식지는 불러오지 못했습니다.', savedTag: '이전 소식', loading: '불러오는 중…', noName: '찾는 이름이 없습니다.',
@@ -35,7 +35,7 @@
       openOriginal: 'Open {lang} original', rawText: 'Show full newsletter text', findName: 'Find my name', findPh: 'Search by name',
       share: 'Share', qr: 'QR code', qrTitle: 'Scan with your phone camera to open', close: 'Close', toTop: 'Top',
       copied: 'Link copied', updated: 'Last updated', checked: 'Last checked',
-      nav: { sermon: 'Message', memory: 'Memory', readings: 'Reading', news: 'News', schedule: 'Schedule', serve: 'Serve', prayer: 'Prayer' },
+      nav: { weekplan: 'Week', monthplan: 'Month', offering: 'Give', sermon: 'Message', memory: 'Memory', readings: 'Reading', news: 'News', schedule: 'Schedule', serve: 'Serve', prayer: 'Prayer' },
       none: 'Nothing this week.', noBulletin: "This week's newsletter isn't posted yet. It updates automatically on Saturday and Sunday.",
       fallback: 'No {lang} newsletter yet — showing {other}.', demo: 'Sample preview. It will switch to the real newsletter once connected.',
       stale: 'Checking for updates…', offline: "You're offline.", failed: "Couldn't load the latest news.", previous: 'Below is earlier news: newsletter for {date}', savedAt: '(saved {time})', missed: "Couldn't load the newsletter for {date}.", savedTag: 'Earlier news', loading: 'Loading…', noName: 'No matching name.',
@@ -55,7 +55,7 @@
       openOriginal: 'Ver original en {lang}', rawText: 'Ver todo el texto del boletín', findName: 'Buscar mi nombre', findPh: 'Buscar por nombre',
       share: 'Compartir', qr: 'Código QR', qrTitle: 'Escanea con la cámara del teléfono', close: 'Cerrar', toTop: 'Arriba',
       copied: 'Enlace copiado', updated: 'Última actualización', checked: 'Última revisión',
-      nav: { sermon: 'Mensaje', memory: 'Memorizar', readings: 'Lectura', news: 'Anuncios', schedule: 'Calendario', serve: 'Servir', prayer: 'Oración' },
+      nav: { weekplan: 'Semana', monthplan: 'Mes', offering: 'Ofrenda', sermon: 'Mensaje', memory: 'Memorizar', readings: 'Lectura', news: 'Anuncios', schedule: 'Calendario', serve: 'Servir', prayer: 'Oración' },
       none: 'Nada esta semana.', noBulletin: 'El boletín de esta semana aún no está publicado. Se actualiza automáticamente sábado y domingo.',
       fallback: 'Aún no hay boletín en {lang}; se muestra en {other}.', demo: 'Vista de ejemplo. Cambiará al boletín real cuando esté conectado.',
       stale: 'Buscando novedades…', offline: 'Sin conexión.', failed: 'No se pudieron cargar las novedades.', previous: 'Abajo hay noticias anteriores: boletín del {date}', savedAt: '(guardado: {time})', missed: 'No se pudo cargar el boletín del {date}.', savedTag: 'Anterior', loading: 'Cargando…', noName: 'No se encontró el nombre.',
@@ -69,9 +69,9 @@
   };
 
   // 개편(2026-12) 추가 문구
-  Object.assign(T.ko, { views: '{n}명 봤어요', readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
-  Object.assign(T.en, { views: '{n} views', readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
-  Object.assign(T.es, { views: '{n} visitas', readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
+  Object.assign(T.ko, { weekplan: '주간 계획', monthplan: '월간 계획', offering: '헌금 안내', offerQr: '헌금 QR 코드', views: '{n}명 봤어요', readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
+  Object.assign(T.en, { weekplan: 'Weekly Plan', monthplan: 'Monthly Plan', offering: 'Offering Info', offerQr: 'Offering QR code', views: '{n} views', readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
+  Object.assign(T.es, { weekplan: 'Plan semanal', monthplan: 'Plan mensual', offering: 'Ofrenda', offerQr: 'Código QR de ofrenda', views: '{n} visitas', readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
   Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
   Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
   Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
@@ -105,7 +105,7 @@
 
   var NAV = [
     ['sermon', 'sec-sermon', 'bible'], ['memory', 'sec-memory', 'heart'], ['readings', 'sec-readings', 'book'], ['news', 'sec-news', 'bell'],
-    ['schedule', 'sec-schedule', 'calendar'], ['serve', 'sec-serve', 'hands'], ['prayer', 'sec-prayer', 'pray'],
+    ['weekplan', 'sec-weekplan', 'calendar'], ['schedule', 'sec-schedule', 'calendar'], ['monthplan', 'sec-monthplan', 'calendar'], ['serve', 'sec-serve', 'hands'], ['prayer', 'sec-prayer', 'pray'], ['offering', 'sec-offering', 'heart'],
   ];
 
   /* ── 저장소 (실패해도 동작) ── */
@@ -147,7 +147,7 @@
     var s = store('bb_lang');
     if (LANGS.indexOf(s) !== -1) return s;
     var m = (document.cookie || '').match(/(?:^|;\s*)bb_lang=(ko|en|es)/);
-    return m ? m[1] : null;
+    return m && LANGS.indexOf(m[1]) !== -1 ? m[1] : null;
   }
   // 우선순위: ① 언어 링크(/ko/ /en/ /es/ 또는 ?lang=) → ② 내가 전에 고른 언어 → ③ 설정 → ④ 휴대폰 언어
   // 언어 링크로 들어오면 그 언어를 기억합니다. 주소창의 lang 표시는 바로 지워서 북마크가 언어를 고정하지 않게 합니다.
@@ -197,6 +197,7 @@
     return isoOf(la);
   }
   function loadPlan() {
+    if (CFG.PLAN === false) return;   // 교회별 묵상 일정표가 없으면 LA 일정표를 쓰지 않는다
     fetch('data/reading-plan.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.plan) { state.plan = d.plan; render(); } }).catch(function () {});
   }
@@ -299,7 +300,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     } else {
       state.demo = true;
-      req = (state.sample ? Promise.resolve(state.sample) : fetch('sample-data.json').then(function (r) { return r.json(); }))
+      req = (state.sample ? Promise.resolve(state.sample) : fetch(CFG.SAMPLE_URL || 'sample-data.json').then(function (r) { return r.json(); }))
         .then(function (all) {
           state.sample = all;
           var wk = week && all.bulletins[week] ? week : all.weeks[0];
@@ -476,7 +477,7 @@
     document.querySelectorAll('[data-church]').forEach(function (el) { el.textContent = cname; });
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-ico]').forEach(function (el) { el.innerHTML = ICONS[el.getAttribute('data-ico')] || ''; el.setAttribute('aria-hidden', 'true'); });
-    document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === L)); });
+    document.querySelectorAll('#langSeg button').forEach(function (b) { var bl = b.getAttribute('data-lang'); b.hidden = LANGS.indexOf(bl) === -1; b.setAttribute('aria-pressed', String(bl === L)); });
     $('serveSearch').placeholder = t('findPh');
     $('sizeSeg').setAttribute('aria-label', T[L].textSize);
     $('sizeSeg').setAttribute('title', T[L].textSize);
@@ -636,6 +637,9 @@
     if (has(mt2.v)) $('sec-schedule').hidden = false;
 
     renderServe(b);
+    list('weekplan', 'weekPlan', 'sec-weekplan', planRow);
+    list('monthplan', 'monthPlan', 'sec-monthplan', planRow);
+    renderOffering();
     list('prayer', 'prayer', 'sec-prayer', function (s) { return '<li>' + esc(s) + '</li>'; });
 
 
@@ -659,6 +663,21 @@
 
     syncUrl();
     measure();
+  }
+
+  // 샌프란시스코 소식지 칸: "요일/날짜 | 내용" 한 줄씩 (주간 계획·월간 계획)
+  function planRow(line) {
+    var p = split(line);
+    return p.length > 1 ? '<li><span class="p-k">' + esc(p[0]) + '</span><span class="p-v">' + esc(p.slice(1).join(' · ')) + '</span></li>' : '<li><span class="p-v">' + esc(line) + '</span></li>';
+  }
+  // 헌금 안내: 안내 문구 줄들 + QR 이미지(offeringQr). 이미지는 https 또는 같은 사이트 경로만 허용
+  function renderOffering() {
+    var o = field('offering'), q = field('offeringQr').v, img = $('offeringQr');
+    var okQr = typeof q === 'string' && /^(https:\/\/|data\/[\w\/.\-]+$)/.test(q.trim()) && q.indexOf('..') === -1;
+    $('sec-offering').hidden = !has(o.v) && !okQr;
+    $('offeringList').innerHTML = (o.v || []).map(planRow).join('');
+    img.hidden = !okQr;
+    if (okQr) { img.src = q.trim(); img.alt = t('offerQr'); } else img.removeAttribute('src');
   }
 
   function list(elId, key, secId, tpl, items, keepFrom) {

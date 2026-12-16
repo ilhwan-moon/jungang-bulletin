@@ -15,8 +15,13 @@
   // 새 교회 값은 일환님 확인 후 채운다(정식 이름·출처·유튜브). name은 임시 표기.
   var CHURCHES = {
     lacc: { status: 'active', name: null },   // config.js 값을 그대로 사용
-    sf: { status: 'pending', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church', es: 'Iglesia de San Francisco' },
-      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
+    // 샌프란시스코: 주보 양식·언어(ko/en)는 소식지 분석(docs/SF-BULLETIN-MAPPING.md)으로 확정, 연결 값은 비워 둠.
+    // 비워 둔 값(API_URL·DRIVE_FOLDER_ID·ADMIN_EMAILS)은 나중에 채우면 된다. API_URL이 비어 있으면 예시 화면(SAMPLE_URL).
+    // 공용 Firebase(bible-app-c778a)를 쓰되 CHURCH_ID로 데이터를 나눈다(교회 간 읽기·쓰기 분리).
+    sf: { status: 'active', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
+      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PLAN: false, PARSER: 'generic',
+      LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json',
+      CHURCH_ID: 'sf', DRIVE_FOLDER_ID: '', ADMIN_EMAILS: [] },
     lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
       APP_NAME: { ko: '라스베가스 교회', en: 'Las Vegas Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
     corona: { status: 'pending', name: { ko: '코로나 교회', en: 'Corona Church', es: 'Iglesia de Corona' },
