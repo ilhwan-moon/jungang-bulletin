@@ -486,3 +486,11 @@ details.rc[open] .rc-close { display: inline; }
   .hero *, .memory *, .mem-stage * { color: #000 !important; text-shadow: none !important; }
   .mem-stage::before { display: none; } .hero-photo { display: none !important; }
 }
+
+/* 샌프란시스코 소식지 칸 (주간·월간 계획, 헌금 안내) */
+.plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.plan-list li { display: grid; grid-template-columns: minmax(3.2rem, auto) 1fr; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
+.plan-list li:last-child { border-bottom: 0; }
+.plan-list .p-k { font-weight: 700; color: var(--primary); }
+.plan-list li > .p-v:only-child { grid-column: 1 / -1; }
+.offer-qr { display: block; margin: .8rem auto 0; max-width: 60%; height: auto; background: #fff; padding: .4rem; border-radius: .6rem; }
