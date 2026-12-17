@@ -322,6 +322,12 @@ function writeWeek_(week, lang, parsed) {
     if (locked && k !== 'raw' && k !== 'fileUrl' && k !== 'fileName') return;
     if (!rowOf[k]) return; // 예전에 만든 탭에 없는 칸
     let v = parsed[k];
+    // 샌프란시스코 표 칸은 좌표 분석(doPost)이 채운다: 문장 분석 값이 비었거나 표 값이 이미 왔으면 그대로 둔다
+    if (CONFIG.PARSER === 'sf' && LAYOUT_FIELDS.indexOf(k) !== -1) {
+      if (!v || !v.length) return;
+      const lp = PropertiesService.getScriptProperties().getProperty('lay_' + week + '_' + lang + '_' + k);
+      if (lp) return;
+    }
     if (Array.isArray(v)) v = v.join('\n');
     v = String(v == null ? '' : v);
     if (v.length > 45000) v = v.slice(0, 45000);
@@ -350,6 +356,76 @@ function doGet(e) {
     return ContentService.createTextOutput(cb + '(' + body + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* 표 칸(주간계획·월간계획·봉사표) 받기 — 샌프란시스코만.
+ * PDF 글자 좌표로 표를 읽는 일은 GitHub Actions(scripts/sf_layout_sync.py, 무료)가 하고 결과를 여기로 보낸다.
+ * 비밀값 없이 받기 때문에, 보낸 글의 모든 낱말이 그 주 소식지 원문(raw)에 실제로 있는지 확인한 뒤에만 쓴다.
+ * 사무실이 고친 칸(자동으로 쓴 값과 다른 칸)과 잠금(Y)된 주는 건드리지 않는다. */
+const LAYOUT_FIELDS = ['weekPlan', 'monthPlan', 'volunteers', 'volunteersNext'];
+
+function doPost(e) {
+  let res;
+  try { res = receiveLayout_(JSON.parse((e && e.postData && e.postData.contents) || '{}')); }
+  catch (err) { res = { ok: false, error: String(err && err.message || err) }; }
+  return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// 낱말 비교용: 방향 제어 문자·공백·따옴표 차이를 없앤다
+function layoutNorm_(s) {
+  return String(s || '').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').replace(/[’'`]/g, '').replace(/\s+/g, '').toLowerCase();
+}
+
+// 값의 낱말이 모두 원문에 있는가(날짜·요일·구분 기호는 형식이라 제외)
+function layoutTokensOk_(value, rawNorm) {
+  const tokens = String(value).split(/[\s|,]+/).filter(Boolean)
+    .filter(t => !/^\d{1,2}\/\d{1,2}(\([일월화수목금토]\))?$/.test(t) && !/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)$/.test(t) && !/^[-\/&·]$/.test(t));
+  return tokens.every(t => rawNorm.indexOf(layoutNorm_(t)) !== -1);
+}
+
+function receiveLayout_(body) {
+  if (CONFIG.PARSER !== 'sf') return { ok: false, error: 'not enabled' };
+  const week = String(body.week || '');
+  const fileId = String(body.fileId || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || !/^[\w-]{10,}$/.test(fileId)) return { ok: false, error: 'bad request' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
+  try {
+    const sh = getSpreadsheet_().getSheetByName(week);
+    if (!sh) return { ok: false, error: 'no week' };
+    const data = sh.getRange(1, 1, sh.getLastRow(), 5).getValues();
+    const rowOf = {};
+    data.forEach((r, i) => { rowOf[r[0]] = i + 1; });
+    const cell = (k, l) => (rowOf[k] ? String(data[rowOf[k] - 1][LANG_COL[l] - 1] || '') : '');
+    if (cell('fileUrl', 'ko').indexOf(fileId) === -1 && cell('fileUrl', 'en').indexOf(fileId) === -1) return { ok: false, error: 'file mismatch' };
+    const rawNorm = layoutNorm_(cell('raw', 'ko') + ' ' + cell('raw', 'en'));
+    const props = PropertiesService.getScriptProperties();
+    const written = [], skipped = [];
+    CONFIG.LANGS.forEach(l => {
+      if (String(cell('locked', l)).trim().toUpperCase() === 'Y') { skipped.push(l + ':locked'); return; }
+      const src = (body.data && body.data[l]) || {};
+      LAYOUT_FIELDS.forEach(k => {
+        if (!rowOf[k] || !Array.isArray(src[k])) return;
+        const lines = src[k].map(v => String(v).trim()).filter(Boolean).slice(0, 60);
+        if (!lines.length) return;
+        if (!lines.every(v => v.length <= 300 && layoutTokensOk_(v, rawNorm))) { skipped.push(l + '.' + k + ':not in bulletin'); return; }
+        const value = lines.join('\n');
+        const cur = cell(k, l);
+        const pk = 'lay_' + week + '_' + l + '_' + k;
+        const prev = props.getProperty(pk);
+        // 비어 있거나, 지난번 자동 값 그대로이거나, 문장 분석기가 넣은 주간 일정(weekPlan)이면 바꾼다
+        const auto = !cur.trim() || cur === prev || (k === 'weekPlan' && cur === cell('schedule', l));
+        if (!auto) { skipped.push(l + '.' + k + ':edited'); return; }
+        if (cur !== value) sh.getRange(rowOf[k], LANG_COL[l]).setValue(value);
+        props.setProperty(pk, value);
+        written.push(l + '.' + k);
+      });
+    });
+    if (written.length) CacheService.getScriptCache().removeAll(['latest', 'w_' + week]);
+    return { ok: true, written: written, skipped: skipped };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /* 주일 소식 방문자 수 (그 주 소식지만). 페이지가 hit=1 을 보낼 때만 셉니다.

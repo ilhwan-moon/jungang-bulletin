@@ -1,0 +1,31 @@
+name: 샌프란시스코 소식지 표 칸 읽기
+
+on:
+  schedule:
+    # 소식지는 토·일에 올라온다(LA 시간). Apps Script가 PDF를 읽은 뒤(정각 근처) 붐비지 않는 분에 실행.
+    - cron: "17,47 20-23 * * 6"
+    - cron: "17,47 0-7 * * 0"
+    - cron: "17,47 15-23 * * 0"
+    - cron: "33 20 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sf-layout
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pdfplumber==0.11.10
+      - name: 표 칸 읽어 시트로 보내기
+        run: python3 scripts/sf_layout_sync.py
