@@ -621,7 +621,10 @@
 
     // 소식 / 일정 / 봉사 / 기도
     list('news', 'announcements', 'sec-news', function (s) { var c = newsCat(s); return '<li class="nc-' + c + '"><span class="news-chip">' + esc(t('nc_' + c)) + '</span>' + linkify(esc(s)) + '</li>'; });
-    var groups = scheduleGroups(b, field('schedule').v || []);
+    // 주간·월간 계획(샌프란시스코)은 일정 칸 하나로 합친다: 같은 날 같은 행사는 한 번만, 시간 있는 상세 줄이 우선
+    var planMerged = has(field('weekPlan').v) || has(field('monthPlan').v);
+    var groups = scheduleGroups(b, planMerged ? mergePlans(field('schedule').v || [], field('monthPlan').v || [], field('weekPlan').v || []) : (field('schedule').v || []));
+    if (planMerged) groups.sort(function (a, c) { return !a.iso ? 1 : !c.iso ? -1 : a.iso < c.iso ? -1 : a.iso > c.iso ? 1 : 0; });
     list('schedule', 'schedule', 'sec-schedule', function (g) {
       if (!g.iso) return '<li class="sched-free"><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
       var dd = daysUntil(g.iso);
@@ -646,6 +649,7 @@
     renderServe(b);
     list('weekplan', 'weekPlan', 'sec-weekplan', planRow);
     list('monthplan', 'monthPlan', 'sec-monthplan', planRow);
+    if (planMerged) { $('sec-weekplan').hidden = true; $('sec-monthplan').hidden = true; }
     renderOffering();
     list('prayer', 'prayer', 'sec-prayer', function (s) { return '<li>' + esc(s) + '</li>'; });
 
@@ -670,6 +674,34 @@
 
     syncUrl();
     measure();
+  }
+
+  // 일정 + 월간 계획 + 주간 계획 → 한 목록('12/16 | 내용' 꼴).
+  //  - 같은 날 같은 행사(' - ' 앞 이름이 같음)면 시간 있는 상세 줄을 남기고, 계획에만 있는 덧붙임(인도자 등)은 괄호로 붙인다.
+  //  - 주간 계획은 그날 다른 줄이 하나도 없을 때만 넣는다(표기만 다른 중복 방지).
+  function mergePlans(sched, month, week) {
+    function dkey(line) { var m = String(split(line)[0] || '').match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})/); return m ? (+m[1]) + '/' + (+m[2]) : ''; }
+    function body(line) { var p = split(line); return p.length > 1 ? p.slice(1).join(' · ') : String(line); }
+    function core(t) { return String(t).split(/\s+-\s+/)[0].replace(/[\s,.]+$/, '').toLowerCase(); }
+    var out = sched.map(function (l) { return { k: dkey(l), line: String(l) }; });
+    function sameDay(k) { return out.filter(function (o) { return o.k && o.k === k; }); }
+    month.forEach(function (l) {
+      var k = dkey(l);
+      if (!k) { out.push({ k: '', line: String(l) }); return; }
+      // 월간 칸 하나에 여러 행사가 쉼표로 들어 있다('주일말씀, 성도교제의 밤')
+      String(body(l)).split(/\s*,\s*(?=\S)/).forEach(function (ev) {
+        var ce = core(ev);
+        var hit = sameDay(k).filter(function (o) { var c = core(body(o.line)); return c === ce || c.indexOf(ce) === 0 || ce.indexOf(c) === 0; })[0];
+        if (hit) {
+          var extra = String(ev).split(/\s+-\s+/).slice(1).join(' - ').trim();
+          if (extra && hit.line.indexOf(extra) === -1) hit.line += ' (' + extra + ')';
+          return;
+        }
+        out.push({ k: k, line: split(l)[0] + ' | ' + ev });
+      });
+    });
+    week.forEach(function (l) { var k = dkey(l); if (!k || !sameDay(k).length) out.push({ k: k, line: String(l) }); });
+    return out.map(function (o) { return o.line; });
   }
 
   // 샌프란시스코 소식지 칸: "요일/날짜 | 내용" 한 줄씩 (주간 계획·월간 계획)
@@ -732,8 +764,12 @@
     var todayISO = localISO(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })));
     var WD = DAYS[state.lang] || DAYS.ko;
     var head = state.lang === 'ko' ? start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월' : start.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long', year: 'numeric' });
-    var cells = '';
-    for (var i = 0; i < 14; i++) {
+    var cells = '', last = dated.reduce(function (m, g) { return g.iso > m ? g.iso : m; }, '');
+    // 일정이 2주 뒤까지 있으면(월간 계획) 그 주까지 달력을 늘린다(최대 6주)
+    var weeks = Math.min(6, Math.max(2, Math.floor((new Date(last + 'T00:00') - start) / 604800000) + 1));
+    var endD = new Date(start); endD.setDate(start.getDate() + weeks * 7 - 1);
+    if (endD.getMonth() !== start.getMonth()) head += ' – ' + (state.lang === 'ko' ? (endD.getMonth() + 1) + '월' : endD.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long' }));
+    for (var i = 0; i < weeks * 7; i++) {
       var d = new Date(start); d.setDate(start.getDate() + i);
       var iso = localISO(d);
       cells += '<span class="mc-d' + (iso === todayISO ? ' today' : '') + (iso < todayISO ? ' past' : '') + (d.getDay() === 0 ? ' sun' : '') + '">' + d.getDate() + (has[iso] ? '<i></i>' : '') + '</span>';
