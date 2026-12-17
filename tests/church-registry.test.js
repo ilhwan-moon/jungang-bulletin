@@ -20,18 +20,19 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
 // 다른 교회는 LA 값을 물려받지 않는다(격리)
 ['sf', 'lv', 'corona'].forEach(s => {
   const c = R.build(base, s);
-  assert.strictEqual(c.API_URL, '', s);
+  assert.notStrictEqual(c.API_URL, base.API_URL, s);   // LA 주소를 물려받지 않음
+  assert.strictEqual(c.API_URL, R.CHURCHES[s].API_URL, s);   // 그 교회 자신의 주소(없으면 빈 값)
   assert.strictEqual(c.ADDRESS + c.PHONE + c.WEBSITE, '', s);
   assert.notStrictEqual(c.CHURCH_NAME.ko, 'LA 중앙교회', s);
   assert.strictEqual(c.CHURCH.key, s + '_');
   assert.strictEqual(c.PENDING, s !== 'sf', s);   // 샌프란시스코만 열림, 나머지는 준비 중
   assert.strictEqual(c.MEMORY, false, s);
 });
-// 샌프란시스코: 영·한 2개 언어, 연결 값은 비어 있고(나중에 채움), 공용 Firebase는 churchId로 분리
+// 샌프란시스코: 영·한 2개 언어, 소식지 드라이브 폴더 연결됨(일환님 제공 2026-12-16), 공용 Firebase는 churchId로 분리
 const sf = R.build(base, 'sf');
 assert.deepStrictEqual(sf.LANGS, ['ko', 'en']);
 assert.strictEqual(sf.CHURCH_ID, 'sf');
-assert.strictEqual(sf.DRIVE_FOLDER_ID, '');
+assert.strictEqual(sf.DRIVE_FOLDER_ID, '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK');
 assert.deepStrictEqual(sf.ADMIN_EMAILS, []);
 assert.strictEqual(sf.PLAN, false);
 assert.strictEqual(R.build(base, 'lacc').LANGS, undefined);   // LA 설정은 그대로(3개 언어)
@@ -66,6 +67,7 @@ x = r('?church=%E0%A4%A', null); assert.strictEqual(x.slug, 'lacc');
 // build가 기본·둘러보기 상태를 싣는다
 assert.deepStrictEqual([R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.visiting, R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.defaultSlug], [true, 'lacc']);
 // 둘러보는 교회도 격리: LA 값이 SF로, SF 값이 LA로 새지 않는다
-assert.strictEqual(R.build(base, 'sf', r('?church=sf', 'lacc')).API_URL, '');
+assert.strictEqual(R.build(base, 'sf', r('?church=sf', 'lacc')).API_URL, R.CHURCHES.sf.API_URL);
+assert.ok(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(R.CHURCHES.sf.API_URL));   // SF 전용 Apps Script(LA와 다름)
 assert.strictEqual(R.build(base, 'lacc', r('?church=lacc', 'sf')).API_URL, base.API_URL);
 console.log('default-church ok');

@@ -33,3 +33,10 @@
 - 새 칸: 주간 계획(`weekPlan`), 월간 계획(`monthPlan`), 헌금 안내(`offering`, QR은 `offeringQr`). 형식은 "요일/날짜 | 내용" 한 줄씩. 기도 부탁은 기존 `prayer`.
 - 설정값(지금은 비어 있음, 나중에 `churches.js`의 `sf`에 채우면 됨): `DRIVE_FOLDER_ID`(소식지 드라이브 폴더), `ADMIN_EMAILS`(관리자), `API_URL`(그 교회 Apps Script 주소). `CHURCH_ID: 'sf'`는 공용 Firebase(bible-app-c778a)에서 교회별 데이터를 나누는 값.
 - 남은 일: 드라이브 연결 뒤 Apps Script가 PDF에서 SF 양식을 읽도록 SF 파서 추가(PDF가 디자인 이미지라 폴더 확정 후 실측), 교회별 og/홈 화면 이름, 관리자 기능은 통합 관리자 페이지(churchId)와 연결.
+
+## 샌프란시스코 드라이브 연결 (2026-12-16)
+- 소식지 폴더: `1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK` ("샌프란시스코교회 교회소식", 연도별 하위 폴더 2026·2027, 파일 이름은 `YYYYMMDD.pdf`). `churches.js`의 `sf.DRIVE_FOLDER_ID`와 `apps-script/Code.gs`의 `PROFILES.sf`에 넣었다.
+- Apps Script는 LA와 같은 `Code.gs`를 **따로 한 번 더** 배포한다(코드 복제 없음). 새 프로젝트에 붙여 넣고 `setupChurch_sf` 실행 → `setup` 실행 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자). 스크립트 속성 `CHURCH=sf`가 교회를 정한다. 속성이 없으면 LA 설정이라 기존 LA 배포는 영향 없음.
+- 영·한 병기 PDF 1개에서 두 언어 칸을 같이 채운다(`parseSF`). 자동으로 찾는 것: 암송 3주(지난·이번·다음, 구절+본문), 기도부탁, 주간 상세 일정(→ 일정·주간 계획), 행사, 헌금(Zelle 주소). 봉사표와 월간 달력은 PDF 글자 순서가 섞여 자동으로 못 읽으므로 시트에서 사무실이 채운다. 원본 PDF 링크는 늘 표시된다.
+- 2026-12-17 배포 완료(일환님 계정, 프로젝트 이름 "제목 없는 프로젝트"→ 필요하면 바꿈). 데이터 시트 "샌프란시스코교회 교회소식 데이터"는 소식지 폴더 안. 웹 앱 주소를 `sf.API_URL`에 넣었다. 코드를 바꾸면 편집기에 다시 붙여 넣고 배포 관리에서 새 버전.
+- 시험: `tests/sf-parser.test.js` (실제 글자 순서, 이름·주소는 예시로 바꾼 `tests/fixtures/sf-bulletin-text.txt`).
