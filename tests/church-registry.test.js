@@ -20,7 +20,8 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
 // 다른 교회는 LA 값을 물려받지 않는다(격리)
 ['sf', 'lv', 'corona'].forEach(s => {
   const c = R.build(base, s);
-  assert.strictEqual(c.API_URL, '', s);
+  assert.notStrictEqual(c.API_URL, base.API_URL, s);   // LA 주소를 물려받지 않음
+  assert.strictEqual(c.API_URL, R.CHURCHES[s].API_URL, s);   // 그 교회 자신의 주소(없으면 빈 값)
   assert.strictEqual(c.ADDRESS + c.PHONE + c.WEBSITE, '', s);
   assert.notStrictEqual(c.CHURCH_NAME.ko, 'LA 중앙교회', s);
   assert.strictEqual(c.CHURCH.key, s + '_');
@@ -66,6 +67,7 @@ x = r('?church=%E0%A4%A', null); assert.strictEqual(x.slug, 'lacc');
 // build가 기본·둘러보기 상태를 싣는다
 assert.deepStrictEqual([R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.visiting, R.build(base, 'sf', r('?church=sf', 'lacc')).CHURCH.defaultSlug], [true, 'lacc']);
 // 둘러보는 교회도 격리: LA 값이 SF로, SF 값이 LA로 새지 않는다
-assert.strictEqual(R.build(base, 'sf', r('?church=sf', 'lacc')).API_URL, '');
+assert.strictEqual(R.build(base, 'sf', r('?church=sf', 'lacc')).API_URL, R.CHURCHES.sf.API_URL);
+assert.ok(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(R.CHURCHES.sf.API_URL));   // SF 전용 Apps Script(LA와 다름)
 assert.strictEqual(R.build(base, 'lacc', r('?church=lacc', 'sf')).API_URL, base.API_URL);
 console.log('default-church ok');

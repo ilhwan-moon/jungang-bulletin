@@ -19,7 +19,7 @@
     // 비워 둔 값(API_URL·DRIVE_FOLDER_ID·ADMIN_EMAILS)은 나중에 채우면 된다. API_URL이 비어 있으면 예시 화면(SAMPLE_URL).
     // 공용 Firebase(bible-app-c778a)를 쓰되 CHURCH_ID로 데이터를 나눈다(교회 간 읽기·쓰기 분리).
     sf: { status: 'active', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
-      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PLAN: false, PARSER: 'generic',
+      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json',
       CHURCH_ID: 'sf', DRIVE_FOLDER_ID: '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK', ADMIN_EMAILS: [] },
     lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
