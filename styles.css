@@ -315,19 +315,26 @@ details.fold[open] > summary::after { transform: rotate(180deg); }
 .mc-d.today { background: var(--ink); color: var(--bg); font-weight: 700; }
 .mc-d.today i { background: var(--bg); }
 .sched-list { margin: 0; padding: 0; list-style: none; display: grid; }
-.sched-day { padding: .2rem 0 .3rem; }
-.sd-head { display: flex; align-items: baseline; gap: .55rem; margin: 0 -1.15rem; padding: .55rem 1.15rem; background: var(--surface-2); font-size: .85rem; color: var(--muted); }
-.sd-head b { color: var(--ink); font-weight: 700; }
-.sd-head em { margin-left: auto; font-style: normal; color: var(--faint); font-size: .8rem; }
-.sched-day.today .sd-head b { color: var(--accent); }
+.sched-day { display: grid; grid-template-columns: 3.1rem 1fr; gap: .85rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--line-2); border-radius: 12px; transition: background .4s; }
+.sched-day.flash { background: var(--surface-2); }
+.sd-date { display: grid; justify-items: center; line-height: 1.1; padding: .3rem 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); }
+.sd-date small { font-size: .68rem; color: var(--muted); }
+.sd-date b { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sd-date span { font-size: .72rem; font-weight: 600; color: var(--muted); }
+.sched-day.sun .sd-date b, .sched-day.sun .sd-date span { color: var(--accent); }
+.sched-day.today .sd-date { background: var(--ink); }
+.sched-day.today .sd-date b, .sched-day.today .sd-date span, .sched-day.today .sd-date small { color: var(--bg); }
+.sd-rel { font-size: .78rem; font-weight: 600; color: var(--faint); margin-bottom: .1rem; }
+.sched-day.today .sd-rel { color: var(--accent); }
 .sched-day.past { opacity: .55; }
-.sd-ev { display: grid; grid-template-columns: 5.2em 1fr; gap: .9rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line-2); }
-.sd-ev:last-child { border-bottom: 0; }
-.sd-time { text-align: right; font-weight: 700; color: var(--ink); font-size: .92rem; font-variant-numeric: tabular-nums; }
-.sd-ev.nt { grid-template-columns: 1fr; }
-.sd-ev.nt .sd-time { display: none; }
-.sd-what { position: relative; padding-left: .9rem; font-weight: 500; color: var(--ink); line-height: 1.45; }
-.sd-what::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 3px; border-radius: 2px; background: var(--sage); }
+.sd-ev { padding: .12rem 0; }
+.sd-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sd-what { font-weight: 500; color: var(--ink); line-height: 1.45; }
+.sched-list:not(.open) .sd-later { display: none; }
+.sd-toggle { padding: .7rem 0 .1rem; text-align: center; }
+.sd-toggle button { font: inherit; font-size: .92rem; font-weight: 600; color: var(--primary-deep); background: var(--surface-2); border: 0; border-radius: 999px; padding: .55rem 1.2rem; cursor: pointer; }
+button.mc-d { border: 0; background: none; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; padding: 0; }
+button.mc-d.today { background: var(--ink); }
 .sched-free { padding: .6rem 0; border-bottom: 1px solid var(--line-2); }
 .meet-list { list-style: none; margin: 0; padding: 0; }
 .meet-list li { display: flex; justify-content: space-between; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--line-2); }
@@ -464,8 +471,7 @@ details.rc[open] .rc-close { display: inline; }
 
 /* 아주 큰 글씨 + 좁은 화면 */
 @media (max-width: 640px) {
-  html[data-size="3"] .time-list li, html[data-size="3"] .sd-ev { grid-template-columns: 1fr; gap: .1rem; }
-  html[data-size="3"] .sd-time { text-align: left; }
+  html[data-size="3"] .time-list li { grid-template-columns: 1fr; gap: .1rem; }
   html[data-size="3"] .order-list li { grid-template-columns: 1fr; gap: 0; }
   html[data-size="3"] .order-list .o-who { text-align: left; }
   html[data-size="3"] .card-head { flex-wrap: wrap; gap: .5rem; }
