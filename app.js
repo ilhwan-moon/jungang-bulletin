@@ -625,17 +625,28 @@
     var planMerged = has(field('weekPlan').v) || has(field('monthPlan').v);
     var groups = scheduleGroups(b, planMerged ? mergePlans(field('schedule').v || [], field('monthPlan').v || [], field('weekPlan').v || []) : (field('schedule').v || []));
     if (planMerged) groups.sort(function (a, c) { return !a.iso ? 1 : !c.iso ? -1 : a.iso < c.iso ? -1 : a.iso > c.iso ? 1 : 0; });
-    list('schedule', 'schedule', 'sec-schedule', function (g) {
-      if (!g.iso) return '<li class="sched-free"><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
+    // 일정이 많으면(월간 계획) 지난 날은 빼고, 앞으로 7일만 먼저 보여 주고 나머지는 「더 보기」로 접는다
+    var upcoming = groups.filter(function (g) { return !g.iso || daysUntil(g.iso) >= 0; });
+    var shown = groups.length > 6 && upcoming.length ? upcoming : groups;
+    var nearN = shown.filter(function (g) { return !g.iso || daysUntil(g.iso) <= 7; }).length;
+    if (shown.length - nearN < 2) nearN = shown.length;
+    list('schedule', 'schedule', 'sec-schedule', function (g, k) {
+      var later = k >= nearN ? ' sd-later' : '';
+      if (!g.iso) return '<li class="sched-free' + later + '"><span class="sched-what">' + esc(g.rows[0].what) + '</span></li>';
       var dd = daysUntil(g.iso);
       var rel = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : dd > 1 ? fmt(t('inDays'), { n: dd }) : t('pastDay');
-      var dlabel = state.lang === 'ko' ? g.mo + '월 ' + g.da + '일 ' + g.wd + '요일' : new Date(g.iso + 'T00:00').toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-      return '<li class="sched-day' + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + '"><div class="sd-head"><b>' + esc(rel) + '</b><span>' + esc(dlabel) + '</span><em>' + esc(fmt(t('events'), { n: g.rows.length })) + '</em></div>' +
+      var wd = (DAYS[state.lang] || DAYS.ko)[new Date(g.iso + 'T00:00').getDay()];
+      var mon = state.lang === 'ko' ? g.mo + '월' : new Date(g.iso + 'T00:00').toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'short' });
+      return '<li class="sched-day' + later + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + (new Date(g.iso + 'T00:00').getDay() === 0 ? ' sun' : '') + '" id="sd-' + g.iso + '">' +
+        '<div class="sd-date"><small>' + esc(mon) + '</small><b>' + esc(String(Number(g.da))) + '</b><span>' + esc(wd) + '</span></div><div class="sd-body"><div class="sd-rel">' + esc(rel) + '</div>' +
         g.rows.map(function (r) {
           var m = String(r.what).match(/^((?:오전|오후)\s*\d{1,2}(?::\d{2})?\s*시?|\d{1,2}(?::\d{2})?\s*(?:AM|PM|am|pm|a\.m\.|p\.m\.)|\d{1,2}:\d{2})\s*·\s*(.+)$/);
-          return '<div class="sd-ev' + (m ? '' : ' nt') + '"><span class="sd-time">' + esc(m ? m[1] : '') + '</span><span class="sd-what">' + esc(m ? m[2] : r.what) + '</span></div>';
-        }).join('') + '</li>';
-    }, groups, true);
+          return '<div class="sd-ev"><span class="sd-what">' + (m ? '<span class="sd-time">' + esc(m[1]) + '</span> ' : '') + esc(m ? m[2] : r.what) + '</span></div>';
+        }).join('') + '</div></li>';
+    }, shown, true);
+    var sl = $('schedule'); sl.classList.remove('open');
+    var restN = shown.length - nearN;
+    if (restN > 0) sl.insertAdjacentHTML('beforeend', '<li class="sd-toggle"><button type="button" data-more="' + esc(fmt(t('moreN'), { n: restN })) + '" data-less="' + esc(t('less')) + '">' + esc(fmt(t('moreN'), { n: restN })) + '</button></li>');
     renderMiniCal(b, groups);
     var mt2 = field('meetings');
     $('meetingsBlock').hidden = !has(mt2.v);
@@ -772,7 +783,7 @@
     for (var i = 0; i < weeks * 7; i++) {
       var d = new Date(start); d.setDate(start.getDate() + i);
       var iso = localISO(d);
-      cells += '<span class="mc-d' + (iso === todayISO ? ' today' : '') + (iso < todayISO ? ' past' : '') + (d.getDay() === 0 ? ' sun' : '') + '">' + d.getDate() + (has[iso] ? '<i></i>' : '') + '</span>';
+      cells += (has[iso] ? '<button type="button" data-day="' + iso + '"' : '<span') + ' class="mc-d' + (iso === todayISO ? ' today' : '') + (iso < todayISO ? ' past' : '') + (d.getDay() === 0 ? ' sun' : '') + '">' + d.getDate() + (has[iso] ? '<i></i></button>' : '</span>');
     }
     el.innerHTML = '<div class="mc-head"><b>' + esc(head) + '</b></div><div class="mc-grid">' + WD.map(function (w, i) { return '<span class="mc-w' + (i === 0 ? ' sun' : '') + '">' + esc(w) + '</span>'; }).join('') + cells + '</div>';
   }
@@ -1205,6 +1216,19 @@
   }
   function openSettings(first) { $('setWelcome').hidden = !first; renderSettings(); if (!$('setDialog').open) $('setDialog').showModal(); }
   $('setBtn').addEventListener('click', function () { openSettings(false); });
+  // 일정: 더 보기/접기, 달력 날짜를 누르면 그날 일정으로 이동
+  $('schedule').addEventListener('click', function (e) {
+    var b = e.target.closest('.sd-toggle button'); if (!b) return;
+    var open = $('schedule').classList.toggle('open');
+    b.textContent = b.getAttribute(open ? 'data-less' : 'data-more');
+  });
+  $('miniCal').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-day]'); if (!b) return;
+    var li = $('sd-' + b.getAttribute('data-day')); if (!li) return;
+    if (li.classList.contains('sd-later') && !$('schedule').classList.contains('open')) { var tb = $('schedule').querySelector('.sd-toggle button'); if (tb) tb.click(); }
+    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
+  });
   $('setDone').addEventListener('click', function () { $('setDialog').close(); });
   $('setDialog').addEventListener('close', function () { store('bb_setup', '1'); store('bb_hint', '1'); });
   $('setDialog').addEventListener('click', function (e) { if (e.target === $('setDialog')) $('setDialog').close(); });
