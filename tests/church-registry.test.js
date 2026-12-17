@@ -27,11 +27,11 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
   assert.strictEqual(c.PENDING, s !== 'sf', s);   // 샌프란시스코만 열림, 나머지는 준비 중
   assert.strictEqual(c.MEMORY, false, s);
 });
-// 샌프란시스코: 영·한 2개 언어, 연결 값은 비어 있고(나중에 채움), 공용 Firebase는 churchId로 분리
+// 샌프란시스코: 영·한 2개 언어, 소식지 드라이브 폴더 연결됨(일환님 제공 2026-12-16), 공용 Firebase는 churchId로 분리
 const sf = R.build(base, 'sf');
 assert.deepStrictEqual(sf.LANGS, ['ko', 'en']);
 assert.strictEqual(sf.CHURCH_ID, 'sf');
-assert.strictEqual(sf.DRIVE_FOLDER_ID, '');
+assert.strictEqual(sf.DRIVE_FOLDER_ID, '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK');
 assert.deepStrictEqual(sf.ADMIN_EMAILS, []);
 assert.strictEqual(sf.PLAN, false);
 assert.strictEqual(R.build(base, 'lacc').LANGS, undefined);   // LA 설정은 그대로(3개 언어)

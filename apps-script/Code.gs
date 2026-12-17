@@ -11,21 +11,49 @@
  * 처음 한 번: setup() 실행 → 권한 허용 → [배포 > 새 배포 > 웹 앱] (실행: 나, 액세스: 모든 사용자)
  */
 
-const CONFIG = {
-  FOLDER_ID: '19HEEkhf4BLC8tjOvx7Lg3dJsVbKHyFn9', // 주보 폴더
-  START_DATE: '2026-11-08',                       // 이 날짜(주일)부터 표시
-  TIMEZONE: 'America/Los_Angeles',
-  CHURCH_NAME: { ko: 'LA 중앙교회', en: 'LA Central Church', es: 'LA Central Church' },
-  SHARE_FILES_PUBLICLY: true, // 원본 주보 파일을 "링크가 있는 모든 사용자 보기"로 공유 (원본 보기 버튼용)
-  // 소식지 확인 시간 (LA 시간, 24시간제). 0=일 1=월 ... 6=토
-  CHECK_SCHEDULE: [
-    { day: 6, hours: [19, 20, 21, 23] }, // 토요일 저녁 7·8·9·11시
-    { day: 0, hours: [9, 10] },          // 일요일 오전 9·10시
-  ],
-  CACHE_SECONDS: 120,
+// 교회별 설정. 같은 Code.gs를 교회마다 따로 배포하고, 그 교회는 setupChurch_<슬러그>()를 한 번 실행한다.
+// (스크립트 속성 CHURCH 에 슬러그가 저장된다. 비어 있으면 LA 중앙교회 — 기존 배포는 그대로 동작)
+const PROFILES = {
+  lacc: {
+    FOLDER_ID: '19HEEkhf4BLC8tjOvx7Lg3dJsVbKHyFn9', // 주보 폴더
+    START_DATE: '2026-11-08',                       // 이 날짜(주일)부터 표시
+    TIMEZONE: 'America/Los_Angeles',
+    CHURCH_NAME: { ko: 'LA 중앙교회', en: 'LA Central Church', es: 'LA Central Church' },
+    SHARE_FILES_PUBLICLY: true, // 원본 주보 파일을 "링크가 있는 모든 사용자 보기"로 공유 (원본 보기 버튼용)
+    // 소식지 확인 시간 (LA 시간, 24시간제). 0=일 1=월 ... 6=토
+    CHECK_SCHEDULE: [
+      { day: 6, hours: [19, 20, 21, 23] }, // 토요일 저녁 7·8·9·11시
+      { day: 0, hours: [9, 10] },          // 일요일 오전 9·10시
+    ],
+    CACHE_SECONDS: 120,
+    LANGS: ['ko', 'en', 'es'],
+    PARSER: 'lacc',
+    SHEET_TITLE: 'LA중앙교회 모바일주보 데이터',
+  },
+  // 샌프란시스코 교회: 영·한 병기 PDF 1개(1쪽 소식지 + 2쪽 월간계획). 폴더는 교회 소식 드라이브(2026/2027 하위 폴더).
+  sf: {
+    FOLDER_ID: '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK',
+    START_DATE: '2026-12-13',
+    TIMEZONE: 'America/Los_Angeles',
+    CHURCH_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
+    SHARE_FILES_PUBLICLY: false, // 폴더 주인이 교회 계정이라 공유 설정은 건드리지 않는다(이미 링크 공유된 폴더)
+    CHECK_SCHEDULE: [
+      { day: 6, hours: [12, 16, 19, 21, 23] },
+      { day: 0, hours: [7, 9, 11, 14] },
+      { day: 3, hours: [12] },
+    ],
+    CACHE_SECONDS: 120,
+    LANGS: ['ko', 'en'],
+    PARSER: 'sf',
+    SHEET_TITLE: '샌프란시스코교회 교회소식 데이터',
+  },
 };
+const CHURCH_SLUG = (function () {
+  try { const v = PropertiesService.getScriptProperties().getProperty('CHURCH'); return PROFILES[v] ? v : 'lacc'; } catch (e) { return 'lacc'; }
+})();
+const CONFIG = PROFILES[CHURCH_SLUG];
 
-const LANGS = ['ko', 'en', 'es'];
+const LANGS = CONFIG.LANGS;
 const LANG_COL = { ko: 3, en: 4, es: 5 }; // 시트 열: C=한국어, D=English, E=Español
 
 // 시트 행 구성 (key, 사무실용 설명)
@@ -47,7 +75,18 @@ const FIELDS = [
   ['locked', '잠금 — Y 입력 시 자동 덮어쓰기 안 함'],
   ['raw', '주보 전체 글 (자동 추출)'],
 ];
-const LIST_FIELDS = ['hymns', 'announcements', 'schedule', 'volunteers', 'prayer', 'worshipOrder'];
+// 샌프란시스코 양식에만 있는 칸(주간·월간 계획, 헌금, 지난주·다음주 암송, 다음주 봉사)
+if (CONFIG.PARSER === 'sf') {
+  FIELDS.splice(FIELDS.length - 4, 0,
+    ['memoryLastRef', '지난주 암송 구절'], ['memoryLastText', '지난주 암송 말씀'],
+    ['memoryNextRef', '다음주 암송 구절'], ['memoryNextText', '다음주 암송 말씀'],
+    ['volunteersNext', '다음주 봉사 — "역할 | 이름" 한 줄에 하나'],
+    ['weekPlan', '주간 계획 — "요일/날짜 | 내용" 한 줄에 하나'],
+    ['monthPlan', '월간 계획 — "날짜 | 내용" 한 줄에 하나'],
+    ['offering', '헌금 안내 — 한 줄에 하나'],
+    ['offeringQr', '헌금 QR 이미지 주소 (https, 선택)']);
+}
+const LIST_FIELDS = ['hymns', 'announcements', 'schedule', 'volunteers', 'prayer', 'worshipOrder', 'volunteersNext', 'weekPlan', 'monthPlan', 'offering'];
 
 /* ======================================================================
  * 설치 / 트리거
@@ -59,6 +98,16 @@ function setup() {
   const result = checkForUpdates(true);
   Logger.log('설치 완료. 데이터 시트: ' + getSpreadsheet_().getUrl());
   Logger.log(JSON.stringify(result, null, 2));
+}
+
+/** 샌프란시스코 교회용 배포에서 처음 한 번 실행: 교회를 sf로 정하고 setup까지 진행 */
+function setupChurch_sf() { setupChurch_('sf'); }
+function setupChurch_(slug) {
+  if (!PROFILES[slug]) throw new Error('알 수 없는 교회: ' + slug);
+  PropertiesService.getScriptProperties().setProperty('CHURCH', slug);
+  // 이번 실행은 이미 LA 설정으로 읽혔으므로, 다음 실행부터 적용되도록 안내한다.
+  if (CHURCH_SLUG !== slug) { Logger.log('교회를 ' + slug + '(으)로 정했습니다. 이제 setup을 한 번 실행하세요.'); return; }
+  setup();
 }
 
 /**
@@ -116,19 +165,29 @@ function checkForUpdates(force) {
       try {
         const week = detectWeek_(f.getName() + ' ' + item.path, f.getDateCreated());
         if (!week || week < CONFIG.START_DATE) { props.setProperty(key, stamp); report.skipped++; return; }
-        const hintLang = detectLangFromName_(f.getName() + ' ' + item.path);
+        const hintLang = CONFIG.PARSER === 'sf' ? '' : detectLangFromName_(f.getName() + ' ' + item.path);
         const text = extractText_(f, hintLang);
         if (!text || text.trim().length < 10) { report.errors.push(f.getName() + ': 글자를 읽지 못함'); return; }
-        const lang = hintLang || detectLangFromText_(text);
-        const parsed = parseBulletin(text, lang);
         if (CONFIG.SHARE_FILES_PUBLICLY) {
           try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) { /* 도메인 정책상 불가할 수 있음 */ }
         }
-        parsed.fileUrl = 'https://drive.google.com/file/d/' + f.getId() + '/view';
-        parsed.fileName = f.getName();
-        writeWeek_(week, lang, parsed);
+        // 영·한 병기 소식지(샌프란시스코)는 한 파일에서 두 언어 칸을 함께 채운다.
+        const byLang = {};
+        if (CONFIG.PARSER === 'sf') {
+          const both = parseSF(text);
+          CONFIG.LANGS.forEach(l => { byLang[l] = both[l]; });
+        } else {
+          const lang = hintLang || detectLangFromText_(text);
+          byLang[lang] = parseBulletin(text, lang);
+        }
+        Object.keys(byLang).forEach(lang => {
+          const parsed = byLang[lang];
+          parsed.fileUrl = 'https://drive.google.com/file/d/' + f.getId() + '/view';
+          parsed.fileName = f.getName();
+          writeWeek_(week, lang, parsed);
+        });
         props.setProperty(key, stamp);
-        report.processed.push({ file: f.getName(), week: week, lang: lang });
+        report.processed.push({ file: f.getName(), week: week, lang: Object.keys(byLang).join('+') });
       } catch (e) {
         report.errors.push(f.getName() + ': ' + e.message);
       }
@@ -207,13 +266,13 @@ function getSpreadsheet_() {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('sheetId');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
-  const ss = SpreadsheetApp.create('LA중앙교회 모바일주보 데이터');
+  const ss = SpreadsheetApp.create(CONFIG.SHEET_TITLE);
   const guide = ss.getSheets()[0];
   guide.setName('사용법');
   guide.getRange(1, 1, 8, 1).setValues([
     ['■ 모바일 주보 데이터 시트'],
     ['주차마다 탭(예: 2026-11-08)이 자동으로 생깁니다.'],
-    ['C열=한국어, D열=English, E열=Español 내용이 모바일 주보에 그대로 표시됩니다.'],
+    [CONFIG.LANGS.length === 2 ? 'C열=한국어, D열=English 내용이 모바일 소식지에 그대로 표시됩니다.' : 'C열=한국어, D열=English, E열=Español 내용이 모바일 주보에 그대로 표시됩니다.'],
     ['자동 추출이 틀린 곳은 이 칸에서 바로 고치세요. 약 2분 안에 반영됩니다.'],
     ['고친 뒤 원본 파일이 다시 올라와도 덮어쓰지 않으려면 "잠금" 행에 Y 를 입력하세요.'],
     ['여러 항목은 한 줄에 하나씩 (칸 안에서 줄바꿈: Ctrl+Enter / ⌘+Enter).'],
@@ -261,6 +320,7 @@ function writeWeek_(week, lang, parsed) {
     const k = f[0];
     if (k === 'locked') return;
     if (locked && k !== 'raw' && k !== 'fileUrl' && k !== 'fileName') return;
+    if (!rowOf[k]) return; // 예전에 만든 탭에 없는 칸
     let v = parsed[k];
     if (Array.isArray(v)) v = v.join('\n');
     v = String(v == null ? '' : v);
@@ -574,6 +634,150 @@ function parseBulletin(text, lang) {
     const all = String(text).match(REF_RE_G) || [];
     const cand = all.find(r => r.trim() !== out.memoryVerseRef);
     if (cand) out.scripture = cand.trim();
+  }
+  return out;
+}
+
+/* ======================================================================
+ * 샌프란시스코 교회 소식지 (영·한 병기) 분석
+ *   PDF 글자는 표·칸 배치 때문에 순서가 섞여 나온다. 확실히 찾을 수 있는 것만 채우고
+ *   (암송 3주, 기도부탁, 주간 상세 일정, 헌금), 나머지는 시트에서 사무실이 고친다. 원문은 raw에 남는다.
+ * ==================================================================== */
+const SF_HEAD_RE = /ㅣ\s*[A-Za-z][A-Za-z &\-]*\s*·/;   // "ㅣ Prayer request · 기도부탁" 같은 칸 제목
+const HANGUL_RE = /[가-힣]/;
+
+function sfClean_(text) {
+  return String(text)
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '')   // PDF가 넣는 방향 제어 문자
+    .replace(/[ \t\u00a0]+/g, ' ')
+    .replace(/\\-/g, '-')
+    .replace(/wee\s+k\b/gi, 'week');
+}
+
+// 영어 구간과 한국어 구간 나누기: 한국어 글자가 처음 나오는 단어 앞에서 자른다.
+function sfSplitLang_(s) {
+  s = String(s || '').trim();
+  const words = s.split(/\s+/);
+  let i = words.findIndex(w => HANGUL_RE.test(w));
+  if (i === -1) return { en: s, ko: '' };
+  // "진성우b - ..." 처럼 한국어 이름으로 시작하는 한국어 문장 앞까지가 영어
+  return { en: words.slice(0, i).join(' ').trim(), ko: words.slice(i).join(' ').trim() };
+}
+
+function sfSection_(text, headRe) {
+  const m = headRe.exec(text);
+  if (!m) return '';
+  const rest = text.slice(m.index + m[0].length);
+  const next = rest.search(SF_HEAD_RE);
+  return next === -1 ? rest : rest.slice(0, next);
+}
+
+function sfMemory_(text) {
+  const out = { en: {}, ko: {} };
+  const re = /(Last|This|Next)\s+week\s*\((\d{1,2}\/\d{1,2})\)\s*-\s*/gi;
+  const hits = [];
+  let m;
+  while ((m = re.exec(text))) hits.push({ which: m[1].toLowerCase(), index: m.index, start: re.lastIndex });
+  const BOOK_TAIL = '\\s*\\d{1,3}\\s*:\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?';
+  const EN_REF = new RegExp('^((?:[1-3]\\s*)?[A-Z][a-z]+(?:\\s+of\\s+[A-Z][a-z]+)?' + BOOK_TAIL + ')');
+  const KO_REF = new RegExp('^((?:' + BOOKS_KO + ')' + BOOK_TAIL + ')');
+  hits.forEach((h, n) => {
+    const end = n + 1 < hits.length ? hits[n + 1].index : text.length;
+    let seg = text.slice(h.start, end);
+    const key = h.which === 'last' ? 'memoryLast' : h.which === 'next' ? 'memoryNext' : 'memoryVerse';
+    const em = EN_REF.exec(seg.trim());
+    if (em) {
+      out.en[key + 'Ref'] = em[1].replace(/\s+/g, ' ').replace(/\s*:\s*/, ':').replace(/\s*[-–]\s*/, '-');
+      seg = seg.trim().slice(em[0].length).trim();
+    }
+    const km = KO_REF.exec(seg);
+    if (km) {
+      out.ko[key + 'Ref'] = km[1].replace(/\s+/g, ' ').replace(/\s*:\s*/, ':').replace(/\s*[-–]\s*/, '-');
+      seg = seg.slice(km[0].length);
+    }
+    // 본문: 다음 칸 제목·교회 이름 줄에서 끊고, 줄마다 이름·표 조각을 걷어 낸 뒤 영어/한국어 문장만 남긴다
+    const stop = seg.search(/ㅣ|SAN JESUS|BAPTIST|Pay with/);
+    if (stop !== -1) seg = seg.slice(0, stop);
+    const en = [], ko = [];
+    seg.split(/\n+/).forEach(line => {
+      line = line.trim();
+      if (!line) return;
+      if (HANGUL_RE.test(line)) {
+        const k = line
+          .replace(/[가-힣]{2,4}[bs](?:\(\d부\))?(?=\s|\/|$)/g, ' ')
+          .replace(/어머니회|식사 및 유아봉사|찬송 및 암송 인도|이번주|다음주|봉사/g, ' ')
+          .replace(/[A-Za-z][A-Za-z.&’'()]*/g, ' ')
+          .replace(/[\/]/g, ' ').replace(/\s+/g, ' ').trim();
+        if ((k.match(/[가-힣]/g) || []).length >= 4) ko.push(k);
+      } else if (!/(\b[BSD]\.\s|\/|Leading Praise|Meal &|Group|Service|This Week|Next Week)/.test(line) && /[a-z]{3,}/.test(line)) {
+        en.push(line);
+      }
+    });
+    const tidyKo = s => s.replace(/([가-힣])\s(?=[가-힣]\s)/g, '$1 ').replace(/\s+/g, ' ').trim();
+    if (en.length) out.en[key + 'Text'] = en.join(' ').replace(/\s+/g, ' ').trim();
+    if (ko.length) out.ko[key + 'Text'] = tidyKo(ko.join(' '));
+  });
+  return out;
+}
+
+function parseSF(rawText) {
+  const text = sfClean_(rawText);
+  const blank = () => ({
+    sermonTitle: '', scripture: '', scriptureText: '', preacher: '', hymns: [],
+    memoryVerseRef: '', memoryVerseText: '', announcements: [], schedule: [],
+    volunteers: [], prayer: [], worshipOrder: [], raw: String(rawText).trim(),
+    memoryLastRef: '', memoryLastText: '', memoryNextRef: '', memoryNextText: '',
+    volunteersNext: [], weekPlan: [], monthPlan: [], offering: [], offeringQr: '',
+  });
+  const out = { en: blank(), ko: blank() };
+
+  // 암송(지난주·이번주·다음주)
+  const mem = sfMemory_(text);
+  ['en', 'ko'].forEach(l => Object.keys(mem[l]).forEach(k => { out[l][k] = mem[l][k]; }));
+
+  // 기도부탁: "B. 이름 - 내용 ... 한국어이름b - 내용"
+  const pr = sfSection_(text, /ㅣ\s*Prayer request\s*·\s*기도부탁/i).replace(/\n+/g, ' ').trim();
+  if (pr) {
+    const cut = pr.search(/\s\d{1,2}\s+(?:Sunday|Wednesday|YA)\b|\s\d{1,2}\s*$/);
+    const body = (cut > 0 ? pr.slice(0, cut) : pr).trim();
+    const sp = sfSplitLang_(body);
+    if (sp.en) out.en.prayer = [sp.en];
+    if (sp.ko) out.ko.prayer = [sp.ko];
+  }
+
+  // 주간 상세 일정: "12/16 Wednesday sermon - 7:30PM, San Francisco Church"
+  const seen = { en: {}, ko: {} };
+  const SCH = /(\d{1,2}\/\d{1,2})\s+([^\n]+?)\s+-\s+([^,\n]+?),\s*([^\n]+?)(?=\s+\d{1,2}\/\d{1,2}\s|\n|$)/g;
+  let m;
+  while ((m = SCH.exec(text))) {
+    const l = HANGUL_RE.test(m[2]) ? 'ko' : 'en';
+    const row = m[1] + ' | ' + m[2].trim() + ' - ' + m[3].trim() + ', ' + m[4].trim();
+    if (!seen[l][row]) { seen[l][row] = 1; out[l].schedule.push(row); }
+  }
+  ['en', 'ko'].forEach(l => { out[l].weekPlan = out[l].schedule.slice(); });
+
+  // 행사(일정안내 칸 제목)
+  // 일정안내·헌금안내 제목이 한 줄에 붙어 나오므로, 두 제목 다음 첫 줄을 행사 이름으로 본다
+  const evm = /ㅣ\s*Events\s*·\s*일정안내[^\n]*\n+([^\n]+)/i.exec(text);
+  const ev = evm && !/Pay with|ㅣ/.test(evm[1]) ? evm[1].trim() : '';
+  if (ev) {
+    const sp = sfSplitLang_(ev);
+    // "샌프란시스코 교회 입당식 SF Church Opening Ceremony" 처럼 한국어가 앞에 올 수 있다
+    const koFirst = HANGUL_RE.test(ev.split(/\s+/)[0]);
+    if (koFirst) {
+      const mm = /^([^A-Za-z]+?)\s+([A-Za-z].*)$/.exec(ev);
+      if (mm) { out.ko.announcements.push(mm[1].trim()); out.en.announcements.push(mm[2].trim()); }
+    } else {
+      if (sp.en) out.en.announcements.push(sp.en);
+      if (sp.ko) out.ko.announcements.push(sp.ko);
+    }
+  }
+
+  // 헌금: Zelle 받는 이메일(교회 공용 주소)
+  const zelle = /Pay with[\s\S]{0,80}?([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/i.exec(text);
+  if (zelle) {
+    out.en.offering = ['Zelle | ' + zelle[1], 'Scan the QR code in the original newsletter with your phone'];
+    out.ko.offering = ['Zelle | ' + zelle[1], '원본 소식지의 QR 코드를 휴대폰으로 스캔해 주세요'];
   }
   return out;
 }
