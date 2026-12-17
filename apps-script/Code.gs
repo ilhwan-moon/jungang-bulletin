@@ -664,44 +664,31 @@ function sfSplitLang_(s) {
   return { en: words.slice(0, i).join(' ').trim(), ko: words.slice(i).join(' ').trim() };
 }
 
-function sfSection_(text, headRe) {
-  const m = headRe.exec(text);
-  if (!m) return '';
-  const rest = text.slice(m.index + m[0].length);
-  const next = rest.search(SF_HEAD_RE);
-  return next === -1 ? rest : rest.slice(0, next);
-}
+// 이름 줄·표 제목 줄(봉사표 조각)인지
+const SF_NAMES_RE = /(\b[BSD]\.\s|\/|Leading Praise|Meal &|Children Care|Mother|Group|Service|This Week|Next Week|어머니회|식사 및 유아봉사|찬송 및 암송 인도|이번주|다음주|봉사|CHURCH|CONFERENCE|BAPTIST)/;
+// 기도부탁 항목 줄: "B. 이름 - 내용" / "홍길동b - 내용"
+const SF_PRAYER_EN_RE = /^[BSD]\.\s*[A-Z][a-z]+\s*-\s+\S/;
+const SF_PRAYER_KO_RE = /[가-힣]{2,4}[bs]\s*-\s+\S/;
+const SF_MEM_HEAD_RE = /(Last|This|Next)\s+week\s*\((\d{1,2}\/\d{1,2})\)\s*-\s*((?:[1-3]\s*)?[A-Za-z]+(?:\s+[A-Za-z]+)*)\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]?\s*(\d{1,3}))?\s*((?:[가-힣]\s*)+?)\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]?\s*(\d{1,3}))?/gi;
 
 function sfMemory_(text) {
   const out = { en: {}, ko: {} };
-  const re = /(Last|This|Next)\s+week\s*\((\d{1,2}\/\d{1,2})\)\s*-\s*/gi;
-  const hits = [];
+  const zoneEnd = text.search(/SAN\s+(?:JESUS\s+)?FRANCISCO\s+(?:BAPTIST\s+)?(?:U\.S\.A\s+)?(?:CONFERENCE\s+)?CHURCH|ㅣ\s*[A-Za-z]+\s*-\s*[A-Za-z]+\s*Monthly|Monthly Plan/);
+  const zone = zoneEnd === -1 ? text : text.slice(0, zoneEnd);
+  const heads = [];
   let m;
-  while ((m = re.exec(text))) hits.push({ which: m[1].toLowerCase(), index: m.index, start: re.lastIndex });
-  const BOOK_TAIL = '\\s*\\d{1,3}\\s*:\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?';
-  const EN_REF = new RegExp('^((?:[1-3]\\s*)?[A-Z][a-z]+(?:\\s+of\\s+[A-Z][a-z]+)?' + BOOK_TAIL + ')');
-  const KO_REF = new RegExp('^((?:' + BOOKS_KO + ')' + BOOK_TAIL + ')');
-  hits.forEach((h, n) => {
-    const end = n + 1 < hits.length ? hits[n + 1].index : text.length;
-    let seg = text.slice(h.start, end);
-    const key = h.which === 'last' ? 'memoryLast' : h.which === 'next' ? 'memoryNext' : 'memoryVerse';
-    const em = EN_REF.exec(seg.trim());
-    if (em) {
-      out.en[key + 'Ref'] = em[1].replace(/\s+/g, ' ').replace(/\s*:\s*/, ':').replace(/\s*[-–]\s*/, '-');
-      seg = seg.trim().slice(em[0].length).trim();
-    }
-    const km = KO_REF.exec(seg);
-    if (km) {
-      out.ko[key + 'Ref'] = km[1].replace(/\s+/g, ' ').replace(/\s*:\s*/, ':').replace(/\s*[-–]\s*/, '-');
-      seg = seg.slice(km[0].length);
-    }
-    // 본문: 다음 칸 제목·교회 이름 줄에서 끊고, 줄마다 이름·표 조각을 걷어 낸 뒤 영어/한국어 문장만 남긴다
-    const stop = seg.search(/ㅣ|SAN JESUS|BAPTIST|Pay with/);
-    if (stop !== -1) seg = seg.slice(0, stop);
+  SF_MEM_HEAD_RE.lastIndex = 0;
+  while ((m = SF_MEM_HEAD_RE.exec(zone))) heads.push({ m: m, start: m.index, end: SF_MEM_HEAD_RE.lastIndex });
+  heads.forEach((h, n) => {
+    const g = h.m;
+    const key = /^last/i.test(g[1]) ? 'memoryLast' : /^next/i.test(g[1]) ? 'memoryNext' : 'memoryVerse';
+    out.en[key + 'Ref'] = g[3].replace(/\s+/g, ' ').trim() + ' ' + g[4] + ':' + g[5] + (g[6] ? '-' + g[6] : '');
+    out.ko[key + 'Ref'] = g[7].replace(/\s+/g, '') + ' ' + g[8] + ':' + g[9] + (g[10] ? '-' + g[10] : '');
+    const body = zone.slice(h.end, n + 1 < heads.length ? heads[n + 1].start : zone.length);
     const en = [], ko = [];
-    seg.split(/\n+/).forEach(line => {
+    body.split(/\n+/).forEach(line => {
       line = line.trim();
-      if (!line) return;
+      if (!line || /ㅣ/.test(line) || SF_PRAYER_EN_RE.test(line) || SF_PRAYER_KO_RE.test(line)) return;
       if (HANGUL_RE.test(line)) {
         const k = line
           .replace(/[가-힣]{2,4}[bs](?:\(\d부\))?(?=\s|\/|$)/g, ' ')
@@ -709,13 +696,45 @@ function sfMemory_(text) {
           .replace(/[A-Za-z][A-Za-z.&’'()]*/g, ' ')
           .replace(/[\/]/g, ' ').replace(/\s+/g, ' ').trim();
         if ((k.match(/[가-힣]/g) || []).length >= 4) ko.push(k);
-      } else if (!/(\b[BSD]\.\s|\/|Leading Praise|Meal &|Group|Service|This Week|Next Week)/.test(line) && /[a-z]{3,}/.test(line)) {
+      } else if (!SF_NAMES_RE.test(line) && /[a-z]{3,}/.test(line) && !/^(keep|please)\b/i.test(line)) {
         en.push(line);
       }
     });
-    const tidyKo = s => s.replace(/([가-힣])\s(?=[가-힣]\s)/g, '$1 ').replace(/\s+/g, ' ').trim();
     if (en.length) out.en[key + 'Text'] = en.join(' ').replace(/\s+/g, ' ').trim();
-    if (ko.length) out.ko[key + 'Text'] = tidyKo(ko.join(' '));
+    if (ko.length) out.ko[key + 'Text'] = ko.join(' ').replace(/\s+/g, ' ').trim();
+  });
+  return out;
+}
+
+// 기도부탁: 칸 제목 뒤 어디에 흩어져 있어도 "이름 - 내용" 줄을 모은다(영어 줄이 다음 줄로 이어지면 붙인다)
+function sfPrayer_(text) {
+  const out = { en: [], ko: [] };
+  const i = text.search(/ㅣ\s*Prayer request/i);
+  if (i === -1) return out;
+  let zone = text.slice(i);
+  const end = zone.search(/Monthly Plan|ㅣ\s*Events/);
+  if (end !== -1) zone = zone.slice(0, end);
+  let lastEn = -1;
+  zone.split(/\n+/).forEach(line => {
+    line = line.replace(/\s+/g, ' ').trim();
+    if (!line) return;
+    const kIdx = line.search(SF_PRAYER_KO_RE);
+    if (SF_PRAYER_EN_RE.test(line)) {
+      const enPart = kIdx > 0 ? line.slice(0, kIdx).trim() : line;
+      out.en.push(enPart); lastEn = out.en.length - 1;
+      if (kIdx > 0) { out.ko.push(line.slice(kIdx).trim()); lastEn = -1; }
+      return;
+    }
+    if (kIdx !== -1) {
+      const before = line.slice(0, kIdx).trim();
+      if (before && lastEn !== -1 && !HANGUL_RE.test(before)) out.en[lastEn] += ' ' + before;
+      out.ko.push(line.slice(kIdx).trim());
+      lastEn = -1;
+      return;
+    }
+    // 앞 영어 항목의 이어지는 줄("keep pray.")
+    if (lastEn !== -1 && /^[a-z]/.test(line) && !HANGUL_RE.test(line) && line.length < 80) { out.en[lastEn] += ' ' + line; return; }
+    lastEn = -1;
   });
   return out;
 }
@@ -735,15 +754,10 @@ function parseSF(rawText) {
   const mem = sfMemory_(text);
   ['en', 'ko'].forEach(l => Object.keys(mem[l]).forEach(k => { out[l][k] = mem[l][k]; }));
 
-  // 기도부탁: "B. 이름 - 내용 ... 한국어이름b - 내용"
-  const pr = sfSection_(text, /ㅣ\s*Prayer request\s*·\s*기도부탁/i).replace(/\n+/g, ' ').trim();
-  if (pr) {
-    const cut = pr.search(/\s\d{1,2}\s+(?:Sunday|Wednesday|YA)\b|\s\d{1,2}\s*$/);
-    const body = (cut > 0 ? pr.slice(0, cut) : pr).trim();
-    const sp = sfSplitLang_(body);
-    if (sp.en) out.en.prayer = [sp.en];
-    if (sp.ko) out.ko.prayer = [sp.ko];
-  }
+  // 기도부탁
+  const pr = sfPrayer_(text);
+  out.en.prayer = pr.en;
+  out.ko.prayer = pr.ko;
 
   // 주간 상세 일정: "12/16 Wednesday sermon - 7:30PM, San Francisco Church"
   const seen = { en: {}, ko: {} };
@@ -757,17 +771,15 @@ function parseSF(rawText) {
   ['en', 'ko'].forEach(l => { out[l].weekPlan = out[l].schedule.slice(); });
 
   // 행사(일정안내 칸 제목)
-  // 일정안내·헌금안내 제목이 한 줄에 붙어 나오므로, 두 제목 다음 첫 줄을 행사 이름으로 본다
-  const evm = /ㅣ\s*Events\s*·\s*일정안내[^\n]*\n+([^\n]+)/i.exec(text);
-  const ev = evm && !/Pay with|ㅣ/.test(evm[1]) ? evm[1].trim() : '';
-  if (ev) {
-    const sp = sfSplitLang_(ev);
-    // "샌프란시스코 교회 입당식 SF Church Opening Ceremony" 처럼 한국어가 앞에 올 수 있다
-    const koFirst = HANGUL_RE.test(ev.split(/\s+/)[0]);
-    if (koFirst) {
-      const mm = /^([^A-Za-z]+?)\s+([A-Za-z].*)$/.exec(ev);
-      if (mm) { out.ko.announcements.push(mm[1].trim()); out.en.announcements.push(mm[2].trim()); }
-    } else {
+  // 행사: 일정안내·헌금안내 제목 다음 줄(한국어 이름, 영어 이름이 한 줄 또는 두 줄)
+  const evm = /ㅣ\s*Events\s*·\s*일정안내[^\n]*\n+([^\n]+)(?:\n+([^\n]+))?/i.exec(text);
+  if (evm && !/Pay with|ㅣ/.test(evm[1])) {
+    let line = evm[1].trim();
+    if (!/[A-Za-z]/.test(line) && evm[2] && !/Pay with|ㅣ|[가-힣]/.test(evm[2])) line += ' ' + evm[2].trim();
+    const mm = /^([^A-Za-z]+?)\s+([A-Za-z].*)$/.exec(line);
+    if (mm && HANGUL_RE.test(mm[1])) { out.ko.announcements.push(mm[1].trim()); out.en.announcements.push(mm[2].trim()); }
+    else {
+      const sp = sfSplitLang_(line);
       if (sp.en) out.en.announcements.push(sp.en);
       if (sp.ko) out.ko.announcements.push(sp.ko);
     }
