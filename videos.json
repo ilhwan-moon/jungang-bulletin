@@ -2,6 +2,11 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "grAS_5Ogojk",
+   "title": "Las cuatro grandies tragedias - P Jonas Kim",
+   "published": "2026-12-20T19:32:06+00:00"
+  },
+  {
    "id": "WDR03qVAdMI",
    "title": "Cuando mi fe crece - P.  Jacob Jeong",
    "published": "2026-12-14T09:16:58+00:00"
@@ -147,11 +152,6 @@
    "id": "tENT-Oli5kw",
    "title": "Cien Veces - P. Dongchan Moon",
    "published": "2026-09-14T07:36:44+00:00"
-  },
-  {
-   "id": "1-M5BNm0SIE",
-   "title": "Ha Hecho Cosas Magníficas  - P. Ezra Lee",
-   "published": "2026-09-07T07:50:57+00:00"
   }
  ]
 }
