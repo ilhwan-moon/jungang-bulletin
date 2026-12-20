@@ -56,7 +56,8 @@ async function check(browser, width, slug, lang) {
     await card.screenshot({ path: 'sermon-' + (live ? 'live-' : '') + lang + '-' + width + '.png',
       mask: [card.locator('.sermon-meta, #videoBlock, #scriptureText, #heroActs')] });
   }
-  console.log(live ? 'Pages' : 'fixture', date, slug, width, label, 'title visible:', await title.isVisible());
+  const height = await title.evaluate(el => el.offsetHeight);
+  const shown = await title.isVisible();
   if (!live) {
     async function update(ko, en) {
       data = { ...data, apiVersion: 2, bulletin: { date, ko: { sermonTitle: ko }, en: { sermonTitle: en } } };
@@ -78,6 +79,9 @@ async function check(browser, width, slug, lang) {
     }
   }
   assert.deepEqual(errors, []);
+  // 검사 화면에는 원문·제목·인명 대신 고정 표제와 측정값만 남긴다.
+  console.log('::notice::', live ? 'Pages' : 'fixture + refresh', date, slug, width, label,
+    'title visible:', shown, 'height:', height, 'px');
   await page.close();
 }
 

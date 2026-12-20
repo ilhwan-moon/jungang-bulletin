@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - run: node --test tests/*.test.js
@@ -23,7 +23,7 @@ jobs:
       - name: 배포본 확인
         if: github.event_name == 'workflow_dispatch'
         run: node tests/sermon-title.cjs --live
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: sermon-card
           path: sermon-*.png
