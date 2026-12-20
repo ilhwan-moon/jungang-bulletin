@@ -5,8 +5,13 @@
 import json, re, sys, time, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-CHANNEL_ID = "UC3g04WOzL8r_g45tASh3xFw"   # @jbchlacentral
-HANDLE = "jbchlacentral"
+# 교회별 유튜브 채널. 인자 없이 실행하면 LA(기존 동작). 다른 교회는 --church 슬러그로 고른다.
+CHANNELS = {
+    "lacc": ("UC3g04WOzL8r_g45tASh3xFw", "jbchlacentral"),
+    "sf": ("UC20Oc6YQ0tNgH0uxNyBi1vQ", "jbchsf"),
+    "corona": ("UCTd213XEf0s-cL6CpZXDoAQ", "jbchcorona"),
+}
+CHANNEL_ID, HANDLE = CHANNELS["lacc"]
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
@@ -132,4 +137,11 @@ def main(out="videos.json"):
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:]))
+    args = sys.argv[1:]
+    if "--church" in args:
+        i = args.index("--church")
+        slug = args[i + 1]
+        del args[i:i + 2]
+        CHANNEL_ID, HANDLE = CHANNELS[slug]
+        FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+    sys.exit(main(*args))
