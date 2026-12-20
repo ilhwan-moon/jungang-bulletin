@@ -5,6 +5,9 @@ const fs = require('node:fs');
 const live = process.argv.includes('--live');
 const root = live ? 'https://ilhwan-moon.github.io/jungang-bulletin/' : 'http://127.0.0.1:8765/';
 const date = '2026-12-20';
+const channel = 'https://www.youtube.com/@jbchsf';
+const original = 'Born to You a Savior';
+const service = { id: 'k_NQrYLXNJY', title: '[Sunday Service] (12/20) ' + original, published: '2026-12-20T09:59:05+00:00' };
 
 async function check(browser, width, slug, lang) {
   const mobile = width === 390;
@@ -22,6 +25,9 @@ async function check(browser, width, slug, lang) {
     url.searchParams.delete('hit'); // 시험 열람은 조회수에서 제외
     return route.continue({ url: url.href });
   });
+  let feed = { channel, videos: [service] };
+  if (!live) await page.route('**/videos.json*', route => route.fulfill({ json: feed }));
+  const videos = slug === 'sf' && page.waitForResponse(r => r.url().startsWith(root + 'data/sf/videos.json?'));
   const script = page.waitForResponse(r => r.url() === root + 'app.js' && r.request().method() === 'GET');
   await page.goto(root + (slug === 'sf' ? 'sf/?' : '?church=lacc&') + 'lang=' + lang + '&week=' + date,
     { waitUntil: 'domcontentloaded' });
@@ -35,6 +41,18 @@ async function check(browser, width, slug, lang) {
   assert.equal(await heading.innerText(), label);
   assert.ok(await heading.isVisible());
   assert.equal(await page.evaluate(() => window.BULLETIN_CONFIG.CHURCH.slug), slug);
+  if (videos) {
+    const source = await (await videos).json();
+    assert.equal(source.channel, channel);
+    const matches = source.videos.filter(v => /^\[Sunday Service\]\s+\(12\/20\)/i.test(v.title));
+    assert.equal(matches.length, 1);
+    const [match] = matches;
+    assert.equal(match.id, service.id);
+    assert.equal(match.title, service.title);
+    assert.ok(!match.approx);
+    assert.equal(Date.parse(match.published), Date.parse(service.published));
+    await title.waitFor({ state: 'visible' });
+  }
   const expected = live && await page.evaluate(([k, lang]) => {
     const b = JSON.parse(localStorage.getItem(k)).bulletin;
     const labels = ['없음', 'none', '주일말씀', 'sundaysermon'];
@@ -50,10 +68,9 @@ async function check(browser, width, slug, lang) {
   } else if (slug === 'lacc') {
     assert.ok(await title.locator('.empty').isVisible());
   } else {
-    assert.ok(await title.isHidden());
-    assert.equal(await title.count(), 1);
-    assert.equal(await title.textContent(), '');
-    assert.equal(await title.boundingBox(), null);
+    assert.ok(await title.isVisible());
+    assert.ok(await title.textContent() === original, 'official SF service title');
+    assert.equal(await title.evaluate(el => el.childElementCount), 0);
     assert.equal(await page.locator('#videoBlock .yt-card').count(), 0);
     const card = page.locator('#sec-sermon');
     assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -78,15 +95,45 @@ async function check(browser, width, slug, lang) {
       assert.ok((await title.textContent()).startsWith('Test'));
       assert.equal(await title.locator('.from').count(), lang === 'ko' ? 1 : 0);
       await update('주일말씀', 'Sunday Sermon');
-      assert.ok(await title.isHidden());
-      assert.equal(await title.textContent(), '');
+      assert.equal(await title.textContent(), original);
+      // 각 반례 사이에 정상 응답으로 복구해 이전 숨김 상태로 인한 거짓 통과를 막는다.
+      async function refresh(next, text) {
+        feed = next;
+        await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+        await page.waitForFunction(t => document.querySelector('#sermonTitle').textContent === t, text);
+        assert.equal(await title.isVisible(), !!text);
+        if (!text) assert.equal(await title.boundingBox(), null);
+        assert.equal(await title.evaluate(el => el.childElementCount), 0);
+      }
+      const single = overrides => ({ channel, videos: [{ ...service, ...overrides }] });
+      for (const invalid of [
+        { channel: channel + 'x', videos: [service] },
+        { channel, videos: [service, { ...service, id: 'other_12345' }] },
+        single({ title: [service.title] }), single({ id: [service.id] }), single({ published: [service.published] }),
+        single({ title: '[Sunday Service] (12/20) Sunday Service' }),
+        single({ published: '2026-12-20T24:00:00Z' }),
+        single({ approx: true }), single({ published: '2025-12-20T09:59:05Z' }),
+        single({ published: '2026-12-20T07:59:59Z' }), single({ published: '2026-12-20T09:59:05' }),
+        single({ title: '[Sunday Service] (12/13) Wrong' }),
+        single({ title: '[Special Service] (12/20) Wrong' }),
+        single({ title: '[Sunday Service] (12/20) ' }), { channel, videos: [] }
+      ]) {
+        await refresh(invalid, '');
+        await refresh(single({ published: '2026-12-21T07:59:59Z', title: '[Sunday Service] (12/20) A <test> & B' }), 'A <test> & B');
+      }
+      const march = '2026-03-01';
+      data = { weeks: [march], bulletin: { date: march, ko: {}, en: {} } };
+      const marchService = { title: '[Sunday Service] (3/1) March', published: '2026-03-01T20:00:00Z' };
+      await refresh(single(marchService), 'March');
+      await refresh(single({ ...marchService, published: '2026-02-29T20:00:00Z' }), '');
       assert.ok(await heading.isVisible());
     }
   }
   assert.deepEqual(errors, []);
   // 검사 화면에는 원문·제목·인명 대신 고정 표제와 측정값만 남긴다.
   console.log('::notice::', live ? 'Pages' : 'fixture + refresh', date, slug, width, label,
-    'title visible:', shown, 'height:', height, 'px');
+    'title visible:', shown, 'height:', height, 'px',
+    slug !== 'sf' ? 'LA' : expected?.present ? 'bulletin' : 'official video ' + service.id + ' exact match');
   await page.close();
 }
 
