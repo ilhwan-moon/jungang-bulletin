@@ -174,9 +174,22 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .yt-text b { font-size: 1rem; color: #B3261E; line-height: 1.3; font-weight: 700; }
 .yt-title { font-weight: 500; line-height: 1.35; font-size: .95rem; }
 .yt-text small { color: #6E665F; font-weight: 500; }
-.yt-live { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; border-radius: 999px; background: #e62117; color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-.yt-live .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
-@keyframes blink { 50% { opacity: .25; } }
+.yt-live { text-align: center; }
+/* 16:9 플레이어의 최소 높이 200px를 위해 작은 화면에서 카드 여백까지 쓴다. */
+@media (max-width: 460px) {
+  #sec-sermon:has(.yt-live) { margin-inline: clamp(-16px, 50vw - 194px, 0px); }
+  .yt-live { margin-inline: -1.3rem; }
+}
+.yt-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #2B3A55; }
+.yt-cover, .yt-cover img, .yt-slot, .yt-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-cover img { object-fit: cover; }
+.yt-cover span { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 2rem .7rem .85rem; color: #fff; font-weight: 700; background: linear-gradient(transparent, rgba(12,14,12,.9) 58%); }
+.yt-cover svg { flex: none; width: 2.4rem; height: 1.6rem; padding: .3rem; border-radius: 7px; background: #e62117; }
+.yt-cover:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
+.yt-live button, .yt-external { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .5rem; font-weight: 700; }
+.yt-live button { border: 0; border-radius: 999px; padding: .5rem 1rem; font: inherit; background: #fff; color: #261D17; cursor: pointer; }
+.yt-external { padding: 0 .5rem; color: #fff; }
+.yt-live + .yt-card { margin-top: .8rem; }
 @media (max-width: 400px) { .yt-card { flex-direction: column; align-items: stretch; } .yt-thumb { width: 100%; max-width: none; } }
 html[data-size="3"] .yt-card { flex-direction: column; align-items: stretch; }
 html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
