@@ -134,6 +134,8 @@
     serveWeek: 'this',
     view: null,
     videos: null,
+    videoChannel: '',
+    videoSeq: 0,
     plan: null,
     mem: null,
     sample: null,
@@ -359,7 +361,7 @@
         } catch (e) {}
       }
       // SF 일정명이나 빈칸 표시가 다른 언어의 실제 설교 제목을 가리지 않게 한다.
-      if (isSF && base && /^(없음|none|주일\s*말씀|sunday\s+sermon)$/i.test(String(base.sermonTitle || '').trim())) {
+      if (isSF && base && isSermonLabel(base.sermonTitle)) {
         base = Object.assign({}, base, { sermonTitle: '' });
       }
       view[l] = base;
@@ -436,8 +438,45 @@
   function loadVideos() {
     var vurl = CFG.CHURCH && CFG.CHURCH.key ? CFG.VIDEOS_URL : (CFG.VIDEOS_URL || 'videos.json');
     if (!vurl) return;
+    var seq = ++state.videoSeq;
     fetch(vurl + '?t=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.videos) { state.videos = d.videos; render(); } }).catch(function () {});
+      .catch(function () { return null; })
+      .then(function (d) {
+        if (seq !== state.videoSeq) return;
+        var valid = d && Array.isArray(d.videos) && d.videos.every(function (v) { return v && typeof v === 'object'; });
+        if (valid) state.videos = d.videos;
+        state.videoChannel = valid ? d.channel : '';
+        render();
+      });
+  }
+  function isSermonLabel(value) {
+    return /^(없음|none|주일\s*말씀|sunday\s+sermon)$/i.test(String(value || '').trim());
+  }
+  // 영상 링크의 3일 범위·유사도 판정은 제목 근거로 쓰지 않는다.
+  function sfServiceTitle(b) {
+    if (!b || !isSF || !YT_CHANNEL || state.videoChannel !== YT_CHANNEL || !state.videos) return '';
+    var sunday = new Date(b.date + 'T00:00:00Z');
+    if (sunday.getUTCDay() !== 0 || sunday.toISOString().slice(0, 10) !== b.date) return '';
+    var candidate = null, title = '';
+    for (var i = 0; i < state.videos.length; i++) {
+      var video = state.videos[i];
+      if (typeof video.title !== 'string') continue;
+      var match = /^\[Sunday Service\]\s+\((\d{1,2})\/(\d{1,2})\)(?:\s+(.+))?$/i.exec(video.title.trim());
+      if (!match || +match[1] !== sunday.getUTCMonth() + 1 || +match[2] !== sunday.getUTCDate()) continue;
+      if (candidate) return ''; // 같은 주일이 여러 건이면 선택하지 않음
+      candidate = video;
+      title = (match[3] || '').trim();
+    }
+    if (!candidate || candidate.approx || !title || isSermonLabel(title) || /^(주일\s*예배|sunday\s+service)$/i.test(title)) return '';
+    if (typeof candidate.id !== 'string' || !/^[\w-]{11}$/.test(candidate.id)) return '';
+    // 피드의 정확한 게시 시각으로 연도와 현지 날짜까지 교차 확인한다.
+    if (typeof candidate.published !== 'string' || !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(candidate.published)) return '';
+    var published = new Date(candidate.published);
+    if (isNaN(published.getTime())) return '';
+    // Date는 존재하지 않는 2월 29일 등을 다음 달로 자동 보정한다.
+    var day = candidate.published.slice(0, 10);
+    if (new Date(day + 'T00:00:00Z').toISOString().slice(0, 10) !== day) return '';
+    return published.toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' }) === b.date ? title : '';
   }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function findVideo(b) {
@@ -555,6 +594,7 @@
 
     // 주일 말씀
     var title = field('sermonTitle'), scr = field('scripture'), pre = field('preacher'), scrText = field('scriptureText');
+    if (!has(title.v)) title.v = sfServiceTitle(b);
     var titleEl = $('sermonTitle');
     titleEl.hidden = isSF && !has(title.v);
     titleEl.innerHTML = has(title.v) ? esc(title.v) + fromTag(title.from) : (b && !isSF ? '<span class="empty">' + esc(t('none')) + '</span>' : '');
