@@ -509,3 +509,4 @@ details.rc[open] .rc-close { display: inline; }
 .set-other summary { cursor: pointer; padding: 6px 0; }
 .set-others { display: flex; flex-wrap: wrap; gap: 8px; }
 .set-others a { padding: 8px 12px; border: 1px solid rgba(128,128,128,.4); border-radius: 10px; text-decoration: none; color: inherit; }
+.verse-ref a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}

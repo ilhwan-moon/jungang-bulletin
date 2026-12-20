@@ -26,15 +26,20 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Fetch channel feed
-        run: python3 scripts/fetch_videos.py videos.json
+        run: |
+          python3 scripts/fetch_videos.py videos.json
+          mkdir -p data/sf data/corona
+          python3 scripts/fetch_videos.py data/sf/videos.json --church sf
+          python3 scripts/fetch_videos.py data/corona/videos.json --church corona
       - name: Commit and publish
         run: |
-          if git diff --quiet -- videos.json && git ls-files --error-unmatch videos.json >/dev/null 2>&1; then
+          git add -N videos.json data/sf/videos.json data/corona/videos.json 2>/dev/null || true
+          if git diff --quiet -- videos.json data/sf/videos.json data/corona/videos.json; then
             echo "no change"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json
+          git add videos.json data/sf/videos.json data/corona/videos.json
           git commit -m "유튜브 영상 목록 갱신"
           git push origin HEAD:main
           git push -f origin HEAD:gh-pages

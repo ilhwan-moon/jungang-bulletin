@@ -350,6 +350,13 @@
         base = base ? Object.assign({}, base) : {};
         Object.keys(b[l]).forEach(function (k) { if (has(b[l][k]) && k !== 'raw') base[k] = b[l][k]; });
       }
+      // 샌프란시스코: 시트가 못 읽은 암송(지난주 빠짐, 11:28-30이 11:2-830으로 깨짐)을 원문(raw)으로 다시 읽어 채운다. 사람이 시트에 직접 쓴 값(manual)이 있으면 그대로 둔다.
+      if (CFG.CHURCH && CFG.CHURCH.slug === 'sf' && !manual && window.SfMemory && b[l] && b[l].raw) {
+        try {
+          var fix = window.SfMemory.parse(b[l].raw)[l] || {};
+          if (Object.keys(fix).length) { base = Object.assign({}, base || {}); Object.keys(fix).forEach(function (k) { if (has(fix[k])) base[k] = fix[k]; }); }
+        } catch (e) {}
+      }
       view[l] = base;
     });
     view.date = b.date;
@@ -374,6 +381,13 @@
       if (o && has(o[key])) return { v: o[key], from: LANGS[i] };
     }
     return { v: Array.isArray(val) ? [] : '', from: null };
+  }
+  // 암송 구절 표기: 샌프란시스코는 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). 다른 교회는 글자 그대로.
+  function refLink(ref) {
+    var txt = esc(nbh(ref));
+    if (!(CFG.CHURCH && CFG.CHURCH.slug === 'sf') || !window.BibleReader) return txt;
+    var refs = window.BibleReader.parse(String(ref));
+    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
   function has(v) { return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
   function fromTag(from) { return from && from !== state.lang ? ' <small class="from">' + esc(fmt(t('fromLang'), { lang: LANG_NAME[from] })) + '</small>' : ''; }
@@ -591,7 +605,7 @@
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
-    $('memoryRef').innerHTML = has(mr.v) ? '— ' + esc(nbh(mr.v)) + fromTag(mr.from || mt.from) : '';
+    $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v) + fromTag(mr.from || mt.from) : '';
     $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v);
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
@@ -600,12 +614,12 @@
     if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
     $('memoryLastBlock').hidden = !has(lt.v);
     $('memoryLastText').textContent = lt.v || '';
-    $('memoryLastRef').textContent = has(lr.v) ? '— ' + nbh(lr.v) : '';
+    $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + refLink(lr.v) : '';
     var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
     if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
     $('memoryNextBlock').hidden = !has(nt.v);
     $('memoryNextText').textContent = nt.v || '';
-    $('memoryNextRef').textContent = has(nr.v) ? '— ' + nbh(nr.v) : '';
+    $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + refLink(nr.v) : '';
 
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
     var laNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
@@ -1328,7 +1342,7 @@
    * 홈 화면 앱은 닫아도 메모리에 남아 있다가 그대로 다시 보여서, 바뀐 내용이 안 보일 수 있습니다.
    * 앱으로 돌아올 때마다 ① 사이트 파일이 바뀌었는지 확인해 바뀌었으면 페이지를 다시 불러오고
    * ② 소식지·영상 데이터는 항상 새로 가져옵니다. */
-  var APP_FILES = ['index.html', 'app.js', 'styles.css', 'lacc-parser.js', 'bible.js', 'memory-data.js'];
+  var APP_FILES = ['index.html', 'app.js', 'styles.css', 'lacc-parser.js', 'sf-memory.js', 'bible.js', 'memory-data.js'];
   var fileSigs = null, lastResume = Date.now();
   function readSigs() {
     return Promise.all(APP_FILES.map(function (f) {

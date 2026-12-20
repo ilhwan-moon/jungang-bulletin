@@ -727,7 +727,8 @@ function sfClean_(text) {
     .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '')   // PDF가 넣는 방향 제어 문자
     .replace(/[ \t\u00a0]+/g, ' ')
     .replace(/\\-/g, '-')
-    .replace(/wee\s+k\b/gi, 'week');
+    .replace(/wee\s+k\b/gi, 'week')
+    .replace(/\bL\s+ast\b/g, 'Last');
 }
 
 // 영어 구간과 한국어 구간 나누기: 한국어 글자가 처음 나오는 단어 앞에서 자른다.
@@ -745,7 +746,18 @@ const SF_NAMES_RE = /(\b[BSD]\.\s|\/|Leading Praise|Meal &|Children Care|Mother|
 // 기도부탁 항목 줄: "B. 이름 - 내용" / "홍길동b - 내용"
 const SF_PRAYER_EN_RE = /^[BSD]\.\s*[A-Z][a-z]+\s*-\s+\S/;
 const SF_PRAYER_KO_RE = /[가-힣]{2,4}[bs]\s*-\s+\S/;
-const SF_MEM_HEAD_RE = /(Last|This|Next)\s+week\s*\((\d{1,2}\/\d{1,2})\)\s*-\s*((?:[1-3]\s*)?[A-Za-z]+(?:\s+[A-Za-z]+)*)\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]?\s*(\d{1,3}))?\s*((?:[가-힣]\s*)+?)\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]?\s*(\d{1,3}))?/gi;
+const SF_VERSES = '(\\d{1,3})\\s*:\\s*(\\d{1,3}(?:\\s*[-–]?\\s*\\d{1,3}){0,2})';   // 장:절(여러 숫자 조각; PDF가 하이픈을 빼고 숫자를 띄워 쓰기도 함)
+const SF_MEM_HEAD_RE = new RegExp('(L\\s?ast|This|Next)\\s+week\\s*\\((\\d{1,2}\\/\\d{1,2})\\)\\s*-\\s*((?:[1-3]\\s*)?[A-Za-z]+(?:\\s+[A-Za-z]+)*)\\s*' + SF_VERSES + '\\s*((?:[가-힣]\\s*)+?)\\s*' + SF_VERSES, 'gi');
+
+// 절 조각을 "a" 또는 "a-b"로: 하이픈이 없고 한 자리 숫자 둘 뒤에 숫자가 또 있으면 앞 둘은 두 자리 절("2 8 30" → 28-30)
+function sfVerses_(s) {
+  let t = String(s).match(/\d+/g) || [];
+  // 하이픈이 사라지고 두 자리 절이 갈라진 경우("2 830" → 28-30): 절은 176을 넘지 않으므로 끝 조각의 첫 숫자를 앞 조각에 붙인다
+  if (t.length === 2 && !/[-–]/.test(s) && t[1].length === 3 && +t[1] > 176) t = [t[0] + t[1][0], t[1].slice(1)];
+  if (t.length === 3 && !/[-–]/.test(s) && t[0].length === 1 && t[1].length === 1) return t[0] + t[1] + '-' + t[2];
+  if (t.length === 1) return t[0];
+  return t[0] + '-' + t[t.length - 1];
+}
 
 function sfMemory_(text) {
   const out = { en: {}, ko: {} };
@@ -757,9 +769,9 @@ function sfMemory_(text) {
   while ((m = SF_MEM_HEAD_RE.exec(zone))) heads.push({ m: m, start: m.index, end: SF_MEM_HEAD_RE.lastIndex });
   heads.forEach((h, n) => {
     const g = h.m;
-    const key = /^last/i.test(g[1]) ? 'memoryLast' : /^next/i.test(g[1]) ? 'memoryNext' : 'memoryVerse';
-    out.en[key + 'Ref'] = g[3].replace(/\s+/g, ' ').trim() + ' ' + g[4] + ':' + g[5] + (g[6] ? '-' + g[6] : '');
-    out.ko[key + 'Ref'] = g[7].replace(/\s+/g, '') + ' ' + g[8] + ':' + g[9] + (g[10] ? '-' + g[10] : '');
+    const key = /^l/i.test(g[1]) ? 'memoryLast' : /^next/i.test(g[1]) ? 'memoryNext' : 'memoryVerse';
+    out.en[key + 'Ref'] = g[3].replace(/\s+/g, ' ').trim() + ' ' + g[4] + ':' + sfVerses_(g[5]);
+    out.ko[key + 'Ref'] = g[6].replace(/\s+/g, '') + ' ' + g[7] + ':' + sfVerses_(g[8]);
     const body = zone.slice(h.end, n + 1 < heads.length ? heads[n + 1].start : zone.length);
     const en = [], ko = [];
     body.split(/\n+/).forEach(line => {

@@ -35,4 +35,28 @@ assert.strictEqual(ctx.PROFILES.sf.FOLDER_ID, '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK
   assert.strictEqual(r.en.prayer.length, 1);
   assert.strictEqual(r.ko.prayer.length, 1);
 });
+
+// 12/20 소식지(Apps Script OCR): "L ast week", 하이픈 없는 "2 830"·"12 13" 같은 갈라진 숫자도 지난주 요14:27 · 이번주 마11:28-30 · 다음주 잠14:12-13으로 읽는다
+{
+  const r = ctx.parseSF(fs.readFileSync(path.join(__dirname, 'fixtures', 'sf-bulletin-1220.txt'), 'utf8'));
+  assert.strictEqual(r.ko.memoryLastRef, '요한복음 14:27');
+  assert.strictEqual(r.en.memoryLastRef, 'John 14:27');
+  assert.strictEqual(r.ko.memoryVerseRef, '마태복음 11:28-30');
+  assert.strictEqual(r.en.memoryVerseRef, 'Matthew 11:28-30');
+  assert.strictEqual(r.ko.memoryNextRef, '잠언 14:12-13');
+  assert.strictEqual(r.en.memoryNextRef, 'Proverbs 14:12-13');
+  assert.ok(/^평안을 너희에게/.test(r.ko.memoryLastText) && /^Peace I leave/.test(r.en.memoryLastText));
+  assert.ok(/^수고하고 무거운 짐/.test(r.ko.memoryVerseText) && /burden is light/.test(r.en.memoryVerseText));
+}
 console.log('sf-parser ok');
+
+// 브라우저용 sf-memory.js는 Code.gs에서 생성된 복사본: 최신이어야 하고 같은 결과를 내야 한다
+{
+  const { execFileSync } = require('child_process');
+  execFileSync('node', [path.join(__dirname, '..', 'scripts', 'gen_sf_memory.js'), '--check']);
+  const SfMemory = require('../sf-memory.js');
+  const raw = fs.readFileSync(path.join(__dirname, 'fixtures', 'sf-bulletin-1220.txt'), 'utf8');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(SfMemory.parse(raw))), JSON.parse(JSON.stringify(ctx.parseSF(raw))).en ? { en: pick(ctx.parseSF(raw).en), ko: pick(ctx.parseSF(raw).ko) } : {});
+  function pick(o) { const x = {}; Object.keys(o).filter(k => /^memory/.test(k)).forEach(k => x[k] = o[k]); return x; }
+}
+console.log('sf-memory ok');
