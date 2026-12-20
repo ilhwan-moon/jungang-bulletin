@@ -35,12 +35,17 @@ async function check(browser, width, slug, lang) {
   assert.equal(await heading.innerText(), label);
   assert.ok(await heading.isVisible());
   assert.equal(await page.evaluate(() => window.BULLETIN_CONFIG.CHURCH.slug), slug);
-  const hasLiveTitle = live && await page.evaluate(k => {
+  const expected = live && await page.evaluate(([k, lang]) => {
     const b = JSON.parse(localStorage.getItem(k)).bulletin;
-    return [b.ko, b.en].some(x => x?.sermonTitle?.trim());
-  }, key);
-  if (hasLiveTitle) {
-    assert.ok(await title.isVisible());
+    const labels = ['없음', 'none', '주일말씀', 'sundaysermon'];
+    const value = [b[lang], b[lang === 'ko' ? 'en' : 'ko']].map(x => x?.sermonTitle?.trim())
+      .find(t => t && !labels.includes(t.toLowerCase().replace(/\s+/g, '')));
+    // 운영 제목 원문은 브라우저 안에서만 비교한다.
+    const text = document.querySelector('#sermonTitle').firstChild?.textContent.trim();
+    return { present: !!value, matches: text === value };
+  }, [key, lang]);
+  if (expected && expected.present) {
+    assert.ok(await title.isVisible() && expected.matches);
     assert.equal(await title.locator('.empty').count(), 0);
   } else if (slug === 'lacc') {
     assert.ok(await title.locator('.empty').isVisible());
