@@ -112,6 +112,7 @@
   // 교회마다 저장 공간을 나눈다(LA는 예전 키 그대로). 언어·글씨·화면 모드는 교회와 상관없는 내 설정이라 공통.
   var SHARED_KEYS = /^bb_(lang|size|theme|hint|setup|updated|church)$/;
   var CKEY = (CFG.CHURCH && CFG.CHURCH.key) || '';
+  var isSF = !!(CFG.CHURCH && CFG.CHURCH.slug === 'sf');
   function store(k, v) { try { if (CKEY && !SHARED_KEYS.test(k)) k = CKEY + k; if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -351,11 +352,15 @@
         Object.keys(b[l]).forEach(function (k) { if (has(b[l][k]) && k !== 'raw') base[k] = b[l][k]; });
       }
       // 샌프란시스코: 시트가 못 읽은 암송(지난주 빠짐, 11:28-30이 11:2-830으로 깨짐)을 원문(raw)으로 다시 읽어 채운다. 사람이 시트에 직접 쓴 값(manual)이 있으면 그대로 둔다.
-      if (CFG.CHURCH && CFG.CHURCH.slug === 'sf' && !manual && window.SfMemory && b[l] && b[l].raw) {
+      if (isSF && !manual && window.SfMemory && b[l] && b[l].raw) {
         try {
           var fix = window.SfMemory.parse(b[l].raw)[l] || {};
           if (Object.keys(fix).length) { base = Object.assign({}, base || {}); Object.keys(fix).forEach(function (k) { if (has(fix[k])) base[k] = fix[k]; }); }
         } catch (e) {}
+      }
+      // SF 일정명이나 빈칸 표시가 다른 언어의 실제 설교 제목을 가리지 않게 한다.
+      if (isSF && base && /^(없음|none|주일\s*말씀|sunday\s+sermon)$/i.test(String(base.sermonTitle || '').trim())) {
+        base = Object.assign({}, base, { sermonTitle: '' });
       }
       view[l] = base;
     });
@@ -385,7 +390,7 @@
   // 암송 구절 표기: 샌프란시스코는 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). 다른 교회는 글자 그대로.
   function refLink(ref) {
     var txt = esc(nbh(ref));
-    if (!(CFG.CHURCH && CFG.CHURCH.slug === 'sf') || !window.BibleReader) return txt;
+    if (!isSF || !window.BibleReader) return txt;
     var refs = window.BibleReader.parse(String(ref));
     return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
@@ -550,7 +555,9 @@
 
     // 주일 말씀
     var title = field('sermonTitle'), scr = field('scripture'), pre = field('preacher'), scrText = field('scriptureText');
-    $('sermonTitle').innerHTML = has(title.v) ? esc(title.v) + fromTag(title.from) : (b ? '<span class="empty">' + esc(t('none')) + '</span>' : '');
+    var titleEl = $('sermonTitle');
+    titleEl.hidden = isSF && !has(title.v);
+    titleEl.innerHTML = has(title.v) ? esc(title.v) + fromTag(title.from) : (b && !isSF ? '<span class="empty">' + esc(t('none')) + '</span>' : '');
     $('scripture').innerHTML = esc(nbh(scr.v)) + fromTag(scr.from);
     $('scriptureRow').hidden = !has(scr.v);
     var sRefs = has(scr.v) && window.BibleReader ? BibleReader.parse(String(scr.v)) : [];
