@@ -128,16 +128,20 @@ async function check(browser, width, slug, lang) {
   assert.deepEqual(errors, []);
   assert.ok(checks >= 7);
   assert.equal(scripts, 1);
-  console.log('::notice::', slug, lang, width, dims, 'fixture: cover, channel mismatch, muted play, gesture, embed error, offline, ended, no replay OK');
   await page.close();
+  return [slug, lang, width, dims].join(' ');
 }
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
   try {
+    const screens = [];
     for (const width of [390, 1440])
       for (const slug of ['lacc', 'sf'])
         for (const lang of slug === 'sf' ? ['ko', 'en'] : ['ko', 'en', 'es'])
-          await check(browser, width, slug, lang);
+          screens.push(await check(browser, width, slug, lang));
+    assert.equal(screens.length, 10);
+    // GitHub limits annotations per step. Keep the entire measured matrix in a single notice.
+    console.log('::notice::fixture: cover, channel mismatch, muted play, gesture, embed error, offline, ended, no replay OK | ' + screens.join(' | '));
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
