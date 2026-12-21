@@ -159,13 +159,16 @@ async function checkSwipe(browser) {
     const cdp = await page.context().newCDPSession(page);
     const touch = (type, dy) => cdp.send('Input.dispatchTouchEvent', { type,
       touchPoints: type === 'touchEnd' ? [] : [{ x: rect.x + 28, y: rect.y + rect.height - 50 - dy }] });
+    // 관성 스크롤 중 첫 탭은 브라우저가 스크롤 정지에 쓴다. 끝난 뒤 한 번만 닫는다.
+    await box.evaluate(el => el.addEventListener('scrollend', () => { el.dataset.scrolled = 'yes'; }, { once: true }));
     await touch('touchStart', 0);
     for (let dy = 20; dy <= 240; dy += 20) await touch('touchMove', dy);
     await touch('touchEnd');
     await page.waitForFunction(start => document.querySelector('.sheet-box').scrollTop > start + 40, start, { timeout: 5000 });
+    await page.locator('.sheet-box[data-scrolled="yes"]').waitFor({ timeout: 5000 });
     assert.equal(await page.evaluate(() => window.scrollY), top);
     await page.locator('#setClose').tap();
-    await page.locator('#setDialog').waitFor({ state: 'hidden' });
+    await page.locator('#setDialog').waitFor({ state: 'hidden', timeout: 5000 });
     console.log('::notice::1024px touch swipe scrolled the sheet only, close OK');
   } finally { await page.close(); }
 }
