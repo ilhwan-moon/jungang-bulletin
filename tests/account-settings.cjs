@@ -62,18 +62,18 @@ async function check(browser) {
     for (const width of [320, 719, 720, 768, 834, 1024, 1194, 1440]) {
       await page.setViewportSize({ width, height: 850 });
       await assertFits('#setBtn');
-      assert.equal(await el('#setBtn').innerText(), '계정·설정');
+      assert.equal((await el('#setBtn').innerText()).trim(), '계정·설정');
       assert.equal(await el('.topbar .ca-btn').count(), 0);
     }
     await page.setViewportSize({ width: 768, height: 1024 });
     await tap('#setBtn');
-    await assertFits('#setClose');
     await capture('portrait');
+    await assertFits('#setClose');
     await page.evaluate(() => { window.cancelLogin = true; });
     await tap('.ca-in');
     await el('.ca-in:enabled').waitFor();
     await tap('#setLangs [data-lang="en"]');
-    assert.equal(await el('.ca-in').innerText(), 'Sign in');
+    assert.equal((await el('.ca-in').innerText()).trim(), 'Sign in');
     await tap('#setSizes [data-size="3"]');
     await tap('#setThemes [data-theme="dark"]');
     await page.evaluate(() => { window.cancelLogin = false; });

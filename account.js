@@ -83,25 +83,36 @@
     return loading;
   }
 
+  // 로그인 직후 서버를 기다리는 동안 소식지에서 직접 바꾼 항목만 우선한다.
+  var pendingEdits = null;
   function onUser(u) {
     user = u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '' } : null;
+    var session = user;
+    pendingEdits = user && opts.inline ? {} : null;
     store(FLAG, user ? '1' : null);
     paint();
     if (opts.onUser) try { opts.onUser(user); } catch (e) {}
     if (!user) return;
     var uid = user.uid;
     api.pull(uid).then(function (data) {
-      if (!user || user.uid !== uid) return;
+      if (user !== session) return;
       var local = opts.collect ? opts.collect() : {};
       // 이 기기에서 이 계정과 처음 맞출 때만 기기 값을 합칩니다. 그 뒤로는 계정에 저장된 값이 기준
       // (다른 기기에서 지운 「외웠어요」가 이 기기 값 때문에 되살아나지 않게)
       var key = 'ca_synced_' + opts.app, first = store(key) !== uid || !data;
       var merged = !first ? data : opts.merge ? opts.merge(data || {}, local) : Object.assign({}, local, data || {});
+      // save에서 이미 쓴 값은 다시 전송하지 않고, 오래된 응답으로 덮어쓰지도 않는다.
+      var upload = JSON.stringify(merged) !== JSON.stringify(data || {}) ? Object.assign({}, merged) : null;
+      if (pendingEdits) {
+        merged = Object.assign({}, merged, pendingEdits);
+        if (upload) Object.keys(pendingEdits).forEach(function (k) { delete upload[k]; });
+        pendingEdits = null;
+      }
       store(key, uid);
       if (opts.apply) try { opts.apply(merged); } catch (e) {}
       // 서버에 없던 값(이 기기에서만 있던 값)을 올려 둡니다
-      if (JSON.stringify(merged) !== JSON.stringify(data || {})) api.push(uid, merged).catch(function () {});
-    }).catch(function () {});
+      if (upload && Object.keys(upload).length) api.push(uid, upload).catch(function () {});
+    }).catch(function () { if (user === session) pendingEdits = null; });
   }
 
   function paint() {
@@ -187,7 +198,11 @@
     // 직접 연 메뉴에서 팝업을 누르기 전에 SDK 로드를 시작한다.
     prepare: function () { if (!api && !inApp() && navigator.onLine !== false) load().catch(function () {}); },
     /* 로그인돼 있으면 바뀐 값을 저장합니다. 아니면 아무것도 하지 않습니다 */
-    save: function (patch) { if (user && api) return api.push(user.uid, patch).catch(function () {}); return Promise.resolve(); },
+    save: function (patch) {
+      if (!user || !api) return Promise.resolve();
+      if (pendingEdits) Object.assign(pendingEdits, patch);
+      return api.push(user.uid, patch).catch(function () {});
+    },
     user: function () { return user; },
     /* 매일 성경 기록: 로그인 안 했으면 null */
     bible: {

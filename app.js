@@ -1189,7 +1189,7 @@
   }
 
   /* ── 구글 계정 (account.js): 매일 성경 앱과 같은 계정. 로그인하면 언어·글씨 크기·화면 설정을 다른 기기와 함께 씀 ── */
-  function syncAccount(patch) { if (window.ChurchAccount) window.ChurchAccount.save(patch); }
+  function syncAccount(patch) { if (window.ChurchAccount) return window.ChurchAccount.save(patch); }
   function mountAccount() {
     if (!window.ChurchAccount) return;
     window.ChurchAccount.mount($('acctSlot'), {
@@ -1283,10 +1283,18 @@
   }
   function setMyChurch(slug) {
     if (!window.ChurchRegistry || !window.ChurchRegistry.setDefault(slug)) return;
-    syncAccount({ defaultChurch: slug });
+    var saved = syncAccount({ defaultChurch: slug });
     toast(T[state.lang].mineSet);
     // 둘러보던 중이 아니면(=이 화면이 곧 내 교회) 바로 새 기본 교회로 연다. 둘러보는 중이면 그 화면은 그대로 둔다.
-    if (!CFG.CHURCH.visiting && slug !== CFG.CHURCH.slug) { location.replace('?church=' + slug + '&lang=' + preferredLang); return; }
+    if (!CFG.CHURCH.visiting && slug !== CFG.CHURCH.slug) {
+      // 로그인 중에는 저장이 끝나기 전에 페이지를 떠나지 않는다. 오프라인에도 이동은 가능하다.
+      var go = function () {
+        if (defaultChurch() === slug) location.replace('?church=' + slug + '&lang=' + preferredLang);
+      };
+      if (!saved || !window.ChurchAccount.user()) go();
+      else Promise.race([saved, new Promise(function (resolve) { setTimeout(resolve, 1500); })]).then(go);
+      return;
+    }
     CFG.CHURCH.visiting = slug !== CFG.CHURCH.slug; CFG.CHURCH.defaultSlug = slug;
     renderChurchSettings(); renderVisitBanner(); renderStatic();
   }
