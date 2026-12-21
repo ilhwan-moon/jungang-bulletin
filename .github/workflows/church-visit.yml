@@ -26,6 +26,7 @@ jobs:
           retention-days: 3
   settings:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -34,7 +35,6 @@ jobs:
       - name: WebKit 태블릿 터치와 화면 회전
         run: |
           npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.51.1
-          node_modules/.bin/playwright-core install --with-deps webkit
           python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           node tests/account-settings.cjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
