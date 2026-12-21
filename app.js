@@ -118,8 +118,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
 
+  // 방문한 교회에 번역이 없어도 임시 표시 언어를 계정이나 복귀 주소에 저장하지 않는다.
+  var preferredLang = pickLang();
   var state = {
-    lang: pickLang(),
+    lang: displayLang(preferredLang),
     size: Number(params.get('size') || store('bb_size') || 1),
     weeks: [],
     week: params.get('week') || '',
@@ -142,18 +144,21 @@
   };
 
   // 언어 기억: localStorage + 쿠키(1년) 두 곳에 저장. 하나가 지워져도 기억합니다.
+  function displayLang(l) {
+    return LANGS.indexOf(l) !== -1 ? l : (CFG.DEFAULT_LANG && CFG.DEFAULT_LANG !== 'auto' ? CFG.DEFAULT_LANG : LANGS[0]);
+  }
   function saveLang(l) {
+    preferredLang = l;
     store('bb_lang', l);
     try { document.cookie = 'bb_lang=' + l + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
   }
   function savedLang() {
     var s = store('bb_lang');
-    if (LANGS.indexOf(s) !== -1) return s;
+    if (/^(ko|en|es)$/.test(s)) return s;
     var m = (document.cookie || '').match(/(?:^|;\s*)bb_lang=(ko|en|es)/);
-    return m && LANGS.indexOf(m[1]) !== -1 ? m[1] : null;
+    return m ? m[1] : null;
   }
   // 우선순위: ① 언어 링크(/ko/ /en/ /es/ 또는 ?lang=) → ② 내가 전에 고른 언어 → ③ 설정 → ④ 휴대폰 언어
-  // 언어 링크로 들어오면 그 언어를 기억합니다. 주소창의 lang 표시는 바로 지워서 북마크가 언어를 고정하지 않게 합니다.
   // 홈 화면 앱으로 열었는지 (아이폰은 홈 화면 앱의 저장 공간이 사파리와 따로라서 주소의 lang으로 첫 언어를 정함)
   function launchedFromHome() {
     return params.get('source') === 'home' || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -525,17 +530,16 @@
     var cname = church[L] || church.ko || '';
     document.title = cname;
     // 홈 화면 바로가기 이름도 언어에 맞게: 한국어 → LA 중앙교회 / English·Español → LA Central Church
+    var dslug = (CFG.CHURCH && CFG.CHURCH.defaultSlug) || 'lacc';
+    var cslug = dslug === 'lacc' ? '' : dslug;
     var an = (cslug && window.ChurchRegistry && window.ChurchRegistry.CHURCHES[cslug] && window.ChurchRegistry.CHURCHES[cslug].APP_NAME) || { ko: 'LA 중앙교회', en: 'LA Central Church' };
-    var appName = L === 'ko' ? an.ko : an.en;
+    var appName = preferredLang === 'ko' ? an.ko : an.en;
     var mf = document.querySelector('link[rel="manifest"]');
-    var dslug = (CFG.CHURCH && CFG.CHURCH.defaultSlug) || 'lacc';   // 홈 화면 바로가기는 둘러보는 교회가 아니라 기본 교회로 열린다
-    var cslug = dslug === 'lacc' ? '' : dslug;   // LA가 아닌 교회는 이름·아이콘·시작 주소가 그 교회 전용 매니페스트
-    var mfHref = cslug ? 'manifest.' + cslug + '.' + (L === 'ko' ? 'ko' : 'en') + '.webmanifest' : (L === 'ko' ? 'manifest.webmanifest' : 'manifest.' + L + '.webmanifest');
+    var mfHref = cslug ? 'manifest.' + cslug + '.' + (preferredLang === 'ko' ? 'ko' : 'en') + '.webmanifest' : (preferredLang === 'ko' ? 'manifest.webmanifest' : 'manifest.' + preferredLang + '.webmanifest');
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);
-    if (cslug) {
-      var ti = document.querySelector('link[rel="apple-touch-icon"]'); if (ti) ti.setAttribute('href', 'apple-touch-icon-' + cslug + '.png');
-      document.querySelectorAll('link[rel="icon"]').forEach(function (ic) { ic.setAttribute('href', ic.getAttribute('sizes') === '32x32' ? 'favicon-' + cslug + '-32.png' : 'icon-' + cslug + '-192.png'); });
-    }
+    var suffix = cslug ? '-' + cslug : '';
+    var ti = document.querySelector('link[rel="apple-touch-icon"]'); if (ti) ti.setAttribute('href', 'apple-touch-icon' + suffix + '.png');
+    document.querySelectorAll('link[rel="icon"]').forEach(function (ic) { ic.setAttribute('href', ic.getAttribute('sizes') === '32x32' ? 'favicon' + suffix + '-32.png' : 'icon' + suffix + '-192.png'); });
     var at = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     if (at) at.setAttribute('content', appName);
     document.querySelectorAll('[data-church]').forEach(function (el) { el.textContent = cname; });
@@ -1159,7 +1163,7 @@
   function syncUrl() {
     // 보고 있는 언어를 주소에 남겨 둠: 카톡 → 사파리/크롬으로 열기, 홈 화면에 추가할 때 언어가 그대로 따라감
     var p = new URLSearchParams(location.search);
-    p.set('lang', state.lang);
+    p.set('lang', preferredLang);
     if (CFG.CHURCH && (CFG.CHURCH.key || CFG.CHURCH.visiting)) p.set('church', CFG.CHURCH.slug); else p.delete('church');   // 새로고침해도 보던 교회 유지(기본 교회면 주소에 안 남김)
     p.delete('source');
     if (state.week && state.weeks[0] !== state.week) p.set('week', state.week); else p.delete('week');
@@ -1190,16 +1194,34 @@
     window.ChurchAccount.mount($('acctSlot'), {
       app: 'bulletin',
       getLang: function () { return state.lang; },
-      collect: function () { return { lang: state.lang, size: state.size, theme: themeMode(), defaultChurch: defaultChurch() }; },
+      otherLabel: function () { return activeChurches().length > 1 ? t('otherChurch') : ''; },
+      openOthers: function () {
+        openSettings(false, true);
+        var summary = $('setOtherSum');
+        summary.parentElement.open = true;
+        summary.focus();
+        summary.scrollIntoView({ block: 'start' });
+      },
+      collect: function () { return { lang: preferredLang, size: state.size, theme: themeMode(), defaultChurch: defaultChurch() }; },
       merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme, defaultChurch: server.defaultChurch || local.defaultChurch }; },
       onUser: function (u) { state.bible = null; render(); if (u) loadBible(); },
       apply: function (m) {
         if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); }
-        if (window.ChurchRegistry && m.defaultChurch && m.defaultChurch !== defaultChurch() && window.ChurchRegistry.setDefault(m.defaultChurch)) { CFG.CHURCH.defaultSlug = m.defaultChurch; CFG.CHURCH.visiting = CFG.CHURCH.slug !== m.defaultChurch && CFG.CHURCH.visiting; renderVisitBanner(); renderChurchSettings(); }   // 다른 기기에서 정한 내 교회 (이 화면은 바꾸지 않고 다음 접속부터)
+        // 계정의 내 교회가 늦게 도착해도 지금 읽는 주보를 유지하고 복귀 경로를 다시 계산한다.
         var redraw = false;
+        if (window.ChurchRegistry && m.defaultChurch && m.defaultChurch !== defaultChurch() && window.ChurchRegistry.setDefault(m.defaultChurch)) {
+          CFG.CHURCH.defaultSlug = m.defaultChurch;
+          CFG.CHURCH.visiting = CFG.CHURCH.slug !== m.defaultChurch;
+          redraw = true;
+        }
         if ([1, 2, 3].indexOf(Number(m.size)) >= 0 && Number(m.size) !== state.size) { state.size = Number(m.size); store('bb_size', String(state.size)); redraw = true; }
-        if (redraw) { renderStatic(); measure(); }
-        if (LANGS.indexOf(m.lang) >= 0 && m.lang !== state.lang) { state.lang = m.lang; saveLang(m.lang); render(); window.ChurchAccount.repaint(); }
+        if (/^(ko|en|es)$/.test(m.lang) && m.lang !== preferredLang) {
+          saveLang(m.lang);
+          state.lang = displayLang(m.lang);
+          window.ChurchAccount.repaint();
+          redraw = true;
+        }
+        if (redraw) render();
       },
     });
   }
@@ -1255,8 +1277,12 @@
     $('setChurches').innerHTML = list.map(function (c) { return '<button type="button" data-church-set="' + esc(c.slug) + '" aria-pressed="' + (c.slug === def) + '"><span>' + esc(churchName(c.slug)) + '</span></button>'; }).join('');
     $('setOtherSum').textContent = L.otherChurch;
     $('setOtherNote').textContent = L.otherNote;
+    var pending = window.ChurchRegistry.list().filter(function (c) { return c.status === 'pending'; });
+    var soon = { ko: '준비 중', en: 'Coming soon', es: 'Próximamente' };
     $('setOthers').innerHTML = list.filter(function (c) { return c.slug !== CFG.CHURCH.slug; }).map(function (c) {
-      return '<a href="?church=' + esc(c.slug) + '&amp;lang=' + esc(state.lang) + '">' + esc(churchName(c.slug)) + '</a>';
+      return '<a href="?church=' + esc(c.slug) + '&amp;lang=' + esc(preferredLang) + '">' + esc(churchName(c.slug)) + '</a>';
+    }).join('') + pending.map(function (c) {
+      return '<span>' + esc(churchName(c.slug)) + ' · ' + soon[state.lang] + '</span>';
     }).join('');
   }
   function setMyChurch(slug) {
@@ -1273,9 +1299,16 @@
     var v = !!(CFG.CHURCH && CFG.CHURCH.visiting);
     b.hidden = !v; if (!v) return;
     $('visitTxt').textContent = fmt(T[state.lang].visitingTpl, { c: churchName(CFG.CHURCH.slug) });
-    var a = $('visitBack'); a.textContent = T[state.lang].backMine; a.href = '?church=' + CFG.CHURCH.defaultSlug + '&lang=' + state.lang;
+    var a = $('visitBack'); a.textContent = T[state.lang].backMine; a.href = '?church=' + CFG.CHURCH.defaultSlug + '&lang=' + preferredLang;
   }
-  function openSettings(first) { $('setWelcome').hidden = !first; renderSettings(); if (!$('setDialog').open) $('setDialog').showModal(); }
+  function openSettings(first, onlyOthers) {
+    var dialog = $('setDialog');
+    dialog.classList.toggle('only-others', !!onlyOthers);
+    dialog.setAttribute('aria-labelledby', onlyOthers ? 'setOtherSum' : 'setTitle');
+    $('setWelcome').hidden = !first;
+    renderSettings();
+    if (!dialog.open) dialog.showModal();
+  }
   $('setBtn').addEventListener('click', function () { openSettings(false); });
   // 일정: 더 보기/접기, 달력 날짜를 누르면 그날 일정으로 이동
   $('schedule').addEventListener('click', function (e) {
@@ -1291,7 +1324,10 @@
     li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
   });
   $('setDone').addEventListener('click', function () { $('setDialog').close(); });
-  $('setDialog').addEventListener('close', function () { store('bb_setup', '1'); store('bb_hint', '1'); });
+  $('setDialog').addEventListener('close', function () {
+    if (this.classList.contains('only-others')) $('setOtherSum').parentElement.open = false;
+    store('bb_setup', '1'); store('bb_hint', '1');
+  });
   $('setDialog').addEventListener('click', function (e) { if (e.target === $('setDialog')) $('setDialog').close(); });
   $('setLangs').addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) setLang(b.getAttribute('data-lang')); });
   $('setSizes').addEventListener('click', function (e) { var b = e.target.closest('[data-size]'); if (b) { setSize(Number(b.getAttribute('data-size'))); renderSettings(); } });
@@ -1304,7 +1340,9 @@
     bt.addEventListener('click', function () { setSize(Number(bt.getAttribute('data-size'))); });
   });
   // 처음 방문한 분께만 설정 창을 한 번 열어 언어와 글씨 크기를 고르게 함 (예전 안내를 이미 본 분은 제외)
-  if (!store('bb_setup') && !store('bb_hint')) setTimeout(function () { openSettings(true); }, 700);
+  if (!store('bb_setup') && !store('bb_hint')) setTimeout(function () {
+    if (!$('setDialog').open && !store('bb_setup') && !(CFG.CHURCH && CFG.CHURCH.visiting)) openSettings(true);
+  }, 700);
   $('sizeHintClose').addEventListener('click', function () { $('sizeHint').hidden = true; store('bb_hint', '1'); });
   $('prevWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i < state.weeks.length - 1) load(state.weeks[i + 1]); });
   $('nextWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i > 0) load(state.weeks[i - 1]); });
@@ -1435,8 +1473,8 @@
   function goWithLang() {
     if (!isInApp) return false;
     var p = new URLSearchParams(location.search);
-    if (p.get('lang') === state.lang) return false;
-    p.set('lang', state.lang); p.delete('source');
+    if (p.get('lang') === preferredLang) return false;
+    p.set('lang', preferredLang); p.delete('source');
     location.replace(location.pathname + '?' + p.toString() + location.hash);
     return true;
   }

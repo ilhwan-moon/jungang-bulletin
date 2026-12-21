@@ -1,0 +1,139 @@
+// 실행 환경은 .github/workflows/church-visit.yml 참조. Firebase SDK와 로컬 인증 팝업만 사용한다.
+// 계정 설정·공개 주보는 가상 데이터다. 운영 로그인, Firestore, Apps Script에는 연결하지 않는다.
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const root = 'http://127.0.0.1:8765/';
+const authHost = 'http://127.0.0.1:9099';
+const sdk = 'https://www.gstatic.com/firebasejs/10.12.2/';
+
+function installAuth({ home, lang, authHost, sdk }) {
+  window.ChurchAccount._loader = async () => {
+    const app = await import(sdk + 'firebase-app.js');
+    const auth = await import(sdk + 'firebase-auth.js');
+    const projectId = 'demo-bulletin';
+    return [
+      { initializeApp: () => app.initializeApp({ projectId, apiKey: 'demo-only', authDomain: projectId + '.firebaseapp.com' }) },
+      { ...auth, getAuth(a) {
+        const instance = auth.getAuth(a);
+        auth.connectAuthEmulator(instance, authHost, { disableWarnings: true });
+        return instance;
+      } },
+      {
+        getFirestore() {}, doc: (_, ...parts) => parts.join('/'),
+        async getDoc(path) {
+          const settings = path.endsWith('/apps/bulletin');
+          if (settings) await new Promise(resolve => setTimeout(resolve, 100));
+          return { exists: () => settings, data: () => ({ lang, size: 1, theme: 'light', defaultChurch: home }) };
+        },
+        async setDoc() { localStorage.unexpectedWrite = '1'; }
+      }
+    ];
+  };
+}
+
+async function check(browser, width, home, lang, mismatch = false) {
+  const mobile = width === 390;
+  const context = await browser.newContext({ viewport: { width, height: mobile ? 844 : 900 },
+    isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  const other = home === 'sf' ? 'lacc' : 'sf';
+  const errors = [], endpoints = new Map();
+  page.on('pageerror', e => errors.push(e.name));
+  const initial = mismatch ? other : home;
+  await page.addInitScript(slug => {
+    localStorage.bb_setup = '1';
+    if (!localStorage.bb_church) localStorage.bb_church = slug;
+  }, initial);
+  await context.route('**/*', async route => {
+    const url = route.request().url();
+    if (url === root + 'account.js') {
+      const hook = '(' + installAuth.toString() + ')(' + JSON.stringify({ home, lang, authHost, sdk }) + ');';
+      return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync('account.js', 'utf8') + '\n' + hook });
+    }
+    if (url.startsWith(root) || url.startsWith(authHost + '/') || url.startsWith(sdk)) return route.continue();
+    if (!url.startsWith('https://script.google.com/') || !url.includes('hit=1')) return route.abort();
+    const endpoint = new URL(url).pathname;
+    if (!endpoints.has(endpoint)) endpoints.set(endpoint, endpoints.size ? 'second' : 'first');
+    const date = '2026-12-20', item = { sermonTitle: 'Public ' + endpoints.get(endpoint) };
+    return route.fulfill({ json: { weeks: [date], bulletin: { date, ko: item, en: item, es: item } } });
+  });
+  try {
+    await page.goto(root + '?church=' + initial + '&lang=' + lang);
+    await page.getByText('Public first', { exact: true }).first().waitFor();
+    await page.locator('.ca-btn').click();
+    assert.equal(await page.locator('.ca-others').count(), 0);
+    const opening = context.waitForEvent('page');
+    await page.locator('.ca-in').click();
+    const popup = await opening;
+    await popup.locator('#add-account-button').click();
+    await popup.locator('#email-input').fill('visit-' + width + home + lang + Number(mismatch) + '@example.invalid');
+    await popup.locator('#display-name-input').fill('Test');
+    await popup.locator('#sign-in').click();
+    await page.waitForFunction(() => window.ChurchAccount.user() && localStorage.ca_synced_bulletin);
+    const uid = await page.evaluate(() => window.ChurchAccount.user().uid);
+    async function verify(slug, source) {
+      await page.waitForFunction(({ slug, source }) => window.ChurchAccount?.user() &&
+        window.BULLETIN_CONFIG.CHURCH.slug === slug && document.querySelector('#sermonTitle').textContent === 'Public ' + source, { slug, source });
+      assert.ok(await page.evaluate(({ uid, home, lang }) => ChurchAccount.user().uid === uid &&
+        localStorage.bb_church === home && localStorage.bb_lang === lang && !localStorage.unexpectedWrite, { uid, home, lang }));
+      assert.equal(await page.locator('#visitBar').isVisible(), slug !== home);
+      assert.equal(await page.locator('html').getAttribute('lang'), slug === 'sf' && lang === 'es' ? 'ko' : lang);
+      assert.equal(await page.locator('#churchPicker, #setDialog[open]').count(), 0);
+    }
+    await verify(initial, 'first');
+    if (!mismatch) {
+      await page.locator('.ca-btn').click();
+      const button = page.locator('.ca-others');
+      const label = await button.innerText();
+      if (lang === 'ko') assert.equal(label, '다른 교회 소식 보기');
+      const rect = await button.boundingBox();
+      assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.height >= 44);
+      if (lang === 'ko') await page.locator('.ca-menu').screenshot({ path: 'visit-menu-' + width + '-' + home + '.png' });
+      await button.click();
+      assert.equal(await page.locator('#setOtherSum').innerText(), label);
+      assert.equal(await page.locator('#setChurches').isVisible(), false);
+      const churches = await page.evaluate(() => ChurchRegistry.list());
+      const active = churches.filter(c => c.status === 'active' && c.slug !== home);
+      const pending = churches.filter(c => c.status === 'pending');
+      assert.equal(await page.locator('#setOthers span').count(), pending.length);
+      assert.deepEqual(await page.locator('#setOthers a').evaluateAll(links =>
+        links.map(a => new URL(a.href).searchParams.get('church'))), active.map(c => c.slug));
+      const link = page.locator('#setOthers a[href^="?church=' + other + '&"]');
+      assert.equal(await link.getAttribute('href'), '?church=' + other + '&lang=' + lang);
+      if (lang === 'ko') await page.locator('#setDialog').screenshot({ path: 'visit-' + width + '-' + home + '.png', animations: 'disabled' });
+      await link.click();
+      await verify(other, 'second');
+    }
+    assert.equal(new URL(page.url()).searchParams.get('church'), other);
+    await page.reload();
+    await verify(other, mismatch ? 'first' : 'second');
+    assert.equal(await page.locator('#visitBack').getAttribute('href'), '?church=' + home + '&lang=' + lang);
+    await page.locator('#visitBack').click();
+    await verify(home, mismatch ? 'second' : 'first');
+    assert.equal(endpoints.size, 2);
+    await page.locator('.ca-btn').click();
+    await page.locator('.ca-out').click();
+    await page.waitForFunction(() => !ChurchAccount.user());
+    await page.locator('#setBtn').click();
+    await page.locator('#setOtherSum').click();
+    await page.locator('#setOthers a[href^="?church=' + other + '&"]').click();
+    await page.locator('#visitBack').waitFor();
+    assert.equal(await page.evaluate(() => ChurchAccount.user()), null);
+    assert.deepEqual(errors, []);
+    console.log('::notice::', width, home, lang, mismatch ? 'account default restored' : 'menu', 'visit / refresh / return / guest OK');
+  } finally { await context.close(); }
+}
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
+  try {
+    for (const width of [390, 1440]) {
+      for (const lang of ['ko', 'en', 'es']) await check(browser, width, 'lacc', lang);
+      for (const lang of ['ko', 'en']) await check(browser, width, 'sf', lang);
+      await check(browser, width, 'sf', 'ko', true);
+      await check(browser, width, 'lacc', 'es', true);
+    }
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

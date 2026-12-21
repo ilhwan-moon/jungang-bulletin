@@ -508,5 +508,11 @@ details.rc[open] .rc-close { display: inline; }
 .set-other { margin-top: .8rem; font-size: .85rem; color: var(--muted); }
 .set-other summary { cursor: pointer; padding: 6px 0; }
 .set-others { display: flex; flex-wrap: wrap; gap: 8px; }
-.set-others a { padding: 8px 12px; border: 1px solid rgba(128,128,128,.4); border-radius: 10px; text-decoration: none; color: inherit; }
+/* 계정 바로가기에서는 기본 교회 변경 버튼을 숨기고 같은 공개 목록만 사용한다. */
+.only-others .sheet-box > :not(.sheet-grip, #setChurchBox, #setDone),
+.only-others #setChurchBox > :not(.set-other) { display: none; }
+.only-others .set-other { margin: 0 0 12px; }
+.only-others summary { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.set-others span { flex-basis: 100%; }
+.set-others a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid rgba(128,128,128,.4); border-radius: 10px; text-decoration: none; color: inherit; }
 .verse-ref a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
