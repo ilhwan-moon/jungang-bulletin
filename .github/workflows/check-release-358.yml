@@ -1,0 +1,16 @@
+name: Public bulletin read-only checks
+on:
+  push:
+    branches: [codex/bulletin-smoke-358]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.51.1
+      - run: node tests/production-358.cjs
