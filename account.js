@@ -128,7 +128,9 @@
     }
     var r = btn.getBoundingClientRect();
     menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
-    menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
+    // 설정 버튼이 오른쪽에 있는 작은 화면에서도 메뉴 왼쪽이 잘리지 않게 한다.
+    var width = document.documentElement.clientWidth;
+    menu.style.right = Math.max(8, Math.min(width - r.right, width - 300 - 8)) + 'px';
     var others = user && opts.openOthers && opts.otherLabel ? opts.otherLabel() : '';
     menu.innerHTML = user
       ? '<p class="ca-who"><b>' + esc(user.name) + '</b><br>' + esc(user.email) + '</p><p class="ca-note">' + esc(s.same) + '</p>' +
@@ -159,7 +161,7 @@
     '.ca-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.ca-btn.on{padding:0;width:44px;justify-content:center;overflow:hidden}' +
     '.ca-btn img{width:100%;height:100%;object-fit:cover}.ca-ini{font-weight:700;font-size:17px}' +
     '@media (max-width:420px){.ca-btn .ca-txt{display:none}.ca-btn{padding:0;width:44px;justify-content:center}}' +
-    '.ca-menu{position:absolute;z-index:1000;width:min(300px,calc(100vw - 16px));background:#fff;color:#1f2a37;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:15px;line-height:1.5}' +
+    '.ca-menu{box-sizing:border-box;position:absolute;z-index:1000;width:min(300px,calc(100vw - 16px));background:#fff;color:#1f2a37;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:15px;line-height:1.5}' +
     '.ca-menu p{margin:0 0 10px}.ca-note{color:#5b6573;font-size:14px}.ca-menu button{width:100%;min-height:44px;border-radius:10px;border:0;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer}' +
     '.ca-menu .ca-others{margin-bottom:8px}.ca-menu .ca-who{overflow-wrap:anywhere}' +
     '.ca-menu .ca-out{background:#eef1f5;color:#1f2a37}.ca-menu button:disabled{opacity:.6}' +

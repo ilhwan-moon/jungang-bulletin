@@ -53,6 +53,8 @@ async function check(browser, width, home, lang, mismatch = false) {
       return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync('account.js', 'utf8') + '\n' + hook });
     }
     if (url.startsWith(root) || url.startsWith(authHost + '/') || url.startsWith(sdk)) return route.continue();
+    // Firebase 팝업과 에뮬레이터 iframe이 사용하는 정적 Google API 스크립트.
+    if (url.startsWith('https://apis.google.com/') && route.request().resourceType() === 'script') return route.continue();
     if (!url.startsWith('https://script.google.com/') || !url.includes('hit=1')) return route.abort();
     const endpoint = new URL(url).pathname;
     if (!endpoints.has(endpoint)) endpoints.set(endpoint, endpoints.size ? 'second' : 'first');
@@ -64,7 +66,7 @@ async function check(browser, width, home, lang, mismatch = false) {
     await page.getByText('Public first', { exact: true }).first().waitFor();
     await page.locator('.ca-btn').click();
     assert.equal(await page.locator('.ca-others').count(), 0);
-    const opening = context.waitForEvent('page');
+    const opening = context.waitForEvent('page', { timeout: 15000 });
     await page.locator('.ca-in').click();
     const popup = await opening;
     await popup.locator('#add-account-button').click();
@@ -89,6 +91,8 @@ async function check(browser, width, home, lang, mismatch = false) {
       const label = await button.innerText();
       if (lang === 'ko') assert.equal(label, '다른 교회 소식 보기');
       const rect = await button.boundingBox();
+      const menu = await page.locator('.ca-menu').boundingBox();
+      assert.ok(menu.x >= 0 && menu.x + menu.width <= width);
       assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.height >= 44);
       if (lang === 'ko') await page.locator('.ca-menu').screenshot({ path: 'visit-menu-' + width + '-' + home + '.png' });
       await button.click();
@@ -116,13 +120,22 @@ async function check(browser, width, home, lang, mismatch = false) {
     await page.locator('.ca-btn').click();
     await page.locator('.ca-out').click();
     await page.waitForFunction(() => !ChurchAccount.user());
-    await page.locator('#setBtn').click();
-    await page.locator('#setOtherSum').click();
-    await page.locator('#setOthers a[href^="?church=' + other + '&"]').click();
+    if (mobile) {
+      await page.locator('#setBtn').click();
+      await page.locator('#setOtherSum').click();
+      await page.locator('#setOthers a[href^="?church=' + other + '&"]').click();
+    } else {
+      // PC는 설정 버튼이 없는 기존 화면에서 공개 주소로 방문한다.
+      await page.goto(root + '?church=' + other + '&lang=' + lang);
+    }
     await page.locator('#visitBack').waitFor();
     assert.equal(await page.evaluate(() => ChurchAccount.user()), null);
     assert.deepEqual(errors, []);
     console.log('::notice::', width, home, lang, mismatch ? 'account default restored' : 'menu', 'visit / refresh / return / guest OK');
+  } catch (error) {
+    const line = error.stack?.match(/church-visit\.cjs:(\d+)/)?.[1];
+    console.error('::error::', width, home, lang, mismatch, error.name, 'test line', line, 'page errors', errors);
+    throw error;
   } finally { await context.close(); }
 }
 
