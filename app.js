@@ -24,7 +24,7 @@
       meetings: '정기 모임', installTitle: '휴대폰 홈 화면에 소식지 추가', installSub: '앱처럼 한 번에 열 수 있어요', installed: '홈 화면에 추가되었습니다',
       iosTitle: '🍎 아이폰: 홈 화면에 추가하기', iosSteps: ['사파리 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요', '메뉴에서 <b>「공유」</b>를 누르세요', '목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요', '오른쪽 위 <b>「추가」</b>를 누르면 끝!'],
       andTitle: '🤖 안드로이드: 홈 화면에 추가하기', andSteps: ['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요', '<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요', '<b>「설치」</b>(또는 「추가」)를 누르면 끝!'],
-      inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'], watchVideo: '주일말씀 영상 보기', watchLive: '지금 라이브로 보기', ytChannel: '교회 유튜브 채널 보기', ytOpen: '누르면 유튜브로 연결됩니다', monthlyServe: '이달의 봉사', thisWeekServe: '이번 주', nextWeekServe: '다음 주', today: '오늘', tomorrow: '내일',
+      inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'], watchVideo: '주일말씀 영상 보기', watchLive: '지금 라이브로 보기', playLive: '생방송 미리보기 재생', ytChannel: '교회 유튜브 채널 보기', ytOpen: '누르면 유튜브로 연결됩니다', monthlyServe: '이달의 봉사', thisWeekServe: '이번 주', nextWeekServe: '다음 주', today: '오늘', tomorrow: '내일',
     },
     en: {
       bulletin: 'Sunday Mobile Newsletter', textSize: 'Text size', settings: 'Account & settings', welcome: 'Welcome! Choose your language and text size.', langLbl: 'Language', screenLbl: 'Display', myChurch: 'My church', myChurchNote: 'Remembered on this device and your signed-in account. It changes only here.', otherChurch: 'View another church’s news', otherNote: 'Just a visit. Your church stays the same.', backMine: 'Back to my church', visitingTpl: 'Viewing news from {c}', mineSet: 'My church updated', done: 'Done', themeShort: { auto: 'Auto', light: 'Light', dark: 'Dark' }, sizeHint: 'Choose a larger text size in Account & settings.', ok: 'Got it', themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }, textSizeN: ['Normal text', 'Large text', 'Extra large'],
@@ -44,7 +44,7 @@
       meetings: 'Regular meetings', installTitle: 'Add newsletter to Home Screen', installSub: 'Open it like an app, in one tap', installed: 'Added to Home Screen',
       iosTitle: '🍎 iPhone: Add to Home Screen', iosSteps: ['Tap the <b>icon on the left of the address bar</b> {menu} at the bottom of Safari', 'Tap <b>“Share”</b> in the menu', 'Scroll up and tap <b>“Add to Home Screen”</b>', 'Tap <b>“Add”</b> at the top right. Done!'],
       andTitle: '🤖 Android: Add to Home Screen', andSteps: ['Tap <b>⋮ (3 dots)</b> at the top right of Chrome', 'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>', 'Tap <b>“Install”</b> (or “Add”). Done!'],
-      inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'], watchVideo: 'Watch the sermon', watchLive: 'Watch live now', ytChannel: 'Church YouTube channel', ytOpen: 'Opens in YouTube', monthlyServe: 'This month', thisWeekServe: 'This week', nextWeekServe: 'Next week', today: 'Today', tomorrow: 'Tomorrow',
+      inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'], watchVideo: 'Watch the sermon', watchLive: 'Watch live now', playLive: 'Play live preview', ytChannel: 'Church YouTube channel', ytOpen: 'Opens in YouTube', monthlyServe: 'This month', thisWeekServe: 'This week', nextWeekServe: 'Next week', today: 'Today', tomorrow: 'Tomorrow',
     },
     es: {
       bulletin: 'Boletín Dominical Móvil', textSize: 'Tamaño de letra', settings: 'Cuenta y ajustes', welcome: '¡Bienvenido! Elija su idioma y tamaño de letra.', langLbl: 'Idioma', screenLbl: 'Pantalla', myChurch: 'Mi iglesia', myChurchNote: 'Se recuerda en este dispositivo y en su cuenta. Solo se cambia aquí.', otherChurch: 'Ver noticias de otra iglesia', otherNote: 'Solo una visita. Su iglesia no cambia.', backMine: 'Volver a mi iglesia', visitingTpl: 'Viendo noticias de {c}', mineSet: 'Iglesia actualizada', done: 'Listo', themeShort: { auto: 'Auto', light: 'Claro', dark: 'Oscuro' }, sizeHint: 'Elija una letra más grande en Cuenta y ajustes.', ok: 'Entendido', themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' }, textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'],
@@ -64,7 +64,7 @@
       meetings: 'Reuniones regulares', installTitle: 'Agregar boletín a la pantalla de inicio', installSub: 'Ábralo como una app, con un toque', installed: 'Agregado a la pantalla de inicio',
       iosTitle: '🍎 iPhone: Agregar a inicio', iosSteps: ['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo en Safari', 'Toque <b>«Compartir»</b> en el menú', 'Deslice y toque <b>«Agregar a inicio»</b>', 'Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!'],
       andTitle: '🤖 Android: Agregar a inicio', andSteps: ['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome', 'Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>', 'Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!'],
-      inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'], watchVideo: 'Ver el sermón', watchLive: 'Ver en vivo ahora', ytChannel: 'Canal de YouTube de la iglesia', ytOpen: 'Se abre en YouTube', monthlyServe: 'Este mes', thisWeekServe: 'Esta semana', nextWeekServe: 'Próxima semana', today: 'Hoy', tomorrow: 'Mañana',
+      inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'], watchVideo: 'Ver el sermón', watchLive: 'Ver en vivo ahora', playLive: 'Reproducir vista previa en vivo', ytChannel: 'Canal de YouTube de la iglesia', ytOpen: 'Se abre en YouTube', monthlyServe: 'Este mes', thisWeekServe: 'Esta semana', nextWeekServe: 'Próxima semana', today: 'Hoy', tomorrow: 'Mañana',
     },
   };
 
@@ -505,23 +505,37 @@
     });
     return best;
   }
+  var disposeLive, liveKey;
   function renderVideo(b) {
     var el = $('videoBlock');
-    var vd = findVideo(b);
+    var vd = state.videoChannel === YT_CHANNEL ? findVideo(b) : null;
+    // 최신 주보의 미리보기는 녹화본과 독립적이다. 데이터 갱신만으로 재생을 끊지 않는다.
+    var key = YT_CHANNEL && b && (state.weeks[0] === b.date || b.date === thisSundayISO())
+      ? b.date + ':' + state.lang : '';
+    if (key !== liveKey) {
+      if (disposeLive) disposeLive();
+      disposeLive = null;
+      liveKey = key;
+      el.innerHTML = '';
+      if (key) {
+        var url = esc(YT_CHANNEL + '/live');
+        var label = esc(t('ytChannel') + ' · ' + t('ytOpen'));
+        el.innerHTML = '<div class="yt-live"><div class="yt-screen">' +
+          '<a class="yt-cover" href="' + url + '" target="_blank" rel="noopener" aria-label="' + label + '">' +
+          '<img src="img/bg/dawn.svg" alt="" loading="lazy"><span>' + ICONS.play + esc(t('ytChannel')) + ' ↗</span></a>' +
+          '<div class="yt-slot" hidden></div></div>' +
+          '<button type="button" hidden>' + esc(t('playLive')) + '</button>' +
+          '<a class="yt-external" href="' + url + '" target="_blank" rel="noopener" hidden>' + esc(t('watchLive')) + ' · YouTube ↗</a></div>';
+        if (window.mountLivePreview) disposeLive = window.mountLivePreview(el.firstChild, CFG, YT_CHANNEL, state.lang, t('playLive'));
+      }
+    }
+    var card = el.querySelector('.yt-card');
+    if (card) card.remove();
     if (vd) {
-      el.innerHTML = '<a class="yt-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vd.id) + '" target="_blank" rel="noopener">' +
+      el.insertAdjacentHTML('beforeend', '<a class="yt-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vd.id) + '" target="_blank" rel="noopener">' +
         '<span class="yt-thumb"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(vd.id) + '/mqdefault.jpg" alt="" loading="lazy"><span class="yt-play">' + ICONS.play + '</span></span>' +
-        '<span class="yt-text"><b>' + esc(t('watchVideo')) + '</b><span class="yt-title">' + esc(vd.title) + '</span><small>YouTube ↗</small></span></a>';
-      return;
+        '<span class="yt-text"><b>' + esc(t('watchVideo')) + '</b><span class="yt-title">' + esc(vd.title) + '</span><small>YouTube ↗</small></span></a>');
     }
-    // 주일 예배 시간(LA 오전 10시~오후 2시)에는 라이브 바로가기
-    var la = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
-    var todayISO = la.getFullYear() + '-' + String(la.getMonth() + 1).padStart(2, '0') + '-' + String(la.getDate()).padStart(2, '0');
-    if (YT_CHANNEL && b && b.date === todayISO && la.getHours() >= 10 && la.getHours() < 14) {
-      el.innerHTML = '<a class="yt-live" href="' + YT_CHANNEL + '/live" target="_blank" rel="noopener"><span class="dot"></span>' + esc(t('watchLive')) + ' <small>YouTube ↗</small></a>';
-      return;
-    }
-    el.innerHTML = '';   // 관련 영상이 없으면 아무것도 표시하지 않음
   }
 
   function renderStatic() {
@@ -1437,7 +1451,7 @@
    * 홈 화면 앱은 닫아도 메모리에 남아 있다가 그대로 다시 보여서, 바뀐 내용이 안 보일 수 있습니다.
    * 앱으로 돌아올 때마다 ① 사이트 파일이 바뀌었는지 확인해 바뀌었으면 페이지를 다시 불러오고
    * ② 소식지·영상 데이터는 항상 새로 가져옵니다. */
-  var APP_FILES = ['index.html', 'app.js', 'styles.css', 'lacc-parser.js', 'sf-memory.js', 'bible.js', 'memory-data.js'];
+  var APP_FILES = ['index.html', 'app.js', 'live-preview.js', 'styles.css', 'lacc-parser.js', 'sf-memory.js', 'bible.js', 'memory-data.js'];
   var fileSigs = null, lastResume = Date.now();
   function readSigs() {
     return Promise.all(APP_FILES.map(function (f) {

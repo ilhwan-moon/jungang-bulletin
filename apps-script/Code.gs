@@ -339,9 +339,105 @@ function writeWeek_(week, lang, parsed) {
  * 웹앱 (JSON 공개)
  *   ?            → 최신 주보 + 주차 목록
  *   ?week=YYYY-MM-DD → 해당 주
+ *   ?live=교회슬러그 → 현재 방송 확인 (조회수·주보와 분리)
  * ==================================================================== */
 
+// 주보·조회수와 분리한다. 요청에서 채널이나 영상 ID를 받지 않는다.
+// scripts/fetch_videos.py의 공식 채널만 허용. 새 교회는 별도 등록 전까지 비활성.
+const LIVE_CHANNELS = {
+  lacc: 'UC3g04WOzL8r_g45tASh3xFw',
+  sf: 'UC20Oc6YQ0tNgH0uxNyBi1vQ',
+  corona: 'UCTd213XEf0s-cL6CpZXDoAQ'
+};
+
+function youtubeItems_(path, key) {
+  const res = UrlFetchApp.fetch('https://www.googleapis.com/youtube/v3/' + path, {
+    headers: { 'X-Goog-Api-Key': key }, followRedirects: false, muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) throw new Error('YouTube unavailable');
+  const items = JSON.parse(res.getContentText()).items;
+  if (!Array.isArray(items)) throw new Error('Invalid YouTube response');
+  return items;
+}
+
+function liveCandidates_(channel, key, cache) {
+  // 검색은 프로젝트당 기본 하루 100회. 빈 결과도 저장하고 최근 업로드는 따로 자주 확인한다.
+  const searchKey = 'search:' + channel;
+  let found = cache.get(searchKey);
+  if (!found) {
+    found = '[]';
+    cache.put(searchKey, found, 3600);
+    try {
+      const matches = youtubeItems_('search?part=snippet&type=video&eventType=live&channelId=' + channel, key);
+      found = JSON.stringify(matches.filter(m => m.snippet.channelId === channel).map(m => m.id.videoId));
+      cache.put(searchKey, found, 3600);
+    } catch (_) { /* 검색 한도 초과 시에도 업로드 목록의 후보를 검증한다. */ }
+  }
+  const ids = JSON.parse(found);
+  try {
+    const listKey = 'uploads:' + channel;
+    let playlist = cache.get(listKey);
+    if (!playlist) {
+      const channels = youtubeItems_('channels?part=contentDetails&id=' + channel, key);
+      const mine = channels.find(c => c.id === channel);
+      playlist = mine.contentDetails.relatedPlaylists.uploads;
+      if (!/^[\w-]+$/.test(playlist)) throw new Error('Invalid playlist');
+      cache.put(listKey, playlist, 21600);
+    }
+    const recent = youtubeItems_('playlistItems?part=contentDetails&maxResults=10&playlistId=' + playlist, key);
+    recent.forEach(v => ids.push(v.contentDetails.videoId));
+  } catch (_) { /* 검색으로 얻은 후보만 검증 */ }
+  return [...new Set(ids.filter(id => typeof id === 'string' && /^[\w-]{11}$/.test(id)))];
+}
+
+function liveStatus_(requested) {
+  const off = { live: false };
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const slug = props.getProperty('CHURCH') || 'lacc';
+    if (requested !== slug || !Object.prototype.hasOwnProperty.call(LIVE_CHANNELS, slug)) return off;
+    const key = props.getProperty('YOUTUBE_API_KEY');
+    if (!key) return off;
+    const channel = LIVE_CHANNELS[slug];
+    const cache = CacheService.getScriptCache();
+    const statusKey = 'live:' + channel;
+    const cached = cache.get(statusKey);
+    if (cached) return JSON.parse(cached);
+    // 동시 방문의 중복 조회 방지. 외부 호출 중에는 주보 쓰기 잠금을 점유하지 않는다.
+    const lock = LockService.getScriptLock();
+    const pending = { checking: true, church: slug, channelId: channel };
+    if (!lock.tryLock(300)) return pending;
+    try {
+      const previous = cache.get(statusKey);
+      if (previous) return JSON.parse(previous);
+      cache.put(statusKey, JSON.stringify(pending), 15);
+    } finally { lock.releaseLock(); }
+
+    const idKey = 'broadcast:' + channel;
+    const known = cache.get(idKey);
+    const ids = known ? [known] : liveCandidates_(channel, key, cache);
+    const checkedAt = Date.now();
+    const videos = ids.length ? youtubeItems_('videos?part=snippet,status,liveStreamingDetails&id=' + ids.join(','), key) : [];
+    const active = videos.filter(v => {
+      const details = v.liveStreamingDetails;
+      return ids.includes(v.id) && v.snippet.channelId === channel && v.snippet.liveBroadcastContent === 'live'
+        && v.status.privacyStatus === 'public' && v.status.embeddable === true
+        && details && Date.parse(details.actualStartTime) <= checkedAt && !details.actualEndTime;
+    });
+    const result = active.length === 1
+      ? { live: true, church: slug, channelId: channel, videoId: active[0].id, checkedAt } : off;
+    if (result.live) cache.put(idKey, result.videoId, 300);
+    else cache.remove(idKey);
+    cache.put(statusKey, JSON.stringify(result), result.live ? 20 : 90);
+    return result;
+  } catch (_) { return off; } // 예외·외부 응답·설정값은 공개하거나 기록하지 않는다.
+}
+
 function doGet(e) {
+  if (e && e.parameter && e.parameter.live) {
+    return ContentService.createTextOutput(JSON.stringify(liveStatus_(e.parameter.live)))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   const week = (e && e.parameter && e.parameter.week) || '';
   const cache = CacheService.getScriptCache();
   const ck = week ? 'w_' + week : 'latest';
