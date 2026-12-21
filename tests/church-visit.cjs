@@ -155,9 +155,20 @@ async function checkAutoLanguage(browser) {
     await page.locator('#setBtn').click();
     await page.locator('#setOtherSum').click();
     await page.locator('#setOthers a[href^="?church=sf&"]').click();
-    assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+    const back = page.locator('#visitBack');
+    async function verifyVisit() {
+      await back.waitFor({ state: 'visible' });
+      assert.equal(await page.evaluate(() => BULLETIN_CONFIG.CHURCH.slug), 'sf');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+      assert.equal(new URL(page.url()).searchParams.get('lang'), 'es');
+      assert.equal(await back.getAttribute('href'), '?church=lacc&lang=es');
+    }
+    await verifyVisit();
     await page.reload();
-    await page.locator('#visitBack').click();
+    await verifyVisit();
+    await back.click();
+    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH.slug === 'lacc' &&
+      document.documentElement.lang === 'es' && document.querySelector('#visitBar').hidden);
     assert.equal(await page.locator('html').getAttribute('lang'), 'es');
     assert.equal(await page.evaluate(() => localStorage.bb_church), 'lacc');
   } finally { await page.close(); }
