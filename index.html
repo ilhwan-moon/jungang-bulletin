@@ -60,8 +60,10 @@
           <button type="button" data-size="3"><span class="g g3" aria-hidden="true">가</span></button>
         </div>
       </div>
-      <span class="acct-slot" id="acctSlot"></span>
-      <button type="button" class="set-btn" id="setBtn" aria-haspopup="dialog"><span class="set-flag" id="setFlag"></span><span class="set-g" id="setG">가</span><span class="set-gear" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <button type="button" class="set-btn" id="setBtn" aria-haspopup="dialog" aria-controls="setDialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span id="setLabel">계정·설정</span>
+      </button>
     </div>
   </header>
 
@@ -265,22 +267,27 @@
   </dialog>
 
   <dialog id="setDialog" class="sheet" aria-labelledby="setTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="setTitle"></h2>
+      <button type="button" id="setClose" autofocus>×</button>
+    </div>
     <div class="sheet-box">
-      <div class="sheet-grip" aria-hidden="true"></div>
-      <p class="sheet-title" id="setTitle"></p>
       <p class="sheet-welcome" id="setWelcome" hidden></p>
+      <div class="acct-slot" id="acctSlot" aria-live="polite"></div>
+      <div id="setChurchBox" hidden>
+        <details class="set-other"><summary id="setOtherSum"></summary><p class="sheet-note" id="setOtherNote"></p><div class="set-others" id="setOthers"></div></details>
+        <details class="set-mine">
+          <summary id="setHChurch"></summary>
+          <p class="sheet-note" id="setChurchNote"></p>
+          <div class="set-themes" id="setChurches"></div>
+        </details>
+      </div>
       <h3 class="sheet-h" id="setHLang"></h3>
       <div class="set-langs" id="setLangs"></div>
       <h3 class="sheet-h" id="setHSize"></h3>
       <div class="set-sizes" id="setSizes"></div>
       <h3 class="sheet-h" id="setHTheme"></h3>
       <div class="set-themes" id="setThemes"></div>
-      <div id="setChurchBox" hidden>
-        <h3 class="sheet-h" id="setHChurch"></h3>
-        <p class="sheet-note" id="setChurchNote"></p>
-        <div class="set-themes" id="setChurches"></div>
-        <details class="set-other"><summary id="setOtherSum"></summary><p class="sheet-note" id="setOtherNote"></p><div class="set-others" id="setOthers"></div></details>
-      </div>
       <button type="button" class="btn primary wide" id="setDone"></button>
     </div>
   </dialog>

@@ -67,8 +67,9 @@ async function check(browser, width, home, lang, mismatch = false) {
   try {
     await page.goto(root + '?church=' + initial + '&lang=' + lang);
     await page.getByText('Public first', { exact: true }).first().waitFor();
-    await page.locator('.ca-btn').click();
-    assert.equal(await page.locator('.ca-others').count(), 0);
+    await page.locator('#setBtn').click();
+    assert.equal(await page.locator('.ca-btn, .ca-menu').count(), 0);
+    assert.ok(await page.locator('#setOtherSum').isVisible());
     const opening = context.waitForEvent('page', { timeout: 15000 });
     await page.locator('.ca-in').click();
     const popup = await opening;
@@ -87,19 +88,21 @@ async function check(browser, width, home, lang, mismatch = false) {
       assert.equal(await page.locator('html').getAttribute('lang'), slug === 'sf' && lang === 'es' ? 'ko' : lang);
       assert.equal(await page.locator('#churchPicker, #setDialog[open]').count(), 0);
     }
+    assert.ok(await page.locator('#setDialog .ca-out').isVisible());
+    await page.locator('#setClose').click();
     await verify(initial, 'first');
     if (!mismatch) {
-      await page.locator('.ca-btn').click();
-      const button = page.locator('.ca-others');
+      await page.locator('#setBtn').click();
+      const button = page.locator('#setOtherSum');
       const label = await button.innerText();
       if (lang === 'ko') assert.equal(label, '다른 교회 소식 보기');
       const rect = await button.boundingBox();
-      const menu = await page.locator('.ca-menu').boundingBox();
+      const menu = await page.locator('#setDialog').boundingBox();
       assert.ok(menu.x >= 0 && menu.x + menu.width <= width);
       assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.height >= 44);
-      if (lang === 'ko') await page.locator('.ca-menu').screenshot({ path: 'visit-menu-' + width + '-' + home + '.png' });
+      if (lang === 'ko') await page.locator('#setDialog').screenshot({ path: 'visit-menu-' + width + '-' + home + '.png' });
       await button.click();
-      assert.equal(await page.locator('#setOtherSum').innerText(), label);
+      assert.ok(await page.locator('.set-other[open]').count());
       assert.equal(await page.locator('#setChurches').isVisible(), false);
       const churches = await page.evaluate(() => ChurchRegistry.list());
       const active = churches.filter(c => c.status === 'active' && c.slug !== home);
@@ -122,17 +125,12 @@ async function check(browser, width, home, lang, mismatch = false) {
     await page.locator('#visitBack').click();
     await verify(home, mismatch ? 'second' : 'first');
     assert.equal(endpoints.size, 2);
-    await page.locator('.ca-btn').click();
+    await page.locator('#setBtn').click();
     await page.locator('.ca-out').click();
     await page.waitForFunction(() => !ChurchAccount.user());
-    if (mobile) {
-      await page.locator('#setBtn').click();
-      await page.locator('#setOtherSum').click();
-      await page.locator('#setOthers a[href^="?church=' + other + '&"]').click();
-    } else {
-      // PC는 설정 버튼이 없는 기존 화면에서 공개 주소로 방문한다.
-      await page.goto(root + '?church=' + other + '&lang=' + lang);
-    }
+    assert.ok(await page.locator('#setDialog .ca-in').isVisible());
+    await page.locator('#setOtherSum').click();
+    await page.locator('#setOthers a[href^="?church=' + other + '&"]').click();
     await page.locator('#visitBack').waitFor();
     assert.equal(await page.evaluate(() => ChurchAccount.user()), null);
     assert.deepEqual(errors, []);

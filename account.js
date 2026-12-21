@@ -105,6 +105,7 @@
   }
 
   function paint() {
+    if (opts && opts.inline) return openMenu();
     if (!btn) return;
     var s = t();
     btn.classList.toggle('on', !!user);
@@ -116,7 +117,7 @@
     if (menu && !menu.hidden) openMenu();
   }
 
-  function closeMenu() { if (menu) menu.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); }
+  function closeMenu() { if (opts.inline) return; if (menu) menu.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); }
   function openMenu(msg) {
     var s = t();
     if (!menu) {
@@ -126,21 +127,17 @@
       document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) closeMenu(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
     }
-    var r = btn.getBoundingClientRect();
-    menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
-    // 설정 버튼이 오른쪽에 있는 작은 화면에서도 메뉴 왼쪽이 잘리지 않게 한다.
-    var width = document.documentElement.clientWidth;
-    menu.style.right = Math.max(8, Math.min(width - r.right, width - 300 - 8)) + 'px';
-    var others = user && opts.openOthers && opts.otherLabel ? opts.otherLabel() : '';
+    if (!opts.inline) {
+      var r = btn.getBoundingClientRect();
+      menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
+      menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+    }
     menu.innerHTML = user
-      ? '<p class="ca-who"><b>' + esc(user.name) + '</b><br>' + esc(user.email) + '</p><p class="ca-note">' + esc(s.same) + '</p>' +
-        (others ? '<button type="button" class="ca-others" aria-haspopup="dialog">' + esc(others) + '</button>' : '') +
-        '<button type="button" class="ca-out">' + esc(s.logout) + '</button>'
+      ? '<p class="ca-who"><b>' + esc(user.name) + '</b><br>' + esc(user.email) + '</p><p class="ca-note">' + esc(s.same) + '</p><button type="button" class="ca-out">' + esc(s.logout) + '</button>'
       : '<p class="ca-note">' + esc(msg || s.same) + '</p><button type="button" class="ca-in">' + esc(s.login) + '</button>';
-    menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
     var out = menu.querySelector('.ca-out'), inn = menu.querySelector('.ca-in');
-    var visit = menu.querySelector('.ca-others');
-    if (visit) visit.onclick = function () { closeMenu(); btn.focus(); opts.openOthers(); };
     if (out) out.onclick = function () { api.logout().then(closeMenu, closeMenu); };
     if (inn) inn.onclick = signIn;
   }
@@ -161,9 +158,8 @@
     '.ca-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.ca-btn.on{padding:0;width:44px;justify-content:center;overflow:hidden}' +
     '.ca-btn img{width:100%;height:100%;object-fit:cover}.ca-ini{font-weight:700;font-size:17px}' +
     '@media (max-width:420px){.ca-btn .ca-txt{display:none}.ca-btn{padding:0;width:44px;justify-content:center}}' +
-    '.ca-menu{box-sizing:border-box;position:absolute;z-index:1000;width:min(300px,calc(100vw - 16px));background:#fff;color:#1f2a37;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:15px;line-height:1.5}' +
+    '.ca-menu{position:absolute;z-index:1000;width:min(300px,calc(100vw - 16px));background:#fff;color:#1f2a37;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:15px;line-height:1.5}' +
     '.ca-menu p{margin:0 0 10px}.ca-note{color:#5b6573;font-size:14px}.ca-menu button{width:100%;min-height:44px;border-radius:10px;border:0;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer}' +
-    '.ca-menu .ca-others{margin-bottom:8px}.ca-menu .ca-who{overflow-wrap:anywhere}' +
     '.ca-menu .ca-out{background:#eef1f5;color:#1f2a37}.ca-menu button:disabled{opacity:.6}' +
     '@media (prefers-color-scheme:dark){.ca-menu{background:#1f2630;color:#e8edf3}.ca-note{color:#aab4c0}.ca-menu .ca-out{background:#2c3542;color:#e8edf3}}';
 
@@ -173,6 +169,13 @@
     mount: function (el, o) {
       opts = o || {};
       if (!el) return;
+      // 소식지에서는 기존 설정 창 안에 표시한다. 암송 앱은 독립 메뉴를 유지한다.
+      if (opts.inline) {
+        menu = el;
+        paint();
+        hasSession().then(function (yes) { if (yes) load().catch(function () {}); });
+        return;
+      }
       var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
       btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'ca-btn'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
@@ -181,6 +184,8 @@
       paint();
       hasSession().then(function (yes) { if (yes) load().catch(function () {}); });
     },
+    // 직접 연 메뉴에서 팝업을 누르기 전에 SDK 로드를 시작한다.
+    prepare: function () { if (!api && !inApp() && navigator.onLine !== false) load().catch(function () {}); },
     /* 로그인돼 있으면 바뀐 값을 저장합니다. 아니면 아무것도 하지 않습니다 */
     save: function (patch) { if (user && api) return api.push(user.uid, patch).catch(function () {}); return Promise.resolve(); },
     user: function () { return user; },

@@ -7,7 +7,7 @@
 
   var T = {
     ko: {
-      bulletin: '주일 모바일 소식지', textSize: '글씨 크기', settings: '언어·글씨 설정', setTitle: '설정', welcome: '처음 오셨네요! 편한 언어와 글씨 크기를 골라 주세요.', langLbl: '언어', screenLbl: '화면', myChurch: '내 교회', myChurchNote: '이 기기와 로그인한 계정에 기억돼요. 바꾸려면 여기서만 바꿀 수 있어요.', otherChurch: '다른 교회 소식 보기', otherNote: '잠깐 둘러보는 거예요. 내 교회는 바뀌지 않아요.', backMine: '내 교회로 돌아가기', visitingTpl: '{c} 소식을 둘러보는 중이에요', mineSet: '내 교회를 바꿨어요', done: '완료', themeShort: { auto: '자동', light: '밝게', dark: '어둡게' }, sizeHint: '글씨가 작으면 오른쪽 위 「가 가 가」에서 큰 글씨를 누르세요', ok: '알겠어요', themeN: { auto: '화면: 자동', light: '화면: 밝게', dark: '화면: 어둡게' }, textSizeN: ['보통 글씨', '큰 글씨', '아주 큰 글씨'],
+      bulletin: '주일 모바일 소식지', textSize: '글씨 크기', settings: '계정·설정', welcome: '처음 오셨네요! 편한 언어와 글씨 크기를 골라 주세요.', langLbl: '언어', screenLbl: '화면', myChurch: '내 교회', myChurchNote: '이 기기와 로그인한 계정에 기억돼요. 바꾸려면 여기서만 바꿀 수 있어요.', otherChurch: '다른 교회 소식 보기', otherNote: '잠깐 둘러보는 거예요. 내 교회는 바뀌지 않아요.', backMine: '내 교회로 돌아가기', visitingTpl: '{c} 소식을 둘러보는 중이에요', mineSet: '내 교회를 바꿨어요', done: '완료', themeShort: { auto: '자동', light: '밝게', dark: '어둡게' }, sizeHint: '오른쪽 위 계정·설정에서 글씨를 키울 수 있어요.', ok: '알겠어요', themeN: { auto: '화면: 자동', light: '화면: 밝게', dark: '화면: 어둡게' }, textSizeN: ['보통 글씨', '큰 글씨', '아주 큰 글씨'],
       prev: '지난주', next: '다음주', latest: '최신 소식지', thisWeek: '이번 주일',
       sermon: '주일 말씀', scripture: '본문', preacher: '설교', hymns: '찬양', order: '예배 순서 전체 보기',
       memory: '이번 주 암송 말씀', present: '발표', presentTip: '대강당 스크린용 발표 화면 (새 창)', practice: '암송 연습', practiceHint: '가려진 단어를 눌러서 확인해 보세요.',
@@ -27,7 +27,7 @@
       inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'], watchVideo: '주일말씀 영상 보기', watchLive: '지금 라이브로 보기', ytChannel: '교회 유튜브 채널 보기', ytOpen: '누르면 유튜브로 연결됩니다', monthlyServe: '이달의 봉사', thisWeekServe: '이번 주', nextWeekServe: '다음 주', today: '오늘', tomorrow: '내일',
     },
     en: {
-      bulletin: 'Sunday Mobile Newsletter', textSize: 'Text size', settings: 'Language & text size', setTitle: 'Settings', welcome: 'Welcome! Choose your language and text size.', langLbl: 'Language', screenLbl: 'Display', myChurch: 'My church', myChurchNote: 'Remembered on this device and your signed-in account. It changes only here.', otherChurch: 'View another church’s news', otherNote: 'Just a visit. Your church stays the same.', backMine: 'Back to my church', visitingTpl: 'Viewing news from {c}', mineSet: 'My church updated', done: 'Done', themeShort: { auto: 'Auto', light: 'Light', dark: 'Dark' }, sizeHint: 'Text too small? Tap a bigger “A” at the top right.', ok: 'Got it', themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }, textSizeN: ['Normal text', 'Large text', 'Extra large'],
+      bulletin: 'Sunday Mobile Newsletter', textSize: 'Text size', settings: 'Account & settings', welcome: 'Welcome! Choose your language and text size.', langLbl: 'Language', screenLbl: 'Display', myChurch: 'My church', myChurchNote: 'Remembered on this device and your signed-in account. It changes only here.', otherChurch: 'View another church’s news', otherNote: 'Just a visit. Your church stays the same.', backMine: 'Back to my church', visitingTpl: 'Viewing news from {c}', mineSet: 'My church updated', done: 'Done', themeShort: { auto: 'Auto', light: 'Light', dark: 'Dark' }, sizeHint: 'Choose a larger text size in Account & settings.', ok: 'Got it', themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }, textSizeN: ['Normal text', 'Large text', 'Extra large'],
       prev: 'Prev', next: 'Next', latest: 'Latest newsletter', thisWeek: 'This Sunday',
       sermon: "Sunday Message", scripture: 'Scripture', preacher: 'Speaker', hymns: 'Hymns & Songs', order: 'Full order of worship',
       memory: 'Memory Verse of the Week', present: 'Present', presentTip: 'Presentation for the sanctuary screen (new window)', practice: 'Practice', practiceHint: 'Tap a hidden word to reveal it.',
@@ -47,7 +47,7 @@
       inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'], watchVideo: 'Watch the sermon', watchLive: 'Watch live now', ytChannel: 'Church YouTube channel', ytOpen: 'Opens in YouTube', monthlyServe: 'This month', thisWeekServe: 'This week', nextWeekServe: 'Next week', today: 'Today', tomorrow: 'Tomorrow',
     },
     es: {
-      bulletin: 'Boletín Dominical Móvil', textSize: 'Tamaño de letra', settings: 'Idioma y letra', setTitle: 'Ajustes', welcome: '¡Bienvenido! Elija su idioma y tamaño de letra.', langLbl: 'Idioma', screenLbl: 'Pantalla', myChurch: 'Mi iglesia', myChurchNote: 'Se recuerda en este dispositivo y en su cuenta. Solo se cambia aquí.', otherChurch: 'Ver noticias de otra iglesia', otherNote: 'Solo una visita. Su iglesia no cambia.', backMine: 'Volver a mi iglesia', visitingTpl: 'Viendo noticias de {c}', mineSet: 'Iglesia actualizada', done: 'Listo', themeShort: { auto: 'Auto', light: 'Claro', dark: 'Oscuro' }, sizeHint: '¿Letra pequeña? Toque una “A” más grande arriba a la derecha.', ok: 'Entendido', themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' }, textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'],
+      bulletin: 'Boletín Dominical Móvil', textSize: 'Tamaño de letra', settings: 'Cuenta y ajustes', welcome: '¡Bienvenido! Elija su idioma y tamaño de letra.', langLbl: 'Idioma', screenLbl: 'Pantalla', myChurch: 'Mi iglesia', myChurchNote: 'Se recuerda en este dispositivo y en su cuenta. Solo se cambia aquí.', otherChurch: 'Ver noticias de otra iglesia', otherNote: 'Solo una visita. Su iglesia no cambia.', backMine: 'Volver a mi iglesia', visitingTpl: 'Viendo noticias de {c}', mineSet: 'Iglesia actualizada', done: 'Listo', themeShort: { auto: 'Auto', light: 'Claro', dark: 'Oscuro' }, sizeHint: 'Elija una letra más grande en Cuenta y ajustes.', ok: 'Entendido', themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' }, textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'],
       prev: 'Anterior', next: 'Siguiente', latest: 'Boletín más reciente', thisWeek: 'Este domingo',
       sermon: 'Mensaje Dominical', scripture: 'Texto', preacher: 'Predicador', hymns: 'Himnos y alabanzas', order: 'Orden del culto completo',
       memory: 'Versículo para memorizar', present: 'Presentar', presentTip: 'Presentación para la pantalla del santuario (nueva ventana)', practice: 'Practicar', practiceHint: 'Toca una palabra oculta para verla.',
@@ -559,8 +559,7 @@
     });
     $('sizeHintText').textContent = T[L].sizeHint;
     $('presentBtn').title = T[L].presentTip; $('presentBtn').setAttribute('aria-label', T[L].presentTip);
-    $('setFlag').innerHTML = FLAGS[L]; $('setG').textContent = L === 'ko' ? '가' : 'A';
-    $('setBtn').setAttribute('aria-label', T[L].settings); $('setBtn').title = T[L].settings;
+    $('setLabel').textContent = T[L].settings;
     if ($('setDialog').open) renderSettings();
     document.documentElement.setAttribute('data-size', String(state.size));
   }
@@ -1196,21 +1195,14 @@
     window.ChurchAccount.mount($('acctSlot'), {
       app: 'bulletin',
       getLang: function () { return state.lang; },
-      otherLabel: function () { return activeChurches().length > 1 ? t('otherChurch') : ''; },
-      openOthers: function () {
-        openSettings(false, true);
-        var summary = $('setOtherSum');
-        summary.parentElement.open = true;
-        summary.focus();
-        summary.scrollIntoView({ block: 'start' });
-      },
+      inline: true,
       collect: function () { return { lang: preferredLang, size: state.size, theme: themeMode(), defaultChurch: defaultChurch() }; },
       merge: function (server, local) { return { lang: server.lang || local.lang, size: server.size || local.size, theme: server.theme || local.theme, defaultChurch: server.defaultChurch || local.defaultChurch }; },
       onUser: function (u) { state.bible = null; render(); if (u) loadBible(); },
       apply: function (m) {
-        if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); }
-        // 계정의 내 교회가 늦게 도착해도 지금 읽는 주보를 유지하고 복귀 경로를 다시 계산한다.
         var redraw = false;
+        if (m.theme && m.theme !== themeMode()) { store('bb_theme', m.theme); applyTheme(m.theme); redraw = true; }
+        // 계정의 내 교회가 늦게 도착해도 지금 읽는 주보를 유지하고 복귀 경로를 다시 계산한다.
         if (window.ChurchRegistry && m.defaultChurch && m.defaultChurch !== defaultChurch() && window.ChurchRegistry.setDefault(m.defaultChurch)) {
           CFG.CHURCH.defaultSlug = m.defaultChurch;
           CFG.CHURCH.visiting = CFG.CHURCH.slug !== m.defaultChurch;
@@ -1234,6 +1226,7 @@
   function setLang(l) {
     state.lang = l; saveLang(l); store('bb_setup', '1');
     syncAccount({ lang: l });
+    if (window.ChurchAccount) window.ChurchAccount.repaint();
     if (goWithLang()) return;   // 카톡 등 앱 안 브라우저: 주소를 실제로 바꿔 다시 열기
     render();
   }
@@ -1252,7 +1245,8 @@
   }
   function renderSettings() {
     var L = T[state.lang], g = state.lang === 'ko' ? '가' : 'A';
-    $('setTitle').textContent = L.setTitle; $('setWelcome').textContent = L.welcome;
+    $('setClose').setAttribute('aria-label', L.close);
+    $('setTitle').textContent = L.settings; $('setWelcome').textContent = L.welcome;
     $('setHLang').textContent = L.langLbl; $('setHSize').textContent = L.textSize; $('setHTheme').textContent = L.screenLbl;
     $('setDone').textContent = L.done;
     renderChurchSettings();
@@ -1274,7 +1268,7 @@
     var list = activeChurches(), L = T[state.lang], def = defaultChurch();
     box.hidden = list.length < 2;
     if (box.hidden) return;
-    $('setHChurch').textContent = L.myChurch;
+    $('setHChurch').textContent = L.myChurch + ' · ' + churchName(def);
     $('setChurchNote').textContent = L.myChurchNote;
     $('setChurches').innerHTML = list.map(function (c) { return '<button type="button" data-church-set="' + esc(c.slug) + '" aria-pressed="' + (c.slug === def) + '"><span>' + esc(churchName(c.slug)) + '</span></button>'; }).join('');
     $('setOtherSum').textContent = L.otherChurch;
@@ -1292,7 +1286,7 @@
     syncAccount({ defaultChurch: slug });
     toast(T[state.lang].mineSet);
     // 둘러보던 중이 아니면(=이 화면이 곧 내 교회) 바로 새 기본 교회로 연다. 둘러보는 중이면 그 화면은 그대로 둔다.
-    if (!CFG.CHURCH.visiting && slug !== CFG.CHURCH.slug) { location.replace('?church=' + slug + '&lang=' + state.lang); return; }
+    if (!CFG.CHURCH.visiting && slug !== CFG.CHURCH.slug) { location.replace('?church=' + slug + '&lang=' + preferredLang); return; }
     CFG.CHURCH.visiting = slug !== CFG.CHURCH.slug; CFG.CHURCH.defaultSlug = slug;
     renderChurchSettings(); renderVisitBanner(); renderStatic();
   }
@@ -1303,15 +1297,19 @@
     $('visitTxt').textContent = fmt(T[state.lang].visitingTpl, { c: churchName(CFG.CHURCH.slug) });
     var a = $('visitBack'); a.textContent = T[state.lang].backMine; a.href = '?church=' + CFG.CHURCH.defaultSlug + '&lang=' + preferredLang;
   }
-  function openSettings(first, onlyOthers) {
+  function openSettings(first) {
     var dialog = $('setDialog');
-    dialog.classList.toggle('only-others', !!onlyOthers);
-    dialog.setAttribute('aria-labelledby', onlyOthers ? 'setOtherSum' : 'setTitle');
     $('setWelcome').hidden = !first;
     renderSettings();
-    if (!dialog.open) dialog.showModal();
+    dialog.showModal();
+    dialog.querySelector('.sheet-box').scrollTop = 0;
+    if (!first && window.ChurchAccount) window.ChurchAccount.prepare();
   }
   $('setBtn').addEventListener('click', function () { openSettings(false); });
+  // 둘러보기와 기본 교회 변경은 동시에 펼치지 않는다.
+  var visit = $('setOtherSum').parentElement, mine = $('setHChurch').parentElement;
+  visit.addEventListener('toggle', function () { if (visit.open) mine.open = false; });
+  mine.addEventListener('toggle', function () { if (mine.open) visit.open = false; });
   // 일정: 더 보기/접기, 달력 날짜를 누르면 그날 일정으로 이동
   $('schedule').addEventListener('click', function (e) {
     var b = e.target.closest('.sd-toggle button'); if (!b) return;
@@ -1325,14 +1323,16 @@
     li.scrollIntoView({ behavior: 'smooth', block: 'center' });
     li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
   });
+  $('setClose').addEventListener('click', function () { $('setDialog').close(); });
   $('setDone').addEventListener('click', function () { $('setDialog').close(); });
   $('setDialog').addEventListener('close', function () {
-    if (this.classList.contains('only-others')) $('setOtherSum').parentElement.open = false;
+    visit.open = mine.open = false;
+    $('setBtn').focus({ preventScroll: true });
     store('bb_setup', '1'); store('bb_hint', '1');
   });
   $('setDialog').addEventListener('click', function (e) { if (e.target === $('setDialog')) $('setDialog').close(); });
   $('setLangs').addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) setLang(b.getAttribute('data-lang')); });
-  $('setSizes').addEventListener('click', function (e) { var b = e.target.closest('[data-size]'); if (b) { setSize(Number(b.getAttribute('data-size'))); renderSettings(); } });
+  $('setSizes').addEventListener('click', function (e) { var b = e.target.closest('[data-size]'); if (b) { setSize(Number(b.getAttribute('data-size'))); } });
   $('setChurches').addEventListener('click', function (e) { var b = e.target.closest('[data-church-set]'); if (b) setMyChurch(b.getAttribute('data-church-set')); });
   $('setThemes').addEventListener('click', function (e) { var b = e.target.closest('[data-theme]'); if (b) setTheme(b.getAttribute('data-theme')); });
   document.querySelectorAll('#langSeg button').forEach(function (b) {
