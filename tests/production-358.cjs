@@ -1,8 +1,43 @@
-const {chromium} = require('playwright-core');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const root = 'https://ilhwan-moon.github.io/jungang-bulletin/';
-(async () => {
+// Runs inside the page. Only fixed labels leave the browser, never response bodies.
+async function checkLive({slug, channelId}) {
+  const url = new URL(window.BULLETIN_CONFIG.API_URL);
+  url.searchParams.set('live', slug);
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(20000)});
+      if (!r.ok) return 'http error';
+      const x = await r.json();
+      if (!x || typeof x !== 'object' || Array.isArray(x)) return 'unexpected response';
+      if ('weeks' in x || 'bulletin' in x) {
+        const expected = window.BULLETIN_CONFIG.CHURCH_NAME?.ko;
+        const validBody = x.bulletin === null ||
+          (typeof x.bulletin === 'object' && !Array.isArray(x.bulletin));
+        return Array.isArray(x.weeks) && validBody && expected && x.church?.ko === expected &&
+          !('live' in x) && !('checking' in x)
+          ? 'matching bulletin instead of live status' : 'unexpected bulletin identity or shape';
+      }
+      if (x.live === false && Object.keys(x).length === 1) return 'off response';
+      if (x.church !== slug || x.channelId !== channelId) return 'unexpected identity or shape';
+      if (x.checking === true && !('live' in x)) {
+        if (attempt) return 'still checking';
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        continue;
+      }
+      const age = Date.now() - x.checkedAt;
+      if (x.live === true && Number.isSafeInteger(x.checkedAt) && age >= -5000 && age < 45000 &&
+          typeof x.videoId === 'string' && /^[a-zA-Z0-9_-]{11}$/.test(x.videoId) &&
+          !('checking' in x)) return 'live response';
+      return 'unexpected response';
+    }
+  } catch { return 'unavailable'; }
+}
+module.exports = {checkLive};
+
+if (require.main === module) (async () => {
+  const {chromium} = require('playwright-core');
   const browser = await chromium.launch({channel:'chrome',chromiumSandbox:true});
   try {
     for (const width of [390, 834, 1440]) {
@@ -29,18 +64,8 @@ const root = 'https://ilhwan-moon.github.io/jungang-bulletin/';
           await page.locator('#setDialog[open]').waitFor({state:'hidden'});
           assert.equal(await page.evaluate(()=>window.BULLETIN_CONFIG.CHURCH.slug),church);
           if (width===390) {
-            const result=await page.evaluate(async slug=>{
-              const url=new URL(window.BULLETIN_CONFIG.API_URL);
-              url.searchParams.set('live',slug);
-              try {
-                const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
-                if(!r.ok) return 'http error';
-                const x=await r.json();
-                if(x.live===false) return 'off response';
-                if(x.live===true && x.church===slug && /^[a-zA-Z0-9_-]{11}$/.test(x.videoId)) return 'live response';
-                return 'no live contract';
-              } catch { return 'unavailable'; }
-            },church);
+            const channelId = church === 'sf' ? 'UC20Oc6YQ0tNgH0uxNyBi1vQ' : 'UC3g04WOzL8r_g45tASh3xFw';
+            const result = await page.evaluate(checkLive, {slug:church, channelId});
             console.log('::notice::'+church+' live endpoint: '+result);
           }
         }
