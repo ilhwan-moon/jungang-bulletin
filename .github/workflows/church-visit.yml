@@ -1,0 +1,45 @@
+name: 계정에서 다른 교회 주보 방문
+on:
+  push:
+    branches: ['codex/**', 'claude/**']
+    paths: ['account.js', 'app.js', 'churches.js', 'index.html', 'styles.css', 'tests/church-visit.cjs', 'tests/account-settings.cjs', '.github/workflows/church-visit.yml']
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: 로컬 인증 에뮬레이터와 Chrome
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.51.1 firebase-tools@13.35.1
+          echo '{"emulators":{"auth":{"host":"127.0.0.1","port":9099},"ui":{"enabled":false}}}' > firebase.json
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node_modules/.bin/firebase emulators:exec --project demo-bulletin --only auth "node tests/church-visit.cjs"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: church-visit
+          path: visit-*.png
+          retention-days: 3
+  settings:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: WebKit 태블릿 터치와 화면 회전
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.51.1
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node tests/account-settings.cjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: account-settings
+          path: settings-*.png
+          retention-days: 3
