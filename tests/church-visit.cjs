@@ -81,7 +81,7 @@ async function check(browser, width, home, lang, mismatch = false) {
     const uid = await page.evaluate(() => window.ChurchAccount.user().uid);
     async function verify(slug, source) {
       await page.waitForFunction(({ slug, source }) => window.ChurchAccount?.user() &&
-        window.BULLETIN_CONFIG.CHURCH.slug === slug && document.querySelector('#sermonTitle').textContent === 'Public ' + source, { slug, source });
+        window.BULLETIN_CONFIG?.CHURCH?.slug === slug && document.querySelector('#sermonTitle')?.textContent === 'Public ' + source, { slug, source });
       assert.ok(await page.evaluate(({ uid, home, lang }) => ChurchAccount.user().uid === uid &&
         localStorage.bb_church === home && localStorage.bb_lang === lang && !localStorage.unexpectedWrite, { uid, home, lang }));
       assert.equal(await page.locator('#visitBar').isVisible(), slug !== home);
@@ -142,6 +142,34 @@ async function check(browser, width, home, lang, mismatch = false) {
   } finally { await context.close(); }
 }
 
+// WebKit의 탭·스크롤 범위 검사에 더해, Chromium 터치 입력으로 창 안을 직접 쓸어 올린다.
+async function checkSwipe(browser) {
+  const page = await browser.newPage({ viewport: { width: 1024, height: 700 },
+    isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  try {
+    await page.route('**/*', route => route.request().url().startsWith(root) ? route.continue() : route.abort());
+    await page.addInitScript(() => { localStorage.bb_setup = '1'; });
+    await page.goto(root + '?church=lacc&lang=ko&size=3');
+    await page.locator('#setBtn').tap();
+    await page.locator('#setOtherSum').tap();
+    const box = page.locator('.sheet-box');
+    const rect = await box.boundingBox();
+    const top = await page.evaluate(() => window.scrollY);
+    const start = await box.evaluate(el => el.scrollTop);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, dy) => cdp.send('Input.dispatchTouchEvent', { type,
+      touchPoints: type === 'touchEnd' ? [] : [{ x: rect.x + 28, y: rect.y + rect.height - 50 - dy }] });
+    await touch('touchStart', 0);
+    for (let dy = 20; dy <= 240; dy += 20) await touch('touchMove', dy);
+    await touch('touchEnd');
+    await page.waitForFunction(start => document.querySelector('.sheet-box').scrollTop > start + 40, start, { timeout: 5000 });
+    assert.equal(await page.evaluate(() => window.scrollY), top);
+    await page.locator('#setClose').tap();
+    await page.locator('#setDialog').waitFor({ state: 'hidden' });
+    console.log('::notice::1024px touch swipe scrolled the sheet only, close OK');
+  } finally { await page.close(); }
+}
+
 // 저장된 언어가 없는 기기도 지원 언어가 다른 교회를 거쳐 원래 언어로 복귀한다.
 async function checkAutoLanguage(browser) {
   const page = await browser.newPage({ locale: 'es-MX', viewport: { width: 360, height: 740 }, serviceWorkers: 'block' });
@@ -165,8 +193,9 @@ async function checkAutoLanguage(browser) {
     await page.reload();
     await verifyVisit();
     await back.click();
-    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH.slug === 'lacc' &&
-      document.documentElement.lang === 'es' && document.querySelector('#visitBar').hidden);
+    // config.js, churches.js와 본문이 순서대로 준비되는 중에는 아직 복귀를 판정할 수 없다.
+    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH?.slug === 'lacc' &&
+      document.documentElement.lang === 'es' && document.querySelector('#visitBar')?.hidden);
     assert.equal(await page.locator('html').getAttribute('lang'), 'es');
     assert.equal(await page.evaluate(() => localStorage.bb_church), 'lacc');
   } finally { await page.close(); }
@@ -175,6 +204,7 @@ async function checkAutoLanguage(browser) {
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
   try {
+    await checkSwipe(browser);
     await checkAutoLanguage(browser);
     console.log('::notice::360px guest, automatic Spanish, unavailable feed, reload and return OK');
     for (const width of [390, 1440]) {

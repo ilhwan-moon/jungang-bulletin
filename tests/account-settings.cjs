@@ -114,7 +114,7 @@ async function check(browser) {
       document.documentElement.lang, document.documentElement.dataset.size, document.documentElement.dataset.theme]),
       ['test', 'lacc', 'en', '3', 'dark']);
     await tap('#visitBack');
-    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH.slug === 'lacc' && window.ChurchAccount?.user());
+    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH?.slug === 'lacc' && window.ChurchAccount?.user());
     await tap('#setBtn');
     await tap('.ca-out');
     await el('.ca-in').waitFor();
@@ -126,7 +126,7 @@ async function check(browser) {
     await tap('#setBtn');
     await tap('#setHChurch');
     await tap('[data-church-set="sf"]');
-    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH.slug === 'sf' && !BULLETIN_CONFIG.CHURCH.visiting);
+    await page.waitForFunction(() => window.BULLETIN_CONFIG?.CHURCH?.slug === 'sf' && !BULLETIN_CONFIG.CHURCH.visiting);
     assert.equal(await page.evaluate(() => localStorage.bb_church), 'sf');
     assert.deepEqual(errors, []);
     console.log('::notice::WebKit 320–1440, touch, rotate, scroll, close, guest, cancel, login, settings, visit, reload, return, logout, default OK');
