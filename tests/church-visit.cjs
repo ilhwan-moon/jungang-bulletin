@@ -44,7 +44,10 @@ async function check(browser, width, home, lang, mismatch = false) {
   const initial = mismatch ? other : home;
   await page.addInitScript(slug => {
     localStorage.bb_setup = '1';
-    if (!localStorage.bb_church) localStorage.bb_church = slug;
+    if (!sessionStorage.seeded) {
+      localStorage.bb_church = slug;
+      sessionStorage.seeded = '1';
+    }
   }, initial);
   await context.route('**/*', async route => {
     const url = route.request().url();
@@ -106,6 +109,8 @@ async function check(browser, width, home, lang, mismatch = false) {
         links.map(a => new URL(a.href).searchParams.get('church'))), active.map(c => c.slug));
       const link = page.locator('#setOthers a[href^="?church=' + other + '&"]');
       assert.equal(await link.getAttribute('href'), '?church=' + other + '&lang=' + lang);
+      assert.ok(await link.isVisible());
+      assert.ok(await page.locator('#setDialog').evaluate(el => el.scrollWidth <= el.clientWidth));
       if (lang === 'ko') await page.locator('#setDialog').screenshot({ path: 'visit-' + width + '-' + home + '.png', animations: 'disabled' });
       await link.click();
       await verify(other, 'second');
@@ -131,7 +136,7 @@ async function check(browser, width, home, lang, mismatch = false) {
     await page.locator('#visitBack').waitFor();
     assert.equal(await page.evaluate(() => ChurchAccount.user()), null);
     assert.deepEqual(errors, []);
-    console.log('::notice::', width, home, lang, mismatch ? 'account default restored' : 'menu', 'visit / refresh / return / guest OK');
+    return [width, home, lang, mismatch ? 'sync' : 'menu'].join('/');
   } catch (error) {
     const line = error.stack?.match(/church-visit\.cjs:(\d+)/)?.[1];
     console.error('::error::', width, home, lang, mismatch, error.name, 'test line', line, 'page errors', errors);
@@ -139,14 +144,41 @@ async function check(browser, width, home, lang, mismatch = false) {
   } finally { await context.close(); }
 }
 
+// 저장된 언어가 없는 기기도 지원 언어가 다른 교회를 거쳐 원래 언어로 복귀한다.
+async function checkAutoLanguage(browser) {
+  const page = await browser.newPage({ locale: 'es-MX', viewport: { width: 360, height: 740 }, serviceWorkers: 'block' });
+  try {
+    await page.route('**/*', route => route.request().url().startsWith(root) ? route.continue() : route.abort());
+    await page.addInitScript(() => { localStorage.bb_setup = '1'; });
+    await page.goto(root + '?church=lacc');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+    await page.locator('#setBtn').click();
+    await page.locator('#setOtherSum').click();
+    await page.locator('#setOthers a[href^="?church=sf&"]').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+    await page.reload();
+    await page.locator('#visitBack').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+    assert.equal(await page.evaluate(() => localStorage.bb_church), 'lacc');
+  } finally { await page.close(); }
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
   try {
+    await checkAutoLanguage(browser);
+    console.log('::notice::360px guest, automatic Spanish, unavailable feed, reload and return OK');
     for (const width of [390, 1440]) {
-      for (const lang of ['ko', 'en', 'es']) await check(browser, width, 'lacc', lang);
-      for (const lang of ['ko', 'en']) await check(browser, width, 'sf', lang);
-      await check(browser, width, 'sf', 'ko', true);
-      await check(browser, width, 'lacc', 'es', true);
+      const passed = [];
+      for (const lang of ['ko', 'en', 'es']) passed.push(await check(browser, width, 'lacc', lang));
+      for (const lang of ['ko', 'en']) passed.push(await check(browser, width, 'sf', lang));
+      passed.push(await check(browser, width, 'sf', 'ko', true));
+      passed.push(await check(browser, width, 'lacc', 'es', true));
+      console.log('::notice::login / visit / refresh / return / guest OK', passed.join(', '));
     }
   } finally { await browser.close(); }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => {
+  const line = error.stack?.match(/church-visit\.cjs:(\d+)/)?.[1];
+  console.error('::error::', error.name, 'test line', line);
+  process.exitCode = 1;
+});
