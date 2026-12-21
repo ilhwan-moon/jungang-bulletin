@@ -174,7 +174,7 @@
     var s = savedLang();
     if (s) { saveLang(s); return s; }
     // 기기 언어로 처음 방문해서 저장값이 없어도 미지원 언어를 복귀 링크에 이어 준다.
-    if (/^(ko|en|es)$/.test(p)) return p;
+    if (/^(ko|en|es)$/.test(p)) { saveLang(p); return p; }
     if (CFG.DEFAULT_LANG && CFG.DEFAULT_LANG !== 'auto') return CFG.DEFAULT_LANG;
     var n = (navigator.language || 'ko').slice(0, 2).toLowerCase();
     return LANGS.indexOf(n) !== -1 ? n : 'ko';
