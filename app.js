@@ -525,46 +525,69 @@
     var best = null, bestScore = 0;
     state.videos.forEach(function (vd) {
       var t = Date.parse(vd.published);
-      if (!(t >= start && t < end)) return;
+      if (typeof vd.title !== 'string' || typeof vd.id !== 'string' || !(t >= start && t < end)) return;
       var nt = norm(vd.title), score = 0;
       titles.forEach(function (x) { if (nt.indexOf(x) !== -1) score += 3; });
       if (last && last.length > 1 && nt.indexOf(last) !== -1) score += 2;
       if (/ - (p|pr|pastor|rev)\.? /.test(nt + ' ')) score += 1;
+      // 주보에 설교 제목이 없어도(샌프란시스코) 영상 제목의 주일 날짜나 「주일말씀」 표시로 찾는다
+      var md = /^\[[^\]]*?(\d{1,2})\/(\d{1,2})(?:\/\d{4})?\]|^\[sunday (?:service|sermon)\]\s*\((\d{1,2})\/(\d{1,2})\)/.exec(nt);
+      if (md) {
+        if (+(md[1] || md[3]) !== +b.date.slice(5, 7) || +(md[2] || md[4]) !== +b.date.slice(8)) return;   // 다른 날짜의 영상
+        score += 2;
+      } else if (/주일\s*말씀/.test(vd.title.normalize('NFC'))) score += 2;
+      if (score >= 2 && /[가-힣]/.test(vd.title.normalize('NFC')) === (state.lang === 'ko')) score += .5;   // 두 언어로 올라오면 보는 언어 쪽
       if (score >= 2 && score > bestScore) { best = vd; bestScore = score; }
     });
     return best;
   }
+  // 파일 관리용 표시([12/20/2026], (12/20), 밑줄)는 빼고 사람이 읽는 제목만
+  function videoTitle(s) {
+    return String(s || '').replace(/^\s*\[[^\]]*\]\s*/, '').replace(/^\(\d{1,2}\/\d{1,2}\)\s*/, '').replace(/_/g, ' · ').replace(/\s+/g, ' ').trim() || String(s || '');
+  }
   var disposeLive, liveKey;
+  /* 영상 칸은 하나만: 그 주 설교 영상을 크게, 아래에 제목과 채널 링크.
+     설교 영상이 아직 없으면 채널 링크만 보이고, 생방송이 확인되면 같은 자리에 방송 화면이 나온다. */
   function renderVideo(b) {
     var el = $('videoBlock');
     var vd = state.videoChannel === YT_CHANNEL ? findVideo(b) : null;
     // 최신 주보의 미리보기는 녹화본과 독립적이다. 데이터 갱신만으로 재생을 끊지 않는다.
-    var key = YT_CHANNEL && b && (state.weeks[0] === b.date || b.date === thisSundayISO())
-      ? b.date + ':' + state.lang : '';
+    var latest = !!(YT_CHANNEL && b && (state.weeks[0] === b.date || b.date === thisSundayISO()));
+    var key = latest || vd ? b.date + ':' + state.lang + ':' + latest : '';
     if (key !== liveKey) {
       if (disposeLive) disposeLive();
       disposeLive = null;
       liveKey = key;
       el.innerHTML = '';
       if (key) {
-        var url = esc(YT_CHANNEL + '/live');
-        var label = esc(t('ytChannel') + ' · ' + t('ytOpen'));
+        var live = esc(YT_CHANNEL + '/live');
         el.innerHTML = '<div class="yt-live"><div class="yt-screen">' +
-          '<a class="yt-cover" href="' + url + '" target="_blank" rel="noopener" aria-label="' + label + '">' +
-          '<img src="img/bg/dawn.svg" alt="" loading="lazy"><span>' + ICONS.play + esc(t('ytChannel')) + ' ↗</span></a>' +
+          '<a class="yt-cover" target="_blank" rel="noopener"><img alt="" decoding="async"><span class="yt-play">' + ICONS.play + '</span></a>' +
           '<div class="yt-slot" hidden></div></div>' +
           '<button type="button" hidden>' + esc(t('playLive')) + '</button>' +
-          '<a class="yt-external" href="' + url + '" target="_blank" rel="noopener" hidden>' + esc(t('watchLive')) + ' · YouTube ↗</a></div>';
-        if (window.mountLivePreview) disposeLive = window.mountLivePreview(el.firstChild, CFG, YT_CHANNEL, state.lang, t('playLive'));
+          '<a class="yt-external" href="' + live + '" target="_blank" rel="noopener" hidden>' + esc(t('watchLive')) + ' · YouTube ↗</a>' +
+          '<div class="yt-foot"><a class="yt-watch" target="_blank" rel="noopener"><b>' + esc(t('watchVideo')) + ' ↗</b><span class="yt-title"></span></a>' +
+          '<a class="yt-channel" href="' + esc(YT_CHANNEL) + '" target="_blank" rel="noopener">' + ICONS.play + '<span>' + esc(t('ytChannel')) + ' ↗</span></a></div></div>';
       }
     }
-    var card = el.querySelector('.yt-card');
-    if (card) card.remove();
-    if (vd) {
-      el.insertAdjacentHTML('beforeend', '<a class="yt-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vd.id) + '" target="_blank" rel="noopener">' +
-        '<span class="yt-thumb"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(vd.id) + '/mqdefault.jpg" alt="" loading="lazy"><span class="yt-play">' + ICONS.play + '</span></span>' +
-        '<span class="yt-text"><b>' + esc(t('watchVideo')) + '</b><span class="yt-title">' + esc(vd.title) + '</span><small>YouTube ↗</small></span></a>');
+    var box = el.firstChild;
+    if (!box) return;
+    var cover = box.querySelector('.yt-cover'), img = cover.querySelector('img'), watch = box.querySelector('.yt-watch');
+    box.classList.toggle('no-video', !vd);
+    var href = vd ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(vd.id) : YT_CHANNEL + '/live';
+    if (cover.getAttribute('href') !== href) {
+      cover.href = watch.href = href;
+      cover.setAttribute('aria-label', (vd ? t('watchVideo') + ': ' + videoTitle(vd.title) : t('watchLive')) + ' · ' + t('ytOpen'));
+      box.querySelector('.yt-title').textContent = vd ? videoTitle(vd.title) : '';
+      if (vd) {
+        var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(vd.id) + '/';
+        // 큰 그림이 없는 영상은 유튜브가 120px 빈 그림을 준다 → 늘 있는 작은 그림으로
+        img.onload = function () { if (img.naturalWidth <= 120 && img.src.indexOf('hq720') !== -1) img.src = thumb + 'hqdefault.jpg'; };
+        img.onerror = function () { if (img.src.indexOf('hq720') !== -1) img.src = thumb + 'hqdefault.jpg'; else img.removeAttribute('src'); };
+        img.src = thumb + 'hq720.jpg';
+      } else img.removeAttribute('src');
     }
+    if (latest && !disposeLive && window.mountLivePreview) disposeLive = window.mountLivePreview(box, CFG, YT_CHANNEL, state.lang, t('playLive'));
   }
 
   function renderStatic() {
@@ -733,7 +756,8 @@
 
 
     // 소식 / 일정 / 봉사 / 기도
-    list('news', 'announcements', 'sec-news', function (s) { var c = newsCat(s); return '<li class="nc-' + c + '"><span class="news-chip">' + esc(t('nc_' + c)) + '</span>' + linkify(esc(s)) + '</li>'; });
+    $('news').classList.toggle('titled', CFG.NEWS_TITLES === true);
+    list('news', 'announcements', 'sec-news', CFG.NEWS_TITLES === true ? titledNews : function (s) { var c = newsCat(s); return '<li class="nc-' + c + '"><span class="news-chip">' + esc(t('nc_' + c)) + '</span>' + linkify(esc(s)) + '</li>'; });
     // 주간·월간 계획(샌프란시스코)은 일정 칸 하나로 합친다: 같은 날 같은 행사는 한 번만, 시간 있는 상세 줄이 우선
     var planMerged = has(field('weekPlan').v) || has(field('monthPlan').v);
     var groups = scheduleGroups(b, planMerged ? mergePlans(field('schedule').v || [], field('monthPlan').v || [], field('weekPlan').v || []) : (field('schedule').v || []));
@@ -1179,6 +1203,17 @@
     var w = s.match(/^([^()]+?)\s*\(([^()]*,[^()]*)\)\s*$/);
     if (w) { var c = pickName(w[1], w[2]); if (c) return c.trim(); }
     return s.replace(/([^,()]+?)\s*\(([^()]*)\)/g, function (all, main, par) { var c = pickName(main.trim(), par.trim()); return c === null ? all : (/^\s/.test(main) ? ' ' : '') + c; });
+  }
+  /* 「제목 — 내용」 소식: 제목은 굵게 한 줄, 내용은 아래에. 언어별 문구나 「|」로 나눈 말은 한 줄씩 */
+  function titledNews(s) {
+    var m = /^(.{1,60}?) — ([\s\S]+)$/.exec(String(s).trim());
+    var body = m ? m[2] : String(s), rows = body.split(' · ');
+    var labelled = rows.map(function (r) { return /^([^:：]{1,30})[:：]\s*(.+)$/.exec(r); });
+    var html;
+    if (rows.length > 1 && labelled.every(Boolean)) {
+      html = '<dl>' + labelled.map(function (r) { return '<div><dt>' + esc(r[1].trim()) + '</dt><dd>' + linkify(esc(r[2])) + '</dd></div>'; }).join('') + '</dl>';
+    } else html = body.split(/\s*[|ㅣ]\s*/).filter(Boolean).map(function (r) { return '<p>' + linkify(esc(r)) + '</p>'; }).join('');
+    return '<li>' + (m ? '<h3>' + esc(m[1]) + '</h3>' : '') + html + '</li>';
   }
   /* ── 소식 분류 ── */
   var NEWS_CATS = [

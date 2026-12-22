@@ -71,7 +71,7 @@ async function check(browser, width, slug, lang) {
     assert.ok(await title.isVisible());
     assert.ok(await title.textContent() === original, 'official SF service title');
     assert.equal(await title.evaluate(el => el.childElementCount), 0);
-    assert.equal(await page.locator('#videoBlock .yt-card').count(), 0);
+    assert.equal(await page.locator('#videoBlock .yt-live').count(), 1);   // 영상 칸은 하나
     const card = page.locator('#sec-sermon');
     assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth));
     // 소식지의 다른 칸이나 인적 사항은 저장하지 않는다.

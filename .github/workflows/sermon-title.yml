@@ -2,7 +2,7 @@ name: 주일 말씀 제목 검증
 on:
   push:
     branches: ['codex/**', 'claude/**']
-    paths: ['app.js', 'live-preview.js', 'styles.css', 'tests/live-*', 'apps-script/Code.gs', 'tests/sermon-title.cjs', '.github/workflows/sermon-title.yml']
+    paths: ['app.js', 'live-preview.js', 'styles.css', 'tests/live-*', 'tests/video-news.test.js', 'churches.js', 'apps-script/Code.gs', 'tests/sermon-title.cjs', '.github/workflows/sermon-title.yml']
   workflow_dispatch:
 permissions:
   contents: read
