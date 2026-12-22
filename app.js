@@ -531,10 +531,11 @@
       if (last && last.length > 1 && nt.indexOf(last) !== -1) score += 2;
       if (/ - (p|pr|pastor|rev)\.? /.test(nt + ' ')) score += 1;
       // 주보에 설교 제목이 없어도(샌프란시스코) 영상 제목의 주일 날짜나 「주일말씀」 표시로 찾는다
-      var md = /^\[[^\]]*?(\d{1,2})\/(\d{1,2})(?:\/\d{4})?\]|^\[sunday (?:service|sermon)\]\s*\((\d{1,2})\/(\d{1,2})\)/.exec(nt);
+      var md = /^\[[^\]]*?(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\]|^\[sunday (?:service|sermon)\]\s*\((\d{1,2})\/(\d{1,2})\)/.exec(nt);
       if (md) {
         if (+(md[1] || md[3]) !== +b.date.slice(5, 7) || +(md[2] || md[4]) !== +b.date.slice(8)) return;   // 다른 날짜의 영상
-        score += 2;
+        // 주일에 열린 강연회·집회는 날짜만으로 고르지 않는다(설교 제목이 맞으면 위에서 이미 점수를 받는다)
+        if (!/강연회|집회|수련회|seminar|布道会|培灵会|retreat|retiro|fellowship|교제/.test(vd.title.normalize('NFC').toLowerCase())) score += 2;
       } else if (/주일\s*말씀/.test(vd.title.normalize('NFC'))) score += 2;
       if (score >= 2 && /[가-힣]/.test(vd.title.normalize('NFC')) === (state.lang === 'ko')) score += .5;   // 두 언어로 올라오면 보는 언어 쪽
       if (score >= 2 && score > bestScore) { best = vd; bestScore = score; }
@@ -1208,7 +1209,7 @@
   function titledNews(s) {
     var m = /^(.{1,60}?) — ([\s\S]+)$/.exec(String(s).trim());
     var body = m ? m[2] : String(s), rows = body.split(' · ');
-    var labelled = rows.map(function (r) { return /^([^:：]{1,30})[:：]\s*(.+)$/.exec(r); });
+    var labelled = rows.map(function (r) { return /^([^:：\d]{1,30})[:：](?!\/\/)\s*(.+)$/.exec(r); });
     var html;
     if (rows.length > 1 && labelled.every(Boolean)) {
       html = '<dl>' + labelled.map(function (r) { return '<div><dt>' + esc(r[1].trim()) + '</dt><dd>' + linkify(esc(r[2])) + '</dd></div>'; }).join('') + '</dl>';

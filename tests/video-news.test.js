@@ -34,6 +34,8 @@ test('a video dated another day, a special meeting, or a broken entry is not the
   const v = (title, published = at) => [{ id: 'x', title, published }];
   assert.equal(pick(v('[Sunday Service] (12/13) Old'), {}, 'en'), undefined);
   assert.equal(pick(v('[12/21/2026] 성경강연회 #1_P Joel Park'), { en: { preacher: 'Pastor Joel Park' } }, 'en'), undefined);
+  assert.equal(pick(v('[12/20/2026] 성경강연회 #7_P Sangwon Kim'), { ko: { sermonTitle: '큰 기쁨의 좋은 소식' } }, 'ko'), undefined);
+  assert.equal(pick(v('[12/20/26] 큰 기쁨의 좋은 소식_P Joel Park'), {}, 'ko'), 'x');
   assert.equal(pick(v('Winter retreat highlights'), {}, 'en'), undefined);
   assert.equal(pick(v('[Sunday Service] (12/20) Late', '2026-12-28T00:00:00Z'), {}, 'en'), undefined);
   assert.equal(pick(v(['[Sunday Service] (12/20) x']), {}, 'en'), undefined);
@@ -54,6 +56,8 @@ test('Corona announcements: every published item keeps all its words, with a hea
   for (const b of Object.values(data.bulletins)) for (const lang of ['ko', 'en', 'es', 'zh']) for (const s of (b[lang] || {}).announcements || [])
     assert.equal(letters(titledNews(s).replace(/<[^>]+>/g, '')), letters(s));
   assert.equal(titledNews('모임 — 토요일 10:30am · 점심'), '<li><h3>모임</h3><p>토요일 10:30am · 점심</p></li>');
+  assert.equal(titledNews('일정 — 10:30am 예배 · 12:00pm 점심'), '<li><h3>일정</h3><p>10:30am 예배 · 12:00pm 점심</p></li>');
+  assert.doesNotMatch(titledNews('링크 — https://a.com/x · https://b.com/y'), /<dt>/);
   assert.equal(titledNews('제목 없는 <소식>'), '<li><p>제목 없는 &lt;소식></p></li>');
   assert.match(titledNews('한마디 — 영어: Hi · 중국어: 你好'), /<dt>영어<\/dt><dd>Hi<\/dd>.*<dt>중국어<\/dt>/);
 });
