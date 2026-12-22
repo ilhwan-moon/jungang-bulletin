@@ -47,7 +47,23 @@ SECTIONS = [
     ('news', r'교회\s*소식|church news|教会消息|anuncios'),
     ('slogan', r'슬로건|slogan|标语|eslogan'),
 ]
-PRIVATE_RE = re.compile(r'\S+@\S+\.\S+|\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|(?:venmo|zelle)\b[^,;|]*|@corona-church', re.I)
+# 전각 글자·여러 줄표를 같은 길이의 보통 글자로 바꿔 놓고 찾는다(원문의 다른 글자는 그대로 둔다)
+PLAIN = {c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}
+PLAIN.update({ord(c): '-' for c in '‐‑‒–—―−·•・'})
+PRIVATE_RE = re.compile(
+    r'\S+@\S+\.\S+|(?<!\w)@[\w-]{2,}'
+    r'|\+?(?<!\d)(?:1[\s.-]{0,3})?\(?\d{3}\)?[\s.-]{0,3}\d{3,4}[\s.-]{0,3}\d{4}(?!\d)'
+    r'|(?:venmo|zelle|cash\s?app|paypal)\b[^,;|]*|(?:벤모|젤)[\s:]*(?=[@\d])[^,;|]*|pay\s+to\s*:[^,;|]*'
+    r'|(?:계좌|account|routing|账号|cuenta)\s*(?:번호|number|no\.?)?\s*[:#]?\s*\d[\d\s-]{5,}', re.I)
+# 헌금 안내 제목이 ◀ ▶ 없이 보통 글로 적혀 있어도 그 아래는 읽지 않는다
+OFFERING_LINE = re.compile(r'^\W*(?:헌금\s*안내|offering\s+guide|奉献指南|gu[ií]a\s+de\s+ofrendas?)\W*$', re.I)
+WARNINGS = []      # 올리기는 하되 사람이 봐야 하는 것(끝날 때 실패로 표시)
+
+
+def warn(*a):
+    WARNINGS.append(' '.join(map(str, a)))
+    print('확인 필요:', *a, file=sys.stderr)
+
 
 
 # ── Word 읽기 ──
@@ -123,9 +139,9 @@ def sections(root):
         if m:
             name = next((k for k, rx in SECTIONS if re.search(rx, m.group(1), re.I)), None)
             if not name:
-                print('모르는 칸 제목(건너뜀):', m.group(1), file=sys.stderr)
+                warn('모르는 칸 제목(건너뜀)', m.group(1))
             cur = res.setdefault(name, {'title': m.group(1), 'p': [], 'tbl': []}) if name else None
-        elif kind == 'box':
+        elif kind == 'box' or (kind == 'p' and OFFERING_LINE.match(val)):
             cur = None
         elif cur is not None:
             cur['p' if kind == 'p' else 'tbl'].append(val)
@@ -368,11 +384,25 @@ def scrub(v):
     """개인정보·계좌가 섞이면 지운다(마지막 안전장치)."""
     if isinstance(v, list):
         return [x for x in (scrub(i) for i in v) if x]
-    return re.sub(r'\(\s*[/,]?\s*\)', '', PRIVATE_RE.sub('', v)).strip()
+    for m in reversed(list(PRIVATE_RE.finditer(v.translate(PLAIN)))):
+        v = v[:m.start()] + v[m.end():]
+    return re.sub(r'\(\s*[/,]?\s*\)', '', v).strip()
+
+
+def wrong_week(root, sunday):
+    """표지의 DATE와 '이번 주' 암송 날짜가 둘 다 파일 이름의 주일과 다르면 지난 파일을 이름만 바꾼 것으로 본다."""
+    head = ' '.join(' '.join(v) for k, v in blocks(root) if k == 'box')
+    m = re.search(r'\b(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(20\d\d)\b', head)
+    if not m or (int(m.group(3)), int(m.group(1)), int(m.group(2))) == (sunday.year, sunday.month, sunday.day):
+        return False
+    return 'memoryVerseText' not in parse_memory(sections(root).get('memory', {'p': []}), 'ko', sunday)
 
 
 def parse_docx(data, lang, sunday):
-    sec = sections(ET.fromstring(zipfile.ZipFile(io.BytesIO(data)).read('word/document.xml')))
+    root = ET.fromstring(zipfile.ZipFile(io.BytesIO(data)).read('word/document.xml'))
+    if wrong_week(root, sunday):
+        raise ValueError('문서 안 날짜가 파일 이름의 주일과 다름')
+    sec = sections(root)
     o = {}
     if 'word' in sec:
         o.update(parse_word(sec['word'], lang))
@@ -422,7 +452,11 @@ def drive_files():
     out = []
     for is_dir, fid, name in listing(FOLDER):
         if is_dir and name.upper() in SUFFIX:
-            out += [(n, i) for d, i, n in listing(fid) if not d and FILE_RE.match(n)]
+            for d, i, n in listing(fid):
+                if not d and FILE_RE.match(n):
+                    out.append((n, i))
+                elif not d and re.search(r'\.docx?$', n, re.I) and not n.startswith('~'):
+                    warn('파일 이름이 달라 읽지 않음(예: 1227KR.docx)', n)
     return [(n, lambda i=i: get('https://drive.usercontent.google.com/download?id=' + i + '&export=download')) for n, i in out]
 
 
@@ -430,7 +464,15 @@ def local_files(folder):
     return [(n, lambda n=n: open(os.path.join(folder, n), 'rb').read()) for n in sorted(os.listdir(folder)) if FILE_RE.match(n)]
 
 
+def missing(store, today):
+    """이번 주일(지난 가장 가까운 주일)에 빠진 언어"""
+    sunday = today - timedelta(days=(today.weekday() + 1) % 7)
+    week = store['bulletins'].get(sunday.isoformat(), {})
+    return sunday, [l for l in ('ko', 'en', 'zh', 'es') if l not in week]
+
+
 def main(argv):
+    WARNINGS.clear()
     files = local_files(argv[argv.index('--local') + 1]) if '--local' in argv else drive_files()
     if not files:
         print('소식지 파일을 찾지 못함(폴더 공유나 이름 확인)', file=sys.stderr)
@@ -446,14 +488,14 @@ def main(argv):
         m = FILE_RE.match(name)
         lang = SUFFIX[m.group(3).upper()]
         d = near_date(int(m.group(1)), int(m.group(2)), today)
-        # 다른 용도의 파일이나 너무 먼 날짜는 올리지 않는다
-        if not d or d.weekday() != 6 or (d - today).days > 13:
-            print(name, '주일 날짜가 아니라 건너뜀')
+        # 다른 용도의 파일은 올리지 않는다. 다음 주일보다 먼 주보는 그 주가 되면 올린다(첫 화면이 앞서가지 않게)
+        if not d or d.weekday() != 6 or (d - today).days > 6:
+            print(name, '주일 날짜가 아니거나 아직 이른 주보라 건너뜀')
             continue
         try:
             data = parse_docx(read(), lang, d)
-        except (zipfile.BadZipFile, KeyError, ET.ParseError, OSError) as e:
-            print(name, '읽지 못함:', type(e).__name__, file=sys.stderr)
+        except Exception as e:      # 한 파일이 어떻게 깨져도 다른 언어는 계속 읽는다
+            print(name, '읽지 못함:', type(e).__name__, e, file=sys.stderr)
             fails += 1
             continue
         if not (data.get('sermonTitle') or data.get('memoryVerseText') or data.get('announcements')):
@@ -476,7 +518,10 @@ def main(argv):
         print('저장함')
     else:
         print('바뀐 내용 없음')
-    return 1 if fails else 0
+    sunday, gone = missing(store, today)
+    if gone:
+        warn(sunday.isoformat(), '주보에 없는 언어:', ', '.join(gone))
+    return 1 if fails or WARNINGS else 0
 
 
 if __name__ == '__main__':

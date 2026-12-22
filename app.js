@@ -287,6 +287,14 @@
     return la.getFullYear() + '-' + String(la.getMonth() + 1).padStart(2, '0') + '-' + String(la.getDate()).padStart(2, '0');
   }
 
+  // 가장 최근에 지난 주일(오늘이 주일이면 오늘), LA 날짜
+  function lastSundayISO() {
+    var p = upcomingSundayISO().split('-'), d = new Date(Date.UTC(+p[0], p[1] - 1, +p[2]));
+    var la = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+    if (la.getDay()) d.setUTCDate(d.getUTCDate() - 7);
+    return d.toISOString().slice(0, 10);
+  }
+
   /* ── 데이터 불러오기 ── */
   var SLOW_MS = 10000; // 이 시간 안에 답이 없으면 실패로 보고 저장본을 보여 줍니다. 늦게 온 답은 그대로 반영합니다.
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -401,7 +409,7 @@
     var v = state.view;
     if (!v) return { data: null, lang: state.lang, fallback: false };
     if (v[state.lang]) return { data: v[state.lang], lang: state.lang, fallback: false };
-    var order = state.lang === 'ko' ? ['ko', 'es', 'en'] : state.lang === 'es' ? ['es', 'en', 'ko'] : ['en', 'ko', 'es'];
+    var order = state.lang === 'ko' ? ['ko', 'es', 'en', 'zh'] : state.lang === 'es' ? ['es', 'en', 'ko', 'zh'] : ['en', 'ko', 'es', 'zh'];
     for (var i = 0; i < order.length; i++) if (v[order[i]]) return { data: v[order[i]], lang: order[i], fallback: true };
     return { data: null, lang: state.lang, fallback: false };
   }
@@ -630,6 +638,8 @@
       notes.push(failNote.join(' '));
     }
     if (!b && !state.checking && !state.failed) notes.push(t('noBulletin'));
+    // 지난 주일 것까지만 올라와 있으면(코로나) 이번 주 것이 아직 없다고 알린다
+    if (CFG.DATA_URL && b && idx === 0 && !state.checking && !state.failed && b.date < lastSundayISO()) notes.push(t('noBulletin'));
     if (ld.fallback) notes.push(fmt(t('fallback'), { lang: LANG_NAME[L], other: LANG_NAME[ld.lang] }));
     $('notice').hidden = !notes.length;
     $('notice').innerHTML = notes.map(esc).join('<br>');
