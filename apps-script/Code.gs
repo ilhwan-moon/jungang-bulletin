@@ -262,10 +262,19 @@ function slidesText_(id) {
  * 시트
  * ==================================================================== */
 
+// 시트를 못 열었다고 새로 만들면 안 된다: 빈 시트로 연결이 바뀌어 소식지가 모두 사라져 보인다(2026-12-21 LA).
+// 새 시트는 연결된 시트가 한 번도 없을 때만 만든다.
 function getSpreadsheet_() {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('sheetId');
-  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  if (id) {
+    let last;
+    for (let i = 0; i < 3; i++) {
+      if (i) Utilities.sleep(1000 * i);
+      try { return SpreadsheetApp.openById(id); } catch (e) { last = e; }
+    }
+    throw new Error('데이터 시트를 열지 못했습니다(' + id + '). 시트를 정말 새로 만들려면 스크립트 속성 sheetId를 지우고 setup을 실행하세요. ' + (last && last.message || ''));
+  }
   const ss = SpreadsheetApp.create(CONFIG.SHEET_TITLE);
   const guide = ss.getSheets()[0];
   guide.setName('사용법');
