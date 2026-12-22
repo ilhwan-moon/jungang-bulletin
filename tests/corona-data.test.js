@@ -13,7 +13,10 @@ d.weeks.forEach(w => {
   langs.forEach(l => { assert.ok(!b[l].offering && !b[l].raw && !b[l].phone, '공개하지 않는 칸'); });
 });
 // 전화·이메일·계좌는 공개 파일에 없어야 한다
-assert.ok(!/@\S+\.\S+|\d{3}[\s.-]\d{3}[\s.-]\d{4}|venmo|zelle/i.test(raw));
+const shown = [];
+(function walk(v) { if (typeof v === 'string') shown.push(v.normalize('NFKC').replace(/[‐‑‒–—―−·•・]/g, '-')); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })(d.bulletins);
+const bad = shown.filter(v => /@[\w-]{2,}|(?<!\d)\(?\d{3}\)?[\s.-]{0,3}\d{3,4}[\s.-]{0,3}\d{4}(?!\d)|venmo|zelle|cash\s?app|paypal|벤모|젤[\s:]*\d|pay\s+to\s*:/i.test(v));
+assert.strictEqual(bad.length, 0, '전화·이메일·계좌로 보이는 글 ' + bad.length + '곳');   // 공개 로그에 내용은 적지 않는다
 
 // 중국어 구절 링크: 매일 성경 앱의 같은 장·절
 const B = require('../bible.js');

@@ -1,10 +1,14 @@
 """scripts/corona_bulletin.py 시험. 이름·연락처·계좌는 모두 지어낸 예시다. 실행: python3 -m unittest tests/test_corona_bulletin.py"""
+import contextlib
 import io
+import json
 import os
 import sys
+import tempfile
 import unittest
 import zipfile
-from datetime import date
+from datetime import date, datetime, timezone
+from unittest import mock
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
@@ -29,7 +33,7 @@ def tbl(*rows):
 
 def docx(*parts):
     f = io.BytesIO()
-    with zipfile.ZipFile(f, 'w') as z:
+    with zipfile.ZipFile(f, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('word/document.xml', '<w:document %s><w:body>%s</w:body></w:document>' % (NS, ''.join(parts)))
     return f.getvalue()
 
@@ -74,6 +78,57 @@ class CoronaBulletin(unittest.TestCase):
         b = {'date': 'x', 'ko': {'memoryVerseText': 'a', 'memoryVerseRef': '로마서 5:5'}, 'en': {'memoryVerseText': 'c', 'memoryVerseRef': 'Romans 5:6'}, 'es': {'memoryVerseText': 'b'}}
         cb.fill_refs(b)
         self.assertNotIn('memoryVerseRef', b['es'])
+
+    def test_private_formats(self):
+        for bad in ('9515550100', '951 - 555 - 0100', '951–555–0100', '951·555·0100', '(951) 555-0100', '+1 951 555 0100', '010-1234-5678',
+                    '벤모 @Example-Church', '젤 9515550100', 'pay＠example.com', '９５１-555-0100', 'Pay to: Example Church', '계좌번호 1234-567-8901', 'Zelle: Example'):
+            self.assertEqual(cb.scrub('문의 ' + bad), '문의', bad)
+        for ok in ('韩/英赞美诗377，432', '롬 5:5-6, 14:1-3', '3/8~3/14 집회', '12월 26일 10:30am', '젤 앞자리', '2026-2027', '【罗马书 5：5-6】', '(이사야 40:31)'):
+            self.assertEqual(cb.scrub(ok), ok)
+
+    def test_offering_heading_without_marks(self):
+        o = cb.parse_docx(docx(box('◀ 교회소식 ▶'), p('오후교제'), p('점심 뒤에 있습니다.'), p('헌금안내'), p('Example Baptist Church'), p('비밀 문구')), 'ko', SUN)
+        self.assertEqual(o['announcements'], ['오후교제 — 점심 뒤에 있습니다.'])
+
+    def test_renamed_old_file(self):
+        old = [box('NO. 2026-51', 'DATE. 12. 20. 2026'), box('◀ 금주 말씀과 찬송 안내 ▶'), p('“예시” (눅 2:8-11)'), box('◀ 성구암송 ▶'), p('이번주(12/20) – 주제'), p('본문 (롬 5:5-6)')]
+        with self.assertRaises(ValueError):
+            cb.parse_docx(docx(*old), 'ko', date(2026, 12, 27))
+        old[4] = p('이번주(12/27) – 주제')      # 표지 날짜만 고치지 않은 새 주보는 받는다
+        self.assertIn('memoryVerseText', cb.parse_docx(docx(*old), 'ko', date(2026, 12, 27)))
+
+    def run_main(self, files, today):
+        """files: {이름: 내용}. (끝 코드, 저장된 주보)"""
+        with tempfile.TemporaryDirectory() as d:
+            for n, data in files.items():
+                with open(os.path.join(d, n), 'wb') as f:
+                    f.write(data)
+            out = os.path.join(d, 'out.json')
+            now = datetime(today.year, today.month, today.day, 20, tzinfo=timezone.utc)
+            with mock.patch.object(cb, 'OUT', out), mock.patch.object(cb, 'datetime') as dt, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                dt.now.return_value = now
+                code = cb.main(['--local', d])
+            with open(out, encoding='utf-8') as f:
+                return code, json.load(f)['bulletins']
+
+    def test_broken_file_does_not_stop_others(self):
+        good = docx(box('◀ 교회소식 ▶'), p('소식'), p('내용입니다.'))
+        broken = bytearray(good)
+        i = good.index(b'word/document.xml') + len('word/document.xml') + 5
+        broken[i:i + 20] = b'\xff' * 20
+        files = {'1220CH.docx': good, '1220EN.docx': bytes(broken), '1220KR.docx': good, '1220SP.docx': b'<html>'}
+        code, b = self.run_main(files, date(2026, 12, 20))
+        self.assertEqual((code, sorted(b['2026-12-20'])), (1, ['date', 'ko', 'zh']))
+
+    def test_missing_language_and_early_file(self):
+        good = docx(box('◀ 교회소식 ▶'), p('소식'), p('내용입니다.'))
+        full = {'1220%s.docx' % s: good for s in ('KR', 'EN', 'CH', 'SP')}
+        self.assertEqual(self.run_main(full, date(2026, 12, 21))[0], 0)
+        self.assertEqual(self.run_main({k: v for k, v in full.items() if 'CH' not in k}, date(2026, 12, 21))[0], 1)
+        code, b = self.run_main(dict(full, **{'0103KR.docx': good}), date(2026, 12, 21))
+        self.assertEqual((code, list(b)), (0, ['2026-12-20']))
+        unknown = docx(box('◀ 교회소식 ▶'), p('소식'), p('내용입니다.'), box('◀ 이달의 계획 ▶'))
+        self.assertEqual(self.run_main(dict(full, **{'1220KR.docx': unknown}), date(2026, 12, 21))[0], 1)
 
     def test_file_names(self):
         self.assertEqual([bool(cb.FILE_RE.match(n)) for n in ('1220KR.docx', '1220CH.docx', '1220SP.pdf', 'Notes.docx')], [True, True, False, False])

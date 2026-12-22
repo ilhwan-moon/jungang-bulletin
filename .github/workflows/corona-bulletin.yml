@@ -5,8 +5,12 @@ on:
     # 네 언어 파일이 토요일 낮부터 주일 아침 사이에 따로 올라온다(LA 시간). 붐비지 않는 분에 실행.
     - cron: "9,39 20-23 * * 6"
     - cron: "9,39 0-23 * * 0"
+    # 주일 예배 전 점검: 빠진 언어나 못 읽은 칸이 있으면 실패로 알린다
+    - cron: "24 16 * * 0"
+    # 월요일: 정정본 확인과 점검
+    - cron: "23 18 * * 1"
     # 그 외: 정정본 확인, 하루 한 번
-    - cron: "23 18 * * 1-5"
+    - cron: "23 18 * * 2-5"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +37,11 @@ jobs:
           python3 scripts/corona_bulletin.py
       - name: 바뀌었으면 올리기
         run: |
-          if [ -z "$(git status --porcelain data/corona/bulletins.json)" ]; then echo "no change"; exit 0; fi
+          if [ -z "$(git status --porcelain data/corona/bulletins.json)" ]; then
+            # 지난번에 main까지만 올라가고 공개 주소에 못 올렸으면 다시 올린다
+            git diff --quiet origin/gh-pages HEAD -- data/corona && { echo "no change"; exit 0; }
+            git push origin HEAD:gh-pages; exit
+          fi
           node tests/corona-data.test.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,7 +53,8 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep 10
           done
-          git push -f origin HEAD:gh-pages
+          git push origin HEAD:gh-pages
       - name: 읽기 실패 알림
-        if: steps.read.outcome == 'failure'
+        # 30분마다 같은 메일이 가지 않게 주일 예배 전·월요일·직접 실행 때만 실패로 표시한다
+        if: steps.read.outcome == 'failure' && (github.event_name != 'schedule' || github.event.schedule == '24 16 * * 0' || github.event.schedule == '23 18 * * 1')
         run: exit 1
