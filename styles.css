@@ -131,7 +131,7 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 /* ── 배치 ── */
 .quicknav { display: none !important; }
 .grid { display: grid; gap: 16px; margin-top: 16px; }
-.col-main, .col-side { display: grid; gap: 16px; align-content: start; }
+.col-main, .col-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 @media (min-width: 900px) { .grid { grid-template-columns: 1.2fr 1fr; gap: 20px; } }
 
 /* ── 카드 ── */
@@ -162,34 +162,32 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .scripture-text { margin: .9rem 0 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.85; color: rgba(255,255,255,.92); }
 .video:empty { display: none; }
 .video { margin-top: 1rem; }
-.yt-card { display: flex; gap: .8rem; align-items: center; padding: .5rem; border-radius: 16px; background: rgba(255,255,255,.95); color: #261D17; text-decoration: none; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
-.yt-thumb { position: relative; flex: none; width: 42%; max-width: 200px; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; background: #000; }
-.yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.yt-play { position: absolute; inset: 0; margin: auto; width: 46px; height: 32px; border-radius: 9px; background: #e62117; color: #fff; display: grid; place-items: center; }
-.yt-play svg { width: 22px; height: 22px; }
-.yt-text { display: grid; gap: .1rem; min-width: 0; }
-.yt-text b { font-size: 1rem; color: #B3261E; line-height: 1.3; font-weight: 700; }
-.yt-title { font-weight: 500; line-height: 1.35; font-size: .95rem; }
-.yt-text small { color: #6E665F; font-weight: 500; }
-.yt-live { text-align: center; }
+/* 설교 영상: 큰 화면 하나 + 아래 제목·채널 링크 */
+.yt-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #1d1a18; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
+.yt-cover, .yt-cover img, .yt-slot, .yt-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-cover img { object-fit: cover; }
+.yt-cover img:not([src]) { display: none; }
+.yt-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 45px; border-radius: 12px; background: rgba(230,33,23,.92); color: #fff; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.yt-play svg { width: 28px; height: 28px; }
+.yt-cover:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
+.yt-live.no-video:not(.on-air) .yt-screen, .yt-live.no-video .yt-watch { display: none; }
+.yt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .7rem; }
+.yt-foot a { color: #fff; text-decoration: none; }
+.yt-watch { flex: 1 1 14rem; min-width: 0; display: grid; gap: .1rem; }
+.yt-watch b { font-size: 1.05rem; line-height: 1.35; }
+.yt-title { font-size: .92rem; line-height: 1.4; color: rgba(255,255,255,.85); overflow-wrap: anywhere; }
+.yt-channel { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: rgba(255,255,255,.18); font-size: .92rem; font-weight: 700; }
+.yt-channel svg { flex: none; width: 1.5rem; height: 1.05rem; padding: .15rem; border-radius: 5px; background: #e62117; }
+.yt-live button, .yt-external { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .5rem; font-weight: 700; }
+.yt-live button { border: 0; border-radius: 999px; padding: .5rem 1rem; font: inherit; background: #fff; color: #261D17; cursor: pointer; }
+.yt-external { padding: 0 .5rem; color: #fff; }
 /* 16:9 플레이어의 최소 높이 200px를 위해 작은 화면에서 카드 여백까지 쓴다. */
 @media (max-width: 460px) {
   #sec-sermon:has(.yt-live) { margin-inline: clamp(-16px, 50vw - 194px, 0px); }
   .yt-live { margin-inline: -1.3rem; }
+  .yt-screen { border-radius: 0; }
+  .yt-foot, .yt-live button { margin-inline: 1.3rem; }
 }
-.yt-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #2B3A55; }
-.yt-cover, .yt-cover img, .yt-slot, .yt-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.yt-cover img { object-fit: cover; }
-.yt-cover span { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 2rem .7rem .85rem; color: #fff; font-weight: 700; background: linear-gradient(transparent, rgba(12,14,12,.9) 58%); }
-.yt-cover svg { flex: none; width: 2.4rem; height: 1.6rem; padding: .3rem; border-radius: 7px; background: #e62117; }
-.yt-cover:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
-.yt-live button, .yt-external { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .5rem; font-weight: 700; }
-.yt-live button { border: 0; border-radius: 999px; padding: .5rem 1rem; font: inherit; background: #fff; color: #261D17; cursor: pointer; }
-.yt-external { padding: 0 .5rem; color: #fff; }
-.yt-live + .yt-card { margin-top: .8rem; }
-@media (max-width: 400px) { .yt-card { flex-direction: column; align-items: stretch; } .yt-thumb { width: 100%; max-width: none; } }
-html[data-size="3"] .yt-card { flex-direction: column; align-items: stretch; }
-html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 
 .hero-acts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
 .hero-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; padding: 0 1.15rem; border-radius: 999px; background: #fff; color: #261D17; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
@@ -250,9 +248,9 @@ html[data-size="3"] .yt-thumb { width: 100%; max-width: none; }
 .read-hint b { color: var(--primary-deep); font-weight: 600; }
 .plan-note { display: block; margin-bottom: .5rem; padding: .55rem .8rem; border-radius: 12px; background: var(--primary-soft); color: var(--ink); font-size: .88rem; }
 .plan-note b { color: var(--primary-deep); }
-.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0 0 .9rem; }
-.day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--faint); font-size: .78rem; font-weight: 600; }
-.day i { font-style: normal; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; max-width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); font-size: .98rem; font-weight: 600; transition: background .15s; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 .9rem; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--faint); font-size: .78rem; font-weight: 600; }
+.day i { font-style: normal; display: grid; place-items: center; width: min(2.5rem, 100%); aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); font-size: .98rem; font-weight: 600; transition: background .15s; }
 .day.now span { color: var(--primary-deep); }
 .day.now i { box-shadow: inset 0 0 0 2px var(--primary); color: var(--primary-deep); background: var(--surface); }
 .day.full i { background: var(--sage-soft); color: var(--sage); }
@@ -311,15 +309,26 @@ details.fold[open] > summary::after { transform: rotate(180deg); }
 .news-list { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: .55rem; }
 .news-list li { counter-increment: n; position: relative; padding: .8rem .9rem .8rem 3.1rem; border-radius: 16px; background: var(--surface-2); color: var(--ink); font-size: 1.02rem; line-height: 1.6; }
 .news-list li::before { content: counter(n); position: absolute; left: .85rem; top: .85rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--primary-deep); display: grid; place-items: center; font-weight: 700; font-size: .82rem; }
+/* 제목이 있는 소식(코로나): 제목과 내용을 나눠 훑어보기 쉽게 */
+.news-list.titled { gap: 0; }
+.news-list.titled li { padding: 1rem 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+.news-list.titled li:first-child { padding-top: .2rem; border-top: 0; }
+.news-list.titled li:last-child { padding-bottom: 0; }
+.news-list.titled li::before { content: none; }
+.news-list.titled h3 { margin: 0 0 .3rem; font-size: 1.12rem; line-height: 1.4; font-weight: 700; color: var(--primary-deep); }
+.news-list.titled p { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+.news-list.titled dl { margin: 0; display: grid; gap: .5rem; }
+.news-list.titled dt { font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.news-list.titled dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 
 /* ── 일정: 2주 달력 + 날짜별 ── */
 .mini-cal { margin: 0 -1.15rem .2rem; padding: .2rem 1.15rem .8rem; border-bottom: 1px solid var(--line-2); }
 .mc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem; }
 .mc-head b { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
-.mc-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; text-align: center; }
+.mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; text-align: center; }
 .mc-w { font-size: .74rem; font-weight: 600; color: var(--faint); padding-bottom: .2rem; }
 .mc-w.sun, .mc-d.sun { color: var(--accent); }
-.mc-d { position: relative; display: grid; place-items: center; margin: 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 50%; font-size: .95rem; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mc-d { position: relative; display: grid; place-items: center; margin: 0 auto; width: min(2.2rem, 100%); aspect-ratio: 1; border-radius: 50%; font-size: .95rem; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .mc-d.past { color: var(--faint); }
 .mc-d i { position: absolute; bottom: 2px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--primary); }
 .mc-d.today { background: var(--ink); color: var(--bg); font-weight: 700; }

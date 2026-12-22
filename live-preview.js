@@ -42,9 +42,13 @@
     endpoint.searchParams.set('live', slug);
     let player, current, timer, poll, expiry, request, observer, ended;
     let disposed = false, visible = !window.IntersectionObserver;
+    const seen = { screen: visible, box: visible };
+    // 설교 영상이 없는 주에는 화면이 접혀 있어 칸 전체가 보이는지로 방송을 확인한다.
+    const folded = () => !!box.classList && box.classList.contains('no-video') && !box.classList.contains('on-air');
+    const air = on => { if (box.classList) box.classList.toggle('on-air', on); };
     function fits() {
-      const rect = screen.getBoundingClientRect();
-      return rect.width >= 200 && rect.height >= 200;
+      const rect = (folded() ? box : screen).getBoundingClientRect();
+      return rect.width >= 200 && (folded() ? rect.width * 9 / 16 : rect.height) >= 200;
     }
 
     function fallback() {
@@ -103,6 +107,7 @@
               if (state === YT.PlayerState.ENDED) {
                 ended = id;
                 fallback();
+                air(false);
               } else if (state === YT.PlayerState.BUFFERING) {
                 clearTimeout(timer);
                 timer = setTimeout(fail, 12000);
@@ -134,13 +139,23 @@
           || typeof data.videoId !== 'string' || !/^[\w-]{11}$/.test(data.videoId) || data.videoId === ended
           || !Number.isSafeInteger(data.checkedAt) || age < -5000 || age >= 45000) {
           fallback();
+          air(false);
         } else {
+          if (folded()) {
+            // 접힌 칸을 먼저 펴고, 방송 화면이 절반 넘게 보일 때만 재생을 시작한다.
+            air(true);
+            if (observer) visible = seen.screen;
+            if (!visible) return stop();
+          }
           if (!current || current.id !== data.videoId) mount(data.videoId);
           clearTimeout(expiry);
           expiry = setTimeout(fallback, 60000 - age);
         }
       } catch (_) {
-        if (request === controller) fallback();
+        if (request === controller) {
+          fallback();
+          air(false);
+        }
       } finally {
         clearTimeout(timeout);
         if (request === controller) {
@@ -161,11 +176,17 @@
     }
     if (window.IntersectionObserver) {
       observer = new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        visible = entry.isIntersecting && entry.intersectionRatio >= 0.51;
+        entries.forEach(entry => {
+          seen[entry.target === box ? 'box' : 'screen'] = entry.isIntersecting && entry.intersectionRatio >= 0.51;
+        });
+        const now = folded() ? seen.box : seen.screen;
+        // 재생 중에 칸 전체의 비율만 바뀐 알림으로는 다시 시작하지 않는다.
+        if (now === visible && entries.every(entry => entry.target === box)) return;
+        visible = now;
         refresh();
       }, { threshold: 0.51 });
       observer.observe(screen);
+      observer.observe(box);
     } else refresh();
     let sized = fits();
     function resize() {

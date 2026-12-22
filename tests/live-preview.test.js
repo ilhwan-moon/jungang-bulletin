@@ -6,10 +6,12 @@ const code = fs.readFileSync('live-preview.js', 'utf8');
 const live = { live: true, church: 'sf', channelId: 'UC20Oc6YQ0tNgH0uxNyBi1vQ', videoId: 'LiveTest_01' };
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function mount() {
+function mount(classes) {
   const image = {}, link = {}, play = {}, slot = { replaceChildren() {}, appendChild() {} };
   const screen = { getBoundingClientRect: () => ({ width: 360, height: 202.5 }) };
-  const box = { querySelector: s => ({ '.yt-screen': screen, '.yt-cover': image, '.yt-slot': slot, '.yt-external': link, button: play })[s] };
+  const names = new Set(classes);
+  const classList = { contains: c => names.has(c), toggle: (c, on) => on ? names.add(c) : names.delete(c) };
+  const box = { classList, getBoundingClientRect: () => ({ width: 360, height: 44 }), querySelector: s => ({ '.yt-screen': screen, '.yt-cover': image, '.yt-slot': slot, '.yt-external': link, button: play })[s] };
   const events = {}, timers = new Map(), calls = [], players = [];
   const frame = {};
   const ctx = {
@@ -43,7 +45,7 @@ function mount() {
     timers.delete(callback);
     callback();
   };
-  return { show, dispose, screen, calls, players, events, ctx, image, link, play, frame, timers, fire };
+  return { show, dispose, screen, box, names, calls, players, events, ctx, image, link, play, frame, timers, fire };
 }
 
 test('lazy, muted inline play, autoplay gesture, buffering timeout and cleanup', async () => {
@@ -138,4 +140,30 @@ test('less than half visible or below minimum size never loads the player', asyn
   await m.show(live);
   assert.equal(m.calls.length, 0);
   m.dispose();
+});
+
+test('without a sermon video the folded box checks for a broadcast, unfolds, and plays only once the screen is seen', async () => {
+  const m = mount(['no-video']);
+  const see = async (target, ratio) => {
+    m.events.intersect([{ target, isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+    await tick();
+  };
+  m.ctx.response = { live: false };
+  await see(m.box, 1);
+  assert.equal(m.calls.length, 1);
+  assert.ok(!m.names.has('on-air'));
+  m.ctx.response = { ...live, checkedAt: Date.now() };
+  m.fire(90000);
+  await tick();
+  assert.ok(m.names.has('on-air'));
+  assert.equal(m.players.length, 0);
+  await see(m.box, 0.3);
+  assert.equal(m.players.length, 0);
+  await see(m.screen, 0.8);
+  assert.equal(m.players.length, 1);
+  m.players[0].options.events.onReady();
+  m.players[0].options.events.onStateChange({ data: 0 });
+  assert.ok(!m.names.has('on-air'));
+  m.dispose();
+  assert.equal(m.timers.size, 0);
 });

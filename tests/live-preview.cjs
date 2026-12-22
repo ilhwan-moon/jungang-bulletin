@@ -61,6 +61,10 @@ async function check(browser, width, slug, lang) {
       scripts++;
       return route.fulfill({ contentType: 'application/javascript', body: player });
     }
+    if (u.host === 'i.ytimg.com') {
+      const big = u.pathname.includes('hq720');
+      return route.fulfill({ status: big ? 404 : 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="' + (big ? 120 : 480) + '" height="' + (big ? 90 : 360) + '"/>' });
+    }
     return u.hostname === '127.0.0.1' ? route.continue() : route.abort();
   });
   await page.goto('http://127.0.0.1:8765/?church=' + slug + '&lang=' + lang, { waitUntil: 'domcontentloaded' });
@@ -69,11 +73,14 @@ async function check(browser, width, slug, lang) {
   const frame = box.locator('iframe');
   const button = box.locator('button');
   await cover.scrollIntoViewIfNeeded();
-  await page.locator('.yt-card').waitFor();
-  await page.waitForFunction(() => document.querySelector('.yt-cover img')?.naturalWidth > 0);
+  await page.locator('.yt-watch').waitFor();
+  assert.equal(await page.locator('.yt-card').count(), 0);
+  await page.waitForFunction(() => document.querySelector('.yt-cover img')?.naturalWidth > 120);
+  assert.match(await cover.locator('img').getAttribute('src'), /hqdefault/);   // 큰 그림이 없으면 작은 그림
   async function fallback() {
     await cover.waitFor({ state: 'visible' });
-    assert.equal(await cover.getAttribute('href'), url + '/live');
+    assert.equal(await cover.getAttribute('href'), 'https://www.youtube.com/watch?v=Recording01');
+    assert.equal(await box.locator('.yt-channel').getAttribute('href'), url);
     assert.equal(await frame.count(), 0);
     assert.equal(await button.isVisible(), false);
     assert.equal(await box.locator('.yt-external').isVisible(), false);
@@ -132,6 +139,36 @@ async function check(browser, width, slug, lang) {
   return [slug, lang, width, dims].join(' ');
 }
 
+// 설교 영상이 아직 없는 주일: 그림 없이 채널 링크만, 방송이 켜지면 같은 자리에 재생 화면
+async function checkNoVideo(browser, width) {
+  const page = await browser.newPage({ viewport: { width, height: 880 }, isMobile: width < 500, hasTouch: width < 500, serviceWorkers: 'block' });
+  page.setDefaultTimeout(6500);
+  let status = { live: false };
+  await page.addInitScript(() => localStorage.setItem('bb_setup', '1'));
+  await page.route('**/*', route => {
+    const u = new URL(route.request().url());
+    if (u.host === 'script.google.com') return route.fulfill({ json: u.searchParams.has('live') ? { checkedAt: Date.now(), ...status }
+      : { weeks: ['2026-12-20'], bulletin: { date: '2026-12-20', ko: { sermonTitle: 'Sunday fixture' } } } });
+    if (u.pathname.endsWith('/videos.json')) return route.fulfill({ json: { channel: 'https://www.youtube.com/@jbchsf', videos: [] } });
+    if (u.href === 'https://www.youtube.com/iframe_api') return route.fulfill({ contentType: 'application/javascript', body: player });
+    return u.hostname === '127.0.0.1' ? route.continue() : route.abort();
+  });
+  await page.goto('http://127.0.0.1:8765/?church=sf&lang=ko', { waitUntil: 'domcontentloaded' });
+  const box = page.locator('.yt-live.no-video');
+  await box.locator('.yt-channel').waitFor();
+  assert.equal(await box.locator('.yt-screen').isVisible(), false);
+  assert.equal(await box.locator('.yt-watch').isVisible(), false);
+  assert.ok((await box.boundingBox()).height < 80);
+  status = { church: 'sf', live: true, videoId: 'LiveTest_01', channelId: channels.sf[1] };
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await box.locator('.yt-screen').waitFor();
+  await box.locator('.yt-screen').scrollIntoViewIfNeeded();
+  await box.locator('iframe').waitFor();
+  await page.evaluate(() => fixture.options.events.onStateChange({ data: 0 }));
+  await box.locator('.yt-screen').waitFor({ state: 'hidden' });
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
   try {
@@ -141,6 +178,7 @@ async function check(browser, width, slug, lang) {
         for (const lang of slug === 'sf' ? ['ko', 'en'] : ['ko', 'en', 'es'])
           screens.push(await check(browser, width, slug, lang));
     assert.equal(screens.length, 10);
+    for (const width of [390, 1440]) await checkNoVideo(browser, width);
     // GitHub limits annotations per step. Keep the entire measured matrix in a single notice.
     console.log('::notice::fixture: cover, channel mismatch, muted play, gesture, embed error, offline, ended, no replay OK | ' + screens.join(' | '));
   } finally { await browser.close(); }

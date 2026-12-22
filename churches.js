@@ -27,7 +27,7 @@
     // 코로나: 한·영·중(간체)·스 4개 언어. 교회가 링크로 공개한 드라이브 폴더의 Word 주보를 GitHub Actions(corona-bulletin.yml)가 읽어 DATA_URL 파일로 만든다.
     corona: { status: 'active', name: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' },
       APP_NAME: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' }, API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', MEMORY: false, PLAN: false, PARSER: 'generic',
-      LANGS: ['ko', 'en', 'zh', 'es'], REF_LINKS: true, SERVE_NAMES: false,
+      LANGS: ['ko', 'en', 'zh', 'es'], REF_LINKS: true, SERVE_NAMES: false, NEWS_TITLES: true,   // NEWS_TITLES: 소식이 「제목 — 내용」 꼴
       CHURCH_ID: 'corona', DRIVE_FOLDER_ID: '1gyAwWfJhyqiVD__JstFLS154bhNysDDC', ADMIN_EMAILS: [] },
   };
   var SLUG_RE = /^[a-z][a-z0-9-]{1,19}$/;
