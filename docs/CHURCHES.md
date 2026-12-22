@@ -40,3 +40,13 @@
 - 영·한 병기 PDF 1개에서 두 언어 칸을 같이 채운다(`parseSF`). 자동으로 찾는 것: 암송 3주(지난·이번·다음, 구절+본문), 기도부탁, 주간 상세 일정(→ 일정·주간 계획), 행사, 헌금(Zelle 주소). 봉사표와 월간 달력은 PDF 글자 순서가 섞여 자동으로 못 읽으므로 시트에서 사무실이 채운다. 원본 PDF 링크는 늘 표시된다.
 - 2026-12-17 배포 완료(일환님 계정, 프로젝트 이름 "제목 없는 프로젝트"→ 필요하면 바꿈). 데이터 시트 "샌프란시스코교회 교회소식 데이터"는 소식지 폴더 안. 웹 앱 주소를 `sf.API_URL`에 넣었다. 코드를 바꾸면 편집기에 다시 붙여 넣고 배포 관리에서 새 버전.
 - 시험: `tests/sf-parser.test.js` (실제 글자 순서, 이름·주소는 예시로 바꾼 `tests/fixtures/sf-bulletin-text.txt`).
+
+## 코로나(corona) — 2026-12-22
+- 열림(active): `/corona/`, `?church=corona`. 한국어·영어·중국어(간체, `zh`)·스페인어 4개 언어. 중국어는 `LANGS`에 `zh`가 있는 교회에서만 고를 수 있다.
+- 주보 출처: 교회가 링크로 공개한 드라이브 폴더의 `KR·EN·CN·SP` 하위 폴더, 파일 이름 `MMDD`+`KR·EN·CH·SP`+`.docx`(중국어는 폴더 CN, 파일 끝 CH). 드라이브에는 쓰지 않고 공유 설정도 바꾸지 않는다.
+- Apps Script 없이 `.github/workflows/corona-bulletin.yml`이 토·일 30분마다(평일 하루 한 번) `scripts/corona_bulletin.py`를 돌려 `data/corona/bulletins.json`(`DATA_URL`)을 만든다. 바로 반영하려면 Actions에서 수동 실행.
+- 원문에 있는 글만 옮긴다. 언어 하나가 아직 없으면 앱이 "다른 언어로 보여 드립니다"라고 알린다. 암송 장·절만 빠진 언어는 다른 언어들의 장·절이 서로 같을 때만 그 언어 책 이름으로 채운다(본문은 채우지 않음).
+- 공개하지 않는 것: 헌금 안내(Venmo·Zelle), 담임목사 전화·이메일. 다른 칸에 섞여 있어도 지운다(`tests/corona-data.test.js`가 한 번 더 막는다).
+- 봉사표에 개인 이름이 없어 이름 찾기·내 봉사는 끈다(`SERVE_NAMES: false`). 유튜브 실시간 여부 확인은 교회 서버(Apps Script)가 있어야 해서 채널 바로가기와 주일 영상만 보인다. 캘린더 연결은 보류.
+- 발표 화면(`present.html`)은 `church` 값으로 교회를 고른다. 값이 없는 예전 주소는 LA.
+- 시험: `python3 -m unittest tests/test_corona_bulletin.py`, `node tests/corona-data.test.js`.

@@ -1,0 +1,32 @@
+{
+  "id": "./?church=corona",
+  "name": "코로나교회 소식",
+  "short_name": "코로나교회",
+  "description": "코로나교회 소식",
+  "start_url": "./?church=corona&lang=ko&source=home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f5f4a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-corona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-corona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-corona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

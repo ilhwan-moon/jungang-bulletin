@@ -1,0 +1,32 @@
+{
+  "id": "./?church=corona",
+  "name": "Iglesia de Corona · Anuncios",
+  "short_name": "Iglesia Corona",
+  "description": "Iglesia de Corona · Anuncios",
+  "start_url": "./?church=corona&lang=es&source=home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f5f4a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-corona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-corona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-corona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

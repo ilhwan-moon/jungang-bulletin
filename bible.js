@@ -8,41 +8,41 @@
 (function (root) {
   'use strict';
 
-  // [영어(Bible Gateway 검색), 파일명, 한국어, 한국어 약어, 스페인어]
+  // [영어(Bible Gateway 검색), 파일명, 한국어, 한국어 약어, 스페인어, 중국어(간체)]
   var BOOKS = [
-    ['Genesis', 'Genesis', '창세기', '창', 'Génesis'], ['Exodus', 'Exodus', '출애굽기', '출', 'Éxodo'],
-    ['Leviticus', 'Leviticus', '레위기', '레', 'Levítico'], ['Numbers', 'Numbers', '민수기', '민', 'Números'],
-    ['Deuteronomy', 'Deuteronomy', '신명기', '신', 'Deuteronomio'], ['Joshua', 'Joshua', '여호수아', '수', 'Josué'],
-    ['Judges', 'Judges', '사사기', '삿', 'Jueces'], ['Ruth', 'Ruth', '룻기', '룻', 'Rut'],
-    ['1 Samuel', '1Samuel', '사무엘상', '삼상', '1 Samuel'], ['2 Samuel', '2Samuel', '사무엘하', '삼하', '2 Samuel'],
-    ['1 Kings', '1Kings', '열왕기상', '왕상', '1 Reyes'], ['2 Kings', '2Kings', '열왕기하', '왕하', '2 Reyes'],
-    ['1 Chronicles', '1Chronicles', '역대상', '대상', '1 Crónicas'], ['2 Chronicles', '2Chronicles', '역대하', '대하', '2 Crónicas'],
-    ['Ezra', 'Ezra', '에스라', '스', 'Esdras'], ['Nehemiah', 'Nehemiah', '느헤미야', '느', 'Nehemías'],
-    ['Esther', 'Esther', '에스더', '에', 'Ester'], ['Job', 'Job', '욥기', '욥', 'Job'],
-    ['Psalm', 'Psalms', '시편', '시', 'Salmos'], ['Proverbs', 'Proverbs', '잠언', '잠', 'Proverbios'],
-    ['Ecclesiastes', 'Ecclesiastes', '전도서', '전', 'Eclesiastés'], ['Song of Solomon', 'SongofSolomon', '아가', '아', 'Cantares'],
-    ['Isaiah', 'Isaiah', '이사야', '사', 'Isaías'], ['Jeremiah', 'Jeremiah', '예레미야', '렘', 'Jeremías'],
-    ['Lamentations', 'Lamentations', '예레미야애가', '애', 'Lamentaciones'], ['Ezekiel', 'Ezekiel', '에스겔', '겔', 'Ezequiel'],
-    ['Daniel', 'Daniel', '다니엘', '단', 'Daniel'], ['Hosea', 'Hosea', '호세아', '호', 'Oseas'],
-    ['Joel', 'Joel', '요엘', '욜', 'Joel'], ['Amos', 'Amos', '아모스', '암', 'Amós'],
-    ['Obadiah', 'Obadiah', '오바댜', '옵', 'Abdías'], ['Jonah', 'Jonah', '요나', '욘', 'Jonás'],
-    ['Micah', 'Micah', '미가', '미', 'Miqueas'], ['Nahum', 'Nahum', '나훔', '나', 'Nahúm'],
-    ['Habakkuk', 'Habakkuk', '하박국', '합', 'Habacuc'], ['Zephaniah', 'Zephaniah', '스바냐', '습', 'Sofonías'],
-    ['Haggai', 'Haggai', '학개', '학', 'Hageo'], ['Zechariah', 'Zechariah', '스가랴', '슥', 'Zacarías'],
-    ['Malachi', 'Malachi', '말라기', '말', 'Malaquías'], ['Matthew', 'Matthew', '마태복음', '마', 'Mateo'],
-    ['Mark', 'Mark', '마가복음', '막', 'Marcos'], ['Luke', 'Luke', '누가복음', '눅', 'Lucas'],
-    ['John', 'John', '요한복음', '요', 'Juan'], ['Acts', 'Acts', '사도행전', '행', 'Hechos'],
-    ['Romans', 'Romans', '로마서', '롬', 'Romanos'], ['1 Corinthians', '1Corinthians', '고린도전서', '고전', '1 Corintios'],
-    ['2 Corinthians', '2Corinthians', '고린도후서', '고후', '2 Corintios'], ['Galatians', 'Galatians', '갈라디아서', '갈', 'Gálatas'],
-    ['Ephesians', 'Ephesians', '에베소서', '엡', 'Efesios'], ['Philippians', 'Philippians', '빌립보서', '빌', 'Filipenses'],
-    ['Colossians', 'Colossians', '골로새서', '골', 'Colosenses'], ['1 Thessalonians', '1Thessalonians', '데살로니가전서', '살전', '1 Tesalonicenses'],
-    ['2 Thessalonians', '2Thessalonians', '데살로니가후서', '살후', '2 Tesalonicenses'], ['1 Timothy', '1Timothy', '디모데전서', '딤전', '1 Timoteo'],
-    ['2 Timothy', '2Timothy', '디모데후서', '딤후', '2 Timoteo'], ['Titus', 'Titus', '디도서', '딛', 'Tito'],
-    ['Philemon', 'Philemon', '빌레몬서', '몬', 'Filemón'], ['Hebrews', 'Hebrews', '히브리서', '히', 'Hebreos'],
-    ['James', 'James', '야고보서', '약', 'Santiago'], ['1 Peter', '1Peter', '베드로전서', '벧전', '1 Pedro'],
-    ['2 Peter', '2Peter', '베드로후서', '벧후', '2 Pedro'], ['1 John', '1John', '요한일서', '요일', '1 Juan'],
-    ['2 John', '2John', '요한이서', '요이', '2 Juan'], ['3 John', '3John', '요한삼서', '요삼', '3 Juan'],
-    ['Jude', 'Jude', '유다서', '유', 'Judas'], ['Revelation', 'Revelation', '요한계시록', '계', 'Apocalipsis'],
+    ['Genesis', 'Genesis', '창세기', '창', 'Génesis', '创世记'], ['Exodus', 'Exodus', '출애굽기', '출', 'Éxodo', '出埃及记'],
+    ['Leviticus', 'Leviticus', '레위기', '레', 'Levítico', '利未记'], ['Numbers', 'Numbers', '민수기', '민', 'Números', '民数记'],
+    ['Deuteronomy', 'Deuteronomy', '신명기', '신', 'Deuteronomio', '申命记'], ['Joshua', 'Joshua', '여호수아', '수', 'Josué', '约书亚记'],
+    ['Judges', 'Judges', '사사기', '삿', 'Jueces', '士师记'], ['Ruth', 'Ruth', '룻기', '룻', 'Rut', '路得记'],
+    ['1 Samuel', '1Samuel', '사무엘상', '삼상', '1 Samuel', '撒母耳记上'], ['2 Samuel', '2Samuel', '사무엘하', '삼하', '2 Samuel', '撒母耳记下'],
+    ['1 Kings', '1Kings', '열왕기상', '왕상', '1 Reyes', '列王纪上'], ['2 Kings', '2Kings', '열왕기하', '왕하', '2 Reyes', '列王纪下'],
+    ['1 Chronicles', '1Chronicles', '역대상', '대상', '1 Crónicas', '历代志上'], ['2 Chronicles', '2Chronicles', '역대하', '대하', '2 Crónicas', '历代志下'],
+    ['Ezra', 'Ezra', '에스라', '스', 'Esdras', '以斯拉记'], ['Nehemiah', 'Nehemiah', '느헤미야', '느', 'Nehemías', '尼希米记'],
+    ['Esther', 'Esther', '에스더', '에', 'Ester', '以斯帖记'], ['Job', 'Job', '욥기', '욥', 'Job', '约伯记'],
+    ['Psalm', 'Psalms', '시편', '시', 'Salmos', '诗篇'], ['Proverbs', 'Proverbs', '잠언', '잠', 'Proverbios', '箴言'],
+    ['Ecclesiastes', 'Ecclesiastes', '전도서', '전', 'Eclesiastés', '传道书'], ['Song of Solomon', 'SongofSolomon', '아가', '아', 'Cantares', '雅歌'],
+    ['Isaiah', 'Isaiah', '이사야', '사', 'Isaías', '以赛亚书'], ['Jeremiah', 'Jeremiah', '예레미야', '렘', 'Jeremías', '耶利米书'],
+    ['Lamentations', 'Lamentations', '예레미야애가', '애', 'Lamentaciones', '耶利米哀歌'], ['Ezekiel', 'Ezekiel', '에스겔', '겔', 'Ezequiel', '以西结书'],
+    ['Daniel', 'Daniel', '다니엘', '단', 'Daniel', '但以理书'], ['Hosea', 'Hosea', '호세아', '호', 'Oseas', '何西阿书'],
+    ['Joel', 'Joel', '요엘', '욜', 'Joel', '约珥书'], ['Amos', 'Amos', '아모스', '암', 'Amós', '阿摩司书'],
+    ['Obadiah', 'Obadiah', '오바댜', '옵', 'Abdías', '俄巴底亚书'], ['Jonah', 'Jonah', '요나', '욘', 'Jonás', '约拿书'],
+    ['Micah', 'Micah', '미가', '미', 'Miqueas', '弥迦书'], ['Nahum', 'Nahum', '나훔', '나', 'Nahúm', '那鸿书'],
+    ['Habakkuk', 'Habakkuk', '하박국', '합', 'Habacuc', '哈巴谷书'], ['Zephaniah', 'Zephaniah', '스바냐', '습', 'Sofonías', '西番雅书'],
+    ['Haggai', 'Haggai', '학개', '학', 'Hageo', '哈该书'], ['Zechariah', 'Zechariah', '스가랴', '슥', 'Zacarías', '撒迦利亚书'],
+    ['Malachi', 'Malachi', '말라기', '말', 'Malaquías', '玛拉基书'], ['Matthew', 'Matthew', '마태복음', '마', 'Mateo', '马太福音'],
+    ['Mark', 'Mark', '마가복음', '막', 'Marcos', '马可福音'], ['Luke', 'Luke', '누가복음', '눅', 'Lucas', '路加福音'],
+    ['John', 'John', '요한복음', '요', 'Juan', '约翰福音'], ['Acts', 'Acts', '사도행전', '행', 'Hechos', '使徒行传'],
+    ['Romans', 'Romans', '로마서', '롬', 'Romanos', '罗马书'], ['1 Corinthians', '1Corinthians', '고린도전서', '고전', '1 Corintios', '哥林多前书'],
+    ['2 Corinthians', '2Corinthians', '고린도후서', '고후', '2 Corintios', '哥林多后书'], ['Galatians', 'Galatians', '갈라디아서', '갈', 'Gálatas', '加拉太书'],
+    ['Ephesians', 'Ephesians', '에베소서', '엡', 'Efesios', '以弗所书'], ['Philippians', 'Philippians', '빌립보서', '빌', 'Filipenses', '腓立比书'],
+    ['Colossians', 'Colossians', '골로새서', '골', 'Colosenses', '歌罗西书'], ['1 Thessalonians', '1Thessalonians', '데살로니가전서', '살전', '1 Tesalonicenses', '帖撒罗尼迦前书'],
+    ['2 Thessalonians', '2Thessalonians', '데살로니가후서', '살후', '2 Tesalonicenses', '帖撒罗尼迦后书'], ['1 Timothy', '1Timothy', '디모데전서', '딤전', '1 Timoteo', '提摩太前书'],
+    ['2 Timothy', '2Timothy', '디모데후서', '딤후', '2 Timoteo', '提摩太后书'], ['Titus', 'Titus', '디도서', '딛', 'Tito', '提多书'],
+    ['Philemon', 'Philemon', '빌레몬서', '몬', 'Filemón', '腓利门书'], ['Hebrews', 'Hebrews', '히브리서', '히', 'Hebreos', '希伯来书'],
+    ['James', 'James', '야고보서', '약', 'Santiago', '雅各书'], ['1 Peter', '1Peter', '베드로전서', '벧전', '1 Pedro', '彼得前书'],
+    ['2 Peter', '2Peter', '베드로후서', '벧후', '2 Pedro', '彼得后书'], ['1 John', '1John', '요한일서', '요일', '1 Juan', '约翰一书'],
+    ['2 John', '2John', '요한이서', '요이', '2 Juan', '约翰二书'], ['3 John', '3John', '요한삼서', '요삼', '3 Juan', '约翰三书'],
+    ['Jude', 'Jude', '유다서', '유', 'Judas', '犹大书'], ['Revelation', 'Revelation', '요한계시록', '계', 'Apocalipsis', '启示录'],
   ];
 
   function key(s) {
@@ -51,7 +51,7 @@
   }
   var INDEX = {};
   BOOKS.forEach(function (b, i) {
-    [b[0], b[1], b[2], b[3], b[4]].forEach(function (n) { INDEX[key(n)] = i; });
+    [b[0], b[1], b[2], b[3], b[4], b[5]].forEach(function (n) { INDEX[key(n)] = i; });
   });
   // 자주 쓰는 다른 이름들
   [['psalms', 18], ['ps', 18], ['psa', 18], ['salmo', 18], ['songofsongs', 21], ['song', 21], ['cantardeloscantares', 21],
@@ -87,7 +87,7 @@
 
   function label(ref, lang) {
     var b = BOOKS[ref.book];
-    var name = lang === 'ko' ? b[2] : lang === 'es' ? b[4] : (b[0] === 'Psalm' ? 'Psalms' : b[0]);
+    var name = lang === 'ko' ? b[2] : lang === 'es' ? b[4] : lang === 'zh' ? b[5] : (b[0] === 'Psalm' ? 'Psalms' : b[0]);
     var r = ref.c1 + (ref.v1 ? ':' + ref.v1 : '') + (ref.v2 ? '-' + (ref.c2 !== ref.c1 ? ref.c2 + ':' : '') + ref.v2 : (ref.c2 !== ref.c1 ? '-' + ref.c2 : ''));
     return name + ' ' + r + (lang === 'ko' && !ref.v1 ? (b[0] === 'Psalm' ? '편' : '장') : '');
   }
