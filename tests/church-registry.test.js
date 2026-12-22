@@ -25,7 +25,7 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
   assert.strictEqual(c.ADDRESS + c.PHONE + c.WEBSITE, '', s);
   assert.notStrictEqual(c.CHURCH_NAME.ko, 'LA 중앙교회', s);
   assert.strictEqual(c.CHURCH.key, s + '_');
-  assert.strictEqual(c.PENDING, s !== 'sf', s);   // 샌프란시스코만 열림, 나머지는 준비 중
+  assert.strictEqual(c.PENDING, s === 'lv', s);   // 라스베가스만 준비 중
   assert.strictEqual(c.MEMORY, false, s);
 });
 // 샌프란시스코: 영·한 2개 언어, 소식지 드라이브 폴더 연결됨(일환님 제공 2026-12-16), 공용 Firebase는 churchId로 분리
@@ -36,6 +36,14 @@ assert.strictEqual(sf.DRIVE_FOLDER_ID, '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK');
 assert.deepStrictEqual(sf.ADMIN_EMAILS, []);
 assert.strictEqual(sf.PLAN, false);
 assert.strictEqual(R.build(base, 'lacc').LANGS, undefined);   // LA 설정은 그대로(3개 언어)
+// 코로나: 한·영·중·스 4개 언어, 저장소의 주보 파일만 읽는다(Apps Script 없음)
+const co = R.build(base, 'corona');
+assert.deepStrictEqual(co.LANGS, ['ko', 'en', 'zh', 'es']);
+assert.strictEqual(co.DATA_URL, 'data/corona/bulletins.json');
+assert.strictEqual(co.API_URL, '');
+assert.ok(['ko', 'en', 'zh', 'es'].every(l => co.APP_NAME[l] && co.CHURCH_NAME[l]));
+assert.strictEqual(sf.DATA_URL, undefined);
+assert.strictEqual(R.build(base, 'lacc').DATA_URL, undefined);
 // 교회 ID는 서로 달라야 한다(같은 Firebase 안에서 섞이지 않게)
 assert.strictEqual(new Set(['sf', 'lv', 'corona'].map(s => R.CHURCHES[s].CHURCH_ID || s)).size, 3);
 // 원본 base는 바뀌지 않는다

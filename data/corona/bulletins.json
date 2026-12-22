@@ -1,0 +1,276 @@
+{
+ "church": {
+  "ko": "코로나교회",
+  "en": "Corona Church",
+  "zh": "科罗娜教会",
+  "es": "Iglesia de Corona"
+ },
+ "weeks": [
+  "2026-12-20"
+ ],
+ "lastUpdated": "2026-12-22T06:35:23Z",
+ "bulletins": {
+  "2026-12-20": {
+   "date": "2026-12-20",
+   "zh": {
+    "scripture": "路加福音 2:8-11",
+    "sermonTitle": "大喜的信息",
+    "preacher": "朴哲吾牧师",
+    "hymns": [
+     "话语开始前赞美：韩/英赞美诗377，432",
+     "结束赞美: 普世欢腾歌（韩/英赞美诗：115；中文赞美诗：75）",
+     "赞美班：韩"
+    ],
+    "memoryVerseTheme": "关于盼望",
+    "memoryLastText": "你们心里不要忧愁，你们信 神，也当信我。在我父的家里有许多住处，若是没有，我就早已告诉你们了。我去原是为你们预备地方去。我若去为你们预备了地方，就必再来接你们到我那里去；我在哪里，叫你们也在那里。",
+    "memoryLastRef": "约翰福音 14:1-3",
+    "memoryVerseText": "盼望不至于羞耻。因为所赐给我们的圣灵将 神的爱浇灌在我们心里。因我们还软弱的时候，基督就按所定的日期为罪人死。",
+    "memoryVerseRef": "罗马书 5:5-6",
+    "memoryNextText": "我们知道一切受造之物一同叹息、劳苦，直到如今。不但如此，就是我们这有圣灵初结果子的，也是自己心里叹息，等候得着儿子的名分，乃是我们的身体得赎。",
+    "memoryNextRef": "罗马书 8:22-23",
+    "announcements": [
+     "下午交通 — 午饭后会有赞美之夜表演以及礼物交换，我们邀请大家一同参与。",
+     "本周聚会 — 12月 26日（周六），早上10点半，中文区区域聚会会在科罗纳教会举行，请准备一些食物供大家分享。",
+     "科罗纳教会圣经布道会 — 3/8~3/14 科罗纳教会布道会 /金圣烈牧师",
+     "每周一句 — Korean: 주 안에서 사랑합니다. (Ju an-e-seo sa-rang-hap-ni-da) · English: I love you in the Lord. · Spanish: Te amo en el Señor. · Chinese: 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "科罗娜教会口号 — “求你将这山给我”（约书亚记14:12）",
+     "圣徒信仰生活目标 — 按照每日读经表读圣经"
+    ],
+    "schedule": [
+     "12/20 | 朴哲吾牧师 韩/西",
+     "12/20 | 赞美之夜",
+     "12/21 | （拉斯维加斯）牧师夫妻培灵会（21-22）",
+     "12/23 | 周三话语（7pm）",
+     "12/26 | 青年聚会（6pm）",
+     "12/26 | 中文区聚会",
+     "12/27 | 朴哲吾牧师 韩/西",
+     "12/30 | 周三话语（7pm）",
+     "1/2 | 青年聚会（6pm）",
+     "1/3 | 朴哲吾牧师 韩/西",
+     "1/6 | 周三话语（7pm）",
+     "1/9 | 青年聚会（6pm）",
+     "1/10 | 朴哲吾牧师 韩/西",
+     "1/13 | 周三话语（7pm）",
+     "1/16 | 青年聚会（6pm）"
+    ],
+    "volunteers": [
+     "准备午餐 | 百乐餐",
+     "清洁（下午1：30），在清洁后进行交通 | 青年（厨房） / 韩（洗手间） / 拉丁美（大讲堂，大厅） / 中（餐厅，牧师办公室）"
+    ],
+    "fellowship": "每周日下午都有交通",
+    "volunteersNext": [
+     "准备午餐 | 中（第一组）"
+    ],
+    "volunteersMonthly": [
+     "1/3 准备午餐 | 韩",
+     "1/10 准备午餐 | 拉丁美（埃尔希诺湖）"
+    ],
+    "serviceTimes": [
+     "主日话语 : 周日上午11:00"
+    ],
+    "meetings": [
+     "主日话语 | 周日上午11:00",
+     "教会学校（中高等部） | 周日上午10:00",
+     "教会学校（小学） | 周日上午11:00",
+     "赞美班练习 | 周日上午10:00",
+     "周三话语 | 周三晚7:00",
+     "青年聚会 | 周六晚6:00"
+    ]
+   },
+   "en": {
+    "scripture": "Luke 2:8-11",
+    "sermonTitle": "Good News of Great Joy",
+    "preacher": "Pastor Joel Park",
+    "hymns": [
+     "Ending Hymn: Joy to the World (Kr/En 115, Sp 67, Cn 75)",
+     "Pre hymn: 377, 432",
+     "Choir: Korean"
+    ],
+    "memoryVerseTheme": "About Hope",
+    "memoryLastText": "Let not your heart be troubled; you believe in God, believe also in Me. In My Father’s house are many mansions; if it were not so, I would have told you. I go to prepare a place for you. And if I go and prepare a place for you, I will come again and receive you to Myself; that where I am, there you may be also.",
+    "memoryLastRef": "John 14:1-3",
+    "memoryVerseText": "Now hope does not disappoint, because the love of God has been poured out in our hearts by the Holy Spirit who was given to us. For when we were still without strength, in due time Christ died for the ungodly.",
+    "memoryVerseRef": "Romans 5:5-6",
+    "memoryNextText": "For we know that the whole creation groans and labors with birth pangs together until now. Not only that, but we also who have the firstfruits of the Spirit, even we ourselves groan within ourselves, eagerly waiting for the adoption, the redemption of our body.",
+    "memoryNextRef": "Romans 8:22-23",
+    "announcements": [
+     "Afternoon Fellowship — After lunch, we will have All Saints’ Day fellowship and a gift exchange. Please join us.",
+     "This Week’s Meetings — 12/26, this Saturday at 10:30 AM at Corona Church, there is a Chinese district meeting. Please prepare some food to share for lunch together.",
+     "Corona Church Bible Seminar — 3/8-14 Corona Bible Seminar (P. Sungyeol Kim)",
+     "Phrase of the Week — Korean: 주 안에서 사랑합니다. (Ju an-e-seo sa-rang-hap-ni-da) · English: I love you in the Lord. · Spanish: Te amo en el Señor. · Chinese: 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "Corona Church Slogan — “Give me this mountain” (Joshua 14:12)",
+     "All Saints’ Christian Life Goals — Follow and read daily bible reading chart every day"
+    ],
+    "schedule": [
+     "12/20 | P. Joel (KR/SP)",
+     "12/20 | All Saints’ Day",
+     "12/21 | [LV] Pastors Couple Retreat (21~22)",
+     "12/23 | Wed Sermon (19:00)",
+     "12/26 | YA (18:00)",
+     "12/26 | Chinese District",
+     "12/27 | P. Joel (KR/SP)",
+     "12/30 | Wed Sermon (19:00)",
+     "1/2 | YA (18:00)",
+     "1/3 | P. Joel (KR/SP)",
+     "1/6 | Wed Sermon (19:00)",
+     "1/9 | YA (18:00)",
+     "1/10 | P. Joel (KR/SP)",
+     "1/13 | Wed Sermon (19:00)",
+     "1/16 | YA (18:00)"
+    ],
+    "volunteers": [
+     "Meal | Potluck",
+     "Cleaning (1:30PM) | YA (Kitchen) / KR (Bathroom) / LT (Main hall, lobby) / CH (cafeteria, pastor’s office)"
+    ],
+    "fellowship": "There is afternoon fellowship after cleaning every week.",
+    "volunteersNext": [
+     "Meal | Chinese 1"
+    ],
+    "volunteersMonthly": [
+     "1/3 Meal | Korean",
+     "1/10 Meal | Lake Elsinore"
+    ],
+    "serviceTimes": [
+     "Sunday Sermon : Sun 11:00AM"
+    ],
+    "meetings": [
+     "Sunday Sermon | Sun 11:00AM",
+     "Church School (Youth Group) | Sun 10:00AM",
+     "Church School (Elementary) | Sun 11:00AM",
+     "Choir Practice | Sun 10:00AM",
+     "Wednesday Sermon | Wed 7:00PM",
+     "Young Adults Fellowship | Sat 6:00PM"
+    ]
+   },
+   "ko": {
+    "scripture": "누가복음 2:8-11",
+    "sermonTitle": "큰 기쁨의 좋은 소식",
+    "preacher": "박철오 목사",
+    "hymns": [
+     "마치는 찬송: 기쁘다 구주 오셨네(한/영115, 스 67, 중 75)",
+     "말씀 전 찬송: 377, 432",
+     "찬양대: 한국인"
+    ],
+    "memoryVerseTheme": "소망에 대하여",
+    "memoryLastText": "너희는 마음에 근심하지 말라 하나님을 믿으니 또 나를 믿으라 내 아버지 집에 거할 곳이 많도다 그렇지 않으면 너희에게 일렀으리라 내가 너희를 위하여 처소를 예비하러 가노니 가서 너희를 위하여 처소를 예비하면 내가 다시 와서 너희를 내게로 영접하여 나 있는 곳에 너희도 있게 하리라",
+    "memoryLastRef": "요한복음 14:1-3",
+    "memoryVerseText": "소망이 부끄럽게 아니함은 우리에게 주신 성령으로 말미암아 하나님의 사랑이 우리 마음에 부은바 됨이니 우리가 아직 연약할 때에 기약대로 그리스도께서 경건치 않은 자를 위하여 죽으셨도다",
+    "memoryVerseRef": "로마서 5:5-6",
+    "memoryNextText": "피조물이 다 이제까지 함께 탄식하며 함께 고통하는 것을 우리가 아나니 이뿐 아니라 또한 우리 곧 성령의 처음 익은 열매를 받은 우리까지도 속으로 탄식하여 양자 될것 곧 우리 몸의 구속을 기다리느니라",
+    "memoryNextRef": "로마서 8:22-23",
+    "announcements": [
+     "오후교제 — 점심식사가 끝나고 성도교제의 날과 선물교환이 진행됩니다. 많은 참여를 부탁드립니다.",
+     "이번주 모임 안내 — 12월 26일 이번주 토요일 10:30am에 코로나 교회에서 중국인 구역모임이 있습니다. 함께 먹을 점심으로 먹을 음식을 준비해주세요",
+     "코로나교회 집회 일정 — 3/8-14 코로나교회 대집회(김성열P)",
+     "금주의 한마디 — 한국어 (Korean): 주 안에서 사랑합니다. · 영어 (English): I love you in the Lord. · 스페인어 (Español): Te amo en el Señor. · 중국어 (中國語): 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "코로나교회 슬로건 — “이 산지를 내게 주소서” | “Give me this mountain” (수 14:12)",
+     "전 성도 신앙생활 목표 — 매일 성경읽기표 따라 읽기"
+    ],
+    "schedule": [
+     "12/20 | 박철오P(한/스)",
+     "12/20 | 성도교제의 날",
+     "12/21 | 전도인부부수련회 Las Vegas교회 21~22",
+     "12/23 | 수요말씀 (19:00)",
+     "12/26 | 청년회 (18:00)",
+     "12/26 | 중국인 구역모임",
+     "12/27 | 박철오P(한/스)",
+     "12/30 | 수요말씀 (19:00)",
+     "1/2 | 청년회 (18:00)",
+     "1/3 | 박철오P(한/스)",
+     "1/6 | 수요말씀 (19:00)",
+     "1/9 | 청년회 (18:00)",
+     "1/10 | 박철오P(한/스)",
+     "1/13 | 수요말씀 (19:00)",
+     "1/16 | 청년회 (18:00)"
+    ],
+    "volunteers": [
+     "식사당번 | Potluck",
+     "청소구역 (1:30pm) | 청년(주방) / 한인(화장실) / 대강당,로비(라티노) / 식당, 집무실(중국인)"
+    ],
+    "fellowship": "매주 청소후 2부 교제가 있습니다.",
+    "volunteersNext": [
+     "식사당번 | 중국인1"
+    ],
+    "volunteersMonthly": [
+     "1/3 식사당번 | 한국인",
+     "1/10 식사당번 | 레이크엘시노어"
+    ],
+    "serviceTimes": [
+     "주일 집회 : 주일 11:00AM"
+    ],
+    "meetings": [
+     "주일 집회 | 주일 11:00AM",
+     "교회학교 (중고등부) | 주일 10:00AM",
+     "교회학교 (유초등부) | 주일 11:00AM",
+     "찬양대 연습 | 주일 10:00AM",
+     "수요 집회 | 수요일 7:00PM",
+     "청년회 교제 | 토요일 6:00PM"
+    ]
+   },
+   "es": {
+    "scripture": "Lucas 2:8-11",
+    "sermonTitle": "Nuevas de Gran Gozo",
+    "preacher": "P. Joel Park",
+    "hymns": [
+     "Himnario para terminar: 67 – ¡Al mundo paz, nació Jesús!",
+     "Himnario antes de empezar: 226, 288",
+     "Coro: en coreano"
+    ],
+    "memoryVerseTheme": "La Esperanza",
+    "memoryLastText": "No se turbe vuestro corazón; creéis en Dios, creed también en mí. En la casa de mi Padre muchas moradas hay; si así no fuera, yo os lo hubiera dicho; voy, pues, a preparar lugar para vosotros. Y si me fuere y os preparare lugar, vendré otra vez, y os tomaré a mí mismo, para que donde yo estoy, vosotros también estéis.",
+    "memoryLastRef": "Juan 14:1-3",
+    "memoryVerseText": "y la esperanza no avergüenza; porque el amor de Dios ha sido derramado en nuestros corazones por el Espíritu Santo que nos fue dado. Porque Cristo, cuando aún éramos débiles, a su tiempo murió por los impíos.",
+    "memoryNextText": "Porque sabemos que toda la creación gime a una, y a una está con dolores de parto hasta ahora; y no solo ella, sino que también nosotros mismos, que tenemos las primicias del Espíritu, nosotros también gemimos dentro de nosotros mismos, esperando la adopción, la redención de nuestro cuerpo.",
+    "memoryNextRef": "Romanos 8:22-23",
+    "announcements": [
+     "Reunión de la Tarde — Después del almuerzo, se llevará a cabo el Día de Santos e intercambiaremos regalos. Esperamos contar con la valiosa presencia de todos ustedes.",
+     "Reuniones de esta semana — Este sábado 26 de diciembre a las 10:30am, tendremos la reunión de grupo chino en la Iglesia de Corona. Por favor, preparen comida para compartir juntos en el almuerzo.",
+     "Seminarios en Corona — 3/8-14 Gran Seminario (P. Seongryul Kim)",
+     "Vocabulario de esta semana — Coreano: 주 안에서 사랑합니다. (Ju aneseo sarang hamnida) · Inglés: I love you in the Lord · Español: Te amo en el Señor. · Chino: 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "Eslogan de la Iglesia de Corona — “Dame, pues, ahora este monte” ㅣ“Give me this mountain” (Josué 14:12)",
+     "Objetivo de la vida cristiana para todos santos — Leer cada día según la Tabla de Leer la Biblia."
+    ],
+    "schedule": [
+     "12/20 | P. Joel Park (ing./es)",
+     "12/21 | Retiro de parejas pastorales en Las Vegas 21~22",
+     "12/23 | Sermón (7pm)",
+     "12/26 | Jóvenes (6pm)",
+     "12/26 | R. Célula de Chinos",
+     "12/27 | P. Joel Park (co./es)",
+     "12/30 | Sermón (7pm)",
+     "1/2 | Jóvenes (6pm)",
+     "1/3 | P. Joel Park (co./es)",
+     "1/6 | Sermón (7pm)",
+     "1/9 | Jóvenes (6pm)",
+     "1/10 | P. Joel Park (ing./ch)",
+     "1/13 | Sermón (7pm)",
+     "1/16 | Jóvenes (6pm)"
+    ],
+    "volunteers": [
+     "Comida | Potluck",
+     "Limpieza (1:30pm) | Jóvenes (Cocina) / Coreanos (Baños) / Latinos (Sala principal, Lobby) / Chinos (Comedor, Oficina)"
+    ],
+    "fellowship": "Hay reunión después de la limpieza",
+    "volunteersNext": [
+     "Comida | Chinas 1"
+    ],
+    "volunteersMonthly": [
+     "1/3 Comida | Coreanas",
+     "1/10 Comida | Lake Elsinore"
+    ],
+    "serviceTimes": [
+     "Sermón Dominical : Dom 11:00AM"
+    ],
+    "meetings": [
+     "Sermón Dominical | Dom 11:00AM",
+     "Escuela Dominical (Adolescentes) | Dom 10:00AM",
+     "Escuela Dominical (Primaria) | Dom 11:00AM",
+     "Práctica de Coro | Dom 10:00AM",
+     "Sermón de Miércoles | Mie 7:00PM",
+     "Reunión de Jóvenes | Sáb 6:00PM"
+    ],
+    "memoryVerseRef": "Romanos 5:5-6"
+   }
+  }
+ }
+}

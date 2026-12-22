@@ -3,7 +3,7 @@
   var CFG = window.BULLETIN_CONFIG || {};
   if (CFG.PENDING || CFG.PICK) return;   // 준비 중인 교회: 안내 화면만 (churches.js가 그린다). 다른 교회 데이터를 읽지 않는다.
   var LANGS = (CFG.LANGS && CFG.LANGS.length ? CFG.LANGS : ['ko', 'en', 'es']).slice();   // 교회별 지원 언어(샌프란시스코: ko·en)
-  var LANG_NAME = { ko: '한국어', en: 'English', es: 'Español' };
+  var LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', zh: '中文' };
 
   var T = {
     ko: {
@@ -79,6 +79,16 @@
   Object.assign(T.en, { worship: 'Worship', inDays: 'In {n} days', pastDay: 'Past', readProg: 'Readings', readMark: 'Mark as read', readOpen: 'Read in Daily Bible', noReading: 'No reading for this day', events: '{n}', hymnNo: 'Hymn', more: '+{n}' });
   Object.assign(T.es, { worship: 'Culto', inDays: 'En {n} días', pastDay: 'Pasado', readProg: 'Lecturas', readMark: 'Marcar como leído', readOpen: 'Leer en Biblia Diaria', noReading: 'No hay lectura este día', events: '{n}', hymnNo: 'Himno', more: '+{n}' });
 
+  // 중국어(간체): 코로나교회처럼 LANGS에 zh가 있는 교회에서만 고를 수 있다
+  T.zh = {
+    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投影', presentTip: '大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
+    themeShort: { auto: '自动', light: '浅色', dark: '深色' }, themeN: { auto: '显示：自动', light: '显示：浅色', dark: '显示：深色' }, textSizeN: ['普通字体', '大字体', '特大字体'],
+    nav: { weekplan: '本周', monthplan: '本月', offering: '奉献', sermon: '话语', memory: '背诵', readings: '默想', news: '消息', schedule: '日程', serve: '服事', prayer: '祷告' },
+    iosSteps: ['点按 Safari 底部<b>地址栏左侧的图标</b> {menu}', '在菜单中点按<b>“共享”</b>', '向上滑动并点按<b>“添加到主屏幕”</b>', '点按右上角的<b>“添加”</b>即可完成！'],
+    andSteps: ['点按 Chrome 右上角的<b>⋮（三个点）</b>', '点按<b>“添加到主屏幕”</b>或<b>“安装应用”</b>', '点按<b>“安装”</b>（或“添加”）即可完成！'],
+    inappSteps: ['点按右上角（或底部）的<b>菜单</b>', '点按<b>“在浏览器中打开”</b>或<b>“在 Safari 中打开”</b>', '在打开的页面中再次点按此按钮'],
+  };
+
   var ICONS = {
     bible: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/><path d="M12 7v6M9.5 9.5h5"/></svg>',
     music: '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
@@ -113,6 +123,8 @@
   var SHARED_KEYS = /^bb_(lang|size|theme|hint|setup|updated|church)$/;
   var CKEY = (CFG.CHURCH && CFG.CHURCH.key) || '';
   var isSF = !!(CFG.CHURCH && CFG.CHURCH.slug === 'sf');
+  // 암송·본문 구절을 매일 성경 앱으로 잇는 교회(LA는 글자 그대로 둔다)
+  var refLinks = isSF || CFG.REF_LINKS === true;
   function store(k, v) { try { if (CKEY && !SHARED_KEYS.test(k)) k = CKEY + k; if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -145,6 +157,7 @@
 
   // 언어 기억: localStorage + 쿠키(1년) 두 곳에 저장. 하나가 지워져도 기억합니다.
   function displayLang(l) {
+    if (l === 'zh' && LANGS.indexOf('zh') === -1 && LANGS.indexOf('en') !== -1) return 'en';   // 중국어가 없는 교회를 둘러볼 때
     return LANGS.indexOf(l) !== -1 ? l : (CFG.DEFAULT_LANG && CFG.DEFAULT_LANG !== 'auto' ? CFG.DEFAULT_LANG : LANGS[0]);
   }
   function saveLang(l) {
@@ -154,8 +167,8 @@
   }
   function savedLang() {
     var s = store('bb_lang');
-    if (/^(ko|en|es)$/.test(s)) return s;
-    var m = (document.cookie || '').match(/(?:^|;\s*)bb_lang=(ko|en|es)/);
+    if (/^(ko|en|es|zh)$/.test(s)) return s;
+    var m = (document.cookie || '').match(/(?:^|;\s*)bb_lang=(ko|en|es|zh)/);
     return m ? m[1] : null;
   }
   // 우선순위: ① 언어 링크(/ko/ /en/ /es/ 또는 ?lang=) → ② 내가 전에 고른 언어 → ③ 설정 → ④ 휴대폰 언어
@@ -174,7 +187,7 @@
     var s = savedLang();
     if (s) { saveLang(s); return s; }
     // 기기 언어로 처음 방문해서 저장값이 없어도 미지원 언어를 복귀 링크에 이어 준다.
-    if (/^(ko|en|es)$/.test(p)) { saveLang(p); return p; }
+    if (/^(ko|en|es|zh)$/.test(p)) { saveLang(p); return p; }
     if (CFG.DEFAULT_LANG && CFG.DEFAULT_LANG !== 'auto') return CFG.DEFAULT_LANG;
     var n = (navigator.language || 'ko').slice(0, 2).toLowerCase();
     return LANGS.indexOf(n) !== -1 ? n : 'ko';
@@ -189,15 +202,15 @@
     if (!iso) return '';
     var p = iso.split('-').map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
-    var loc = { ko: 'ko-KR', en: 'en-US', es: 'es-US' }[lang];
-    var opts = lang === 'ko' ? { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }
+    var loc = { ko: 'ko-KR', en: 'en-US', es: 'es-US', zh: 'zh-CN' }[lang];
+    var opts = lang === 'ko' || lang === 'zh' ? { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }
       : { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
     var s = new Intl.DateTimeFormat(loc, opts).format(d);
     if (lang === 'es') s = s.charAt(0).toUpperCase() + s.slice(1);
     return fmt(T[lang].sundayFmt, { date: s });
   }
   function savedTime(ms, lang) {
-    return new Intl.DateTimeFormat({ ko: 'ko-KR', en: 'en-US', es: 'es-US' }[lang], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+    return new Intl.DateTimeFormat({ ko: 'ko-KR', en: 'en-US', es: 'es-US', zh: 'zh-CN' }[lang], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
   }
   /* ── 묵상 일정표 (data/reading-plan.json): 이번 주 소식지가 없을 때 사용 ── */
   function isoOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -242,7 +255,7 @@
     if (!state.mem || !window.MemoryData || !iso) return null;
     return MemoryData.parts(MemoryData.entryFor(state.mem, MemoryData.addWeeks(MemoryData.sundayISO(iso), add)), state.lang);
   }
-  var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'] };
+  var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'], zh: ['日', '一', '二', '三', '四', '五', '六'] };
   // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
   function planWeek(b) {
     if (!state.plan || !window.BibleReader || (!b && state.checking)) return null;
@@ -308,6 +321,14 @@
     if (CFG.API_URL) {
       req = fetch(CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 'hit=1&seen=' + encodeURIComponent(counted().join(',')) + '&t=' + Date.now(), { redirect: 'follow', cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    } else if (CFG.DATA_URL) {
+      // 저장소에 있는 주보 파일(GitHub Actions가 교회 드라이브에서 만들어 둠). 예시 화면이 아니다.
+      req = fetch(CFG.DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (all) {
+          var wk = week && all.bulletins[week] ? week : all.weeks[0];
+          return { church: all.church, weeks: all.weeks, lastUpdated: all.lastUpdated, bulletin: (wk && all.bulletins[wk]) || null };
+        });
     } else {
       state.demo = true;
       req = (state.sample ? Promise.resolve(state.sample) : fetch(CFG.SAMPLE_URL || 'sample-data.json').then(function (r) { return r.json(); }))
@@ -396,10 +417,10 @@
     }
     return { v: Array.isArray(val) ? [] : '', from: null };
   }
-  // 암송 구절 표기: 샌프란시스코는 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). 다른 교회는 글자 그대로.
+  // 암송 구절 표기: 샌프란시스코·코로나는 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). 다른 교회는 글자 그대로.
   function refLink(ref) {
     var txt = esc(nbh(ref));
-    if (!isSF || !window.BibleReader) return txt;
+    if (!refLinks || !window.BibleReader) return txt;
     var refs = window.BibleReader.parse(String(ref));
     return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
@@ -491,7 +512,7 @@
     var start = Date.parse(b.date + 'T00:00:00Z'), end = start + 3 * 86400000;  // 주일 ~ 화요일 사이에 올라온 영상
     var v = state.view || {};
     var titles = LANGS.map(function (l) { return v[l] && norm(v[l].sermonTitle); }).filter(function (x) { return x && x.length > 2; });
-    var preacher = norm((v.es || v.en || v.ko || {}).preacher || '').replace(/^p\.\s*/, '');
+    var preacher = norm((v.es || v.en || v.ko || v.zh || {}).preacher || '').replace(/^p\.\s*/, '');
     var last = preacher.split(' ').pop();
     var best = null, bestScore = 0;
     state.videos.forEach(function (vd) {
@@ -541,7 +562,7 @@
   function renderStatic() {
     var L = state.lang;
     applyTheme(themeMode());
-    document.documentElement.lang = L;
+    document.documentElement.lang = L === 'zh' ? 'zh-CN' : L;
     var church = CFG.CHURCH_NAME || (state.resp && state.resp.church) || {};
     var cname = church[L] || church.ko || '';
     document.title = cname;
@@ -549,9 +570,11 @@
     var dslug = (CFG.CHURCH && CFG.CHURCH.defaultSlug) || 'lacc';
     var cslug = dslug === 'lacc' ? '' : dslug;
     var an = (cslug && window.ChurchRegistry && window.ChurchRegistry.CHURCHES[cslug] && window.ChurchRegistry.CHURCHES[cslug].APP_NAME) || { ko: 'LA 중앙교회', en: 'LA Central Church' };
-    var appName = preferredLang === 'ko' ? an.ko : an.en;
+    // 홈 화면 이름·매니페스트가 준비된 언어만 쓰고, 없으면 영어
+    var instLang = (cslug ? an[preferredLang] : /^(ko|en|es)$/.test(preferredLang)) ? preferredLang : 'en';
+    var appName = an[instLang] || an.en;
     var mf = document.querySelector('link[rel="manifest"]');
-    var mfHref = cslug ? 'manifest.' + cslug + '.' + (preferredLang === 'ko' ? 'ko' : 'en') + '.webmanifest' : (preferredLang === 'ko' ? 'manifest.webmanifest' : 'manifest.' + preferredLang + '.webmanifest');
+    var mfHref = cslug ? 'manifest.' + cslug + '.' + instLang + '.webmanifest' : (instLang === 'ko' ? 'manifest.webmanifest' : 'manifest.' + instLang + '.webmanifest');
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);
     var suffix = cslug ? '-' + cslug : '';
     var ti = document.querySelector('link[rel="apple-touch-icon"]'); if (ti) ti.setAttribute('href', 'apple-touch-icon' + suffix + '.png');
@@ -716,7 +739,7 @@
       var dd = daysUntil(g.iso);
       var rel = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : dd > 1 ? fmt(t('inDays'), { n: dd }) : t('pastDay');
       var wd = (DAYS[state.lang] || DAYS.ko)[new Date(g.iso + 'T00:00').getDay()];
-      var mon = state.lang === 'ko' ? g.mo + '월' : new Date(g.iso + 'T00:00').toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'short' });
+      var mon = state.lang === 'ko' ? g.mo + '월' : state.lang === 'zh' ? g.mo + '月' : new Date(g.iso + 'T00:00').toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'short' });
       return '<li class="sched-day' + later + (dd === 0 ? ' today' : '') + (dd < 0 ? ' past' : '') + (new Date(g.iso + 'T00:00').getDay() === 0 ? ' sun' : '') + '" id="sd-' + g.iso + '">' +
         '<div class="sd-date"><small>' + esc(mon) + '</small><b>' + esc(String(Number(g.da))) + '</b><span>' + esc(wd) + '</span></div><div class="sd-body"><div class="sd-rel">' + esc(rel) + '</div>' +
         g.rows.map(function (r) {
@@ -758,7 +781,7 @@
     // 하단
     var r = state.resp || {};
     var upd = r.lastUpdated ? new Date(r.lastUpdated) : null;
-    $('updated').textContent = upd && !isNaN(upd) ? t('updated') + ': ' + upd.toLocaleString({ ko: 'ko-KR', en: 'en-US', es: 'es-US' }[L], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    $('updated').textContent = upd && !isNaN(upd) ? t('updated') + ': ' + upd.toLocaleString({ ko: 'ko-KR', en: 'en-US', es: 'es-US', zh: 'zh-CN' }[L], { dateStyle: 'medium', timeStyle: 'short' }) : '';
     var ldd = langData().data || {};
     var addr = CFG.ADDRESS || ldd.address, phone = CFG.PHONE || ldd.phone;
     $('churchInfo').innerHTML = [addr, phone ? '<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a>' : '', CFG.WEBSITE ? '<a href="' + esc(CFG.WEBSITE) + '" target="_blank" rel="noopener">' + esc(CFG.WEBSITE.replace(/^https?:\/\//, '')) + '</a>' : ''].filter(Boolean).join(' · ');
@@ -854,12 +877,12 @@
     var has = {}; dated.forEach(function (g) { has[g.iso] = (has[g.iso] || 0) + g.rows.length; });
     var todayISO = localISO(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })));
     var WD = DAYS[state.lang] || DAYS.ko;
-    var head = state.lang === 'ko' ? start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월' : start.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long', year: 'numeric' });
+    var head = state.lang === 'ko' ? start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월' : state.lang === 'zh' ? start.getFullYear() + '年' + (start.getMonth() + 1) + '月' : start.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long', year: 'numeric' });
     var cells = '', last = dated.reduce(function (m, g) { return g.iso > m ? g.iso : m; }, '');
     // 일정이 2주 뒤까지 있으면(월간 계획) 그 주까지 달력을 늘린다(최대 6주)
     var weeks = Math.min(6, Math.max(2, Math.floor((new Date(last + 'T00:00') - start) / 604800000) + 1));
     var endD = new Date(start); endD.setDate(start.getDate() + weeks * 7 - 1);
-    if (endD.getMonth() !== start.getMonth()) head += ' – ' + (state.lang === 'ko' ? (endD.getMonth() + 1) + '월' : endD.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long' }));
+    if (endD.getMonth() !== start.getMonth()) head += ' – ' + (state.lang === 'ko' ? (endD.getMonth() + 1) + '월' : state.lang === 'zh' ? (endD.getMonth() + 1) + '月' : endD.toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'long' }));
     for (var i = 0; i < weeks * 7; i++) {
       var d = new Date(start); d.setDate(start.getDate() + i);
       var iso = localISO(d);
@@ -986,10 +1009,12 @@
     $('practiceBtn').setAttribute('aria-pressed', String(state.practice));
     $('practiceHint').hidden = !state.practice;
     if (!state.practice) { el.textContent = text; return; }
-    var words = text.split(/(\s+)/);
+    // 중국어는 띄어쓰기가 없어 두 글자씩 나눠 가린다
+    var words = /[\u4e00-\u9fff]/.test(text) && !/[가-힣]/.test(text) ? text.match(/[\u4e00-\u9fff]{1,2}|\s+|[^\u4e00-\u9fff\s]+/g) : text.split(/(\s+)/);
     var n = 0;
     el.innerHTML = words.map(function (w) {
       if (/^\s+$/.test(w) || !w) return w;
+      if (/^[，。；：、！？“”‘’（）]+$/.test(w)) return esc(w);
       n++;
       var hide = n % 2 === 0 || n % 5 === 0;
       return '<span class="w' + (hide ? ' h' : '') + '"' + (hide ? ' role="button" tabindex="0"' : '') + '>' + esc(w) + '</span>';
@@ -1005,7 +1030,7 @@
   // 봉사 종류별 색·아이콘 (한국어·영어·스페인어 이름 모두 인식)
   var SERVE_CATS = [
     ['memory', '📖', /암송|memory verse|recitaci|versícul|versicul/i],
-    ['meal', '🍚', /식사|설거지|lunch|dishes|comida|trastes|meal|kitchen|cocina/i],
+    ['meal', '🍚', /식사|설거지|lunch|dishes|comida|trastes|meal|kitchen|cocina|午餐/i],
     ['child', '👶', /유아|영아|toddler|nursery|child|guarder|niños|ninos/i],
     ['safety', '🛡️', /안전|주차|security|parking|seguridad|estacionamiento/i],
     ['guide', '🙋', /안내|정문|본당|greet|usher|entrance|main hall|guía|guia|entrada|santuario|bienvenida/i],
@@ -1100,12 +1125,15 @@
       return '<li class="serve-row sc-' + cat[0] + '" data-s="' + esc(s.toLowerCase()) + '"><span class="sr-role hl">' + esc(p[0]) + '</span><span class="sr-names hl">' + esc(shown) + '</span>' + avatars(shown) + '</li>';
     }).join('');
     $('sec-serve').hidden = !order.length && !mon.length;
-    $('serveSearchWrap').hidden = order.length + mon.length < 5;
+    // 개인 이름 대신 구역 이름만 적는 교회는 이름 찾기·내 봉사를 쓰지 않는다
+    $('serveSearchWrap').hidden = CFG.SERVE_NAMES === false || order.length + mon.length < 5;
+    $('myServe').hidden = CFG.SERVE_NAMES === false;
     filterServe();
   }
 
   // 이름 머리글자 동그라미 (최대 4개 + 나머지 수). 괄호 안 영어 이름 등은 빼고 셉니다
   function avatars(names) {
+    if (CFG.SERVE_NAMES === false) return '';
     var list = String(names || '').replace(/\([^)]*\)/g, '').split(/\s*[,،、·]\s*/).map(function (x) { return x.replace(/^(?:[A-Z]\.\s*)/, '').trim(); }).filter(Boolean);
     if (!list.length) return '';
     var shown = list.slice(0, 4).map(function (n, i) { return '<i class="av av' + (i % 4) + '">' + esc(n.charAt(0).toUpperCase()) + '</i>'; }).join('');
@@ -1144,12 +1172,12 @@
   }
   /* ── 소식 분류 ── */
   var NEWS_CATS = [
-    ['offering', /헌금|offering|ofrenda|diezmo/i],
+    ['offering', /헌금|offering|ofrenda|diezmo|奉献/i],
     ['family', /장례|결혼|출산|별세|소천|축하|위로|funeral|wedding|birth|condolence|boda|funeral|nacimiento/i],
     ['welcome', /새가족|새 가족|환영|방문|welcome|bienvenid/i],
     ['prayer', /기도|prayer|oraci/i],
     ['serve', /봉사|자원|volunteer|servicio|voluntari/i],
-    ['event', /수련회|행사|세미나|모임|캠프|성경공부|retreat|event|seminar|camp|meeting|retiro|evento|campamento|reuni/i],
+    ['event', /수련회|행사|세미나|모임|캠프|성경공부|retreat|event|seminar|camp|meeting|retiro|evento|campamento|reuni|聚会|布道会|培灵会/i],
   ];
   function newsCat(s) { for (var i = 0; i < NEWS_CATS.length; i++) if (NEWS_CATS[i][1].test(s)) return NEWS_CATS[i][0]; return 'notice'; }
 
@@ -1199,7 +1227,8 @@
   }
 
   function shareUrl() {
-    return location.origin + location.pathname;
+    // 다른 교회는 전용 주소를 나눠야 받은 사람이 그 교회로 바로 들어온다
+    return location.origin + location.pathname + (CKEY ? CFG.CHURCH.slug + '/' : '');
   }
 
   /* ── 구글 계정 (account.js): 매일 성경 앱과 같은 계정. 로그인하면 언어·글씨 크기·화면 설정을 다른 기기와 함께 씀 ── */
@@ -1223,7 +1252,7 @@
           redraw = true;
         }
         if ([1, 2, 3].indexOf(Number(m.size)) >= 0 && Number(m.size) !== state.size) { state.size = Number(m.size); store('bb_size', String(state.size)); redraw = true; }
-        if (/^(ko|en|es)$/.test(m.lang) && m.lang !== preferredLang) {
+        if (/^(ko|en|es|zh)$/.test(m.lang) && m.lang !== preferredLang) {
           saveLang(m.lang);
           state.lang = displayLang(m.lang);
           window.ChurchAccount.repaint();
@@ -1236,7 +1265,7 @@
 
   /* ── 이벤트 ── */
   /* ── 언어 · 글씨 크기 · 화면 설정 (위쪽 버튼과 설정 창이 함께 씀) ── */
-  var FLAGS = {"ko": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><g transform=\"translate(15 10) rotate(33.7)\"><path d=\"M-5 0a5 5 0 0 1 10 0z\" fill=\"#cd2e3a\"/><path d=\"M-5 0a5 5 0 0 0 10 0z\" fill=\"#0047a0\"/><circle cx=\"-2.5\" r=\"2.5\" fill=\"#cd2e3a\"/><circle cx=\"2.5\" r=\"2.5\" fill=\"#0047a0\"/></g><g fill=\"#111\"><g transform=\"translate(6.3 4.3) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g><g transform=\"translate(23.7 15.7) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(23.7 4.3) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(6.3 15.7) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g></g></svg>", "en": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect width=\"13\" height=\"10.77\" fill=\"#3c3b6e\"/><circle cx=\"1.6\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/></svg>", "es": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#006847\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce1126\"/><circle cx=\"15\" cy=\"10\" r=\"2.7\" fill=\"#8c5a2b\"/><path d=\"M12.6 11.4q2.4 2.2 4.8 0\" fill=\"none\" stroke=\"#2e7d32\" stroke-width=\".7\"/></svg>"};
+  var FLAGS = {"ko": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><g transform=\"translate(15 10) rotate(33.7)\"><path d=\"M-5 0a5 5 0 0 1 10 0z\" fill=\"#cd2e3a\"/><path d=\"M-5 0a5 5 0 0 0 10 0z\" fill=\"#0047a0\"/><circle cx=\"-2.5\" r=\"2.5\" fill=\"#cd2e3a\"/><circle cx=\"2.5\" r=\"2.5\" fill=\"#0047a0\"/></g><g fill=\"#111\"><g transform=\"translate(6.3 4.3) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g><g transform=\"translate(23.7 15.7) rotate(-56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(23.7 4.3) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-1.6\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"1.0\" width=\"1.9\" height=\".8\"/></g><g transform=\"translate(6.3 15.7) rotate(56.3)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\".8\"/><rect x=\"-2.2\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\".3\" y=\"-0.3\" width=\"1.9\" height=\".8\"/><rect x=\"-2.2\" y=\"1.0\" width=\"4.4\" height=\".8\"/></g></g></svg>", "en": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect width=\"13\" height=\"10.77\" fill=\"#3c3b6e\"/><circle cx=\"1.6\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"1.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"3.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"5.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"2.8\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"5.2\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"7.6\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"10.0\" cy=\"7.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"1.6\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"4.0\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"6.4\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"8.8\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/><circle cx=\"11.2\" cy=\"9.4\" r=\".45\" fill=\"#fff\"/></svg>", "es": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#006847\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce1126\"/><circle cx=\"15\" cy=\"10\" r=\"2.7\" fill=\"#8c5a2b\"/><path d=\"M12.6 11.4q2.4 2.2 4.8 0\" fill=\"none\" stroke=\"#2e7d32\" stroke-width=\".7\"/></svg>", "zh": "<svg class=\"flag\" width=\"26\" height=\"17\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#de2910\"/><path d=\"M5 2l.9 2.76h2.9L6.45 6.47l.9 2.76L5 7.52 2.65 9.23l.9-2.76L1.2 4.76h2.9z\" fill=\"#ffde00\"/><g fill=\"#ffde00\"><circle cx=\"10.5\" cy=\"2.2\" r=\".8\"/><circle cx=\"12.5\" cy=\"4.3\" r=\".8\"/><circle cx=\"12.5\" cy=\"7\" r=\".8\"/><circle cx=\"10.5\" cy=\"9.1\" r=\".8\"/></g></svg>"};
   function setLang(l) {
     state.lang = l; saveLang(l); store('bb_setup', '1');
     syncAccount({ lang: l });
@@ -1288,7 +1317,7 @@
     $('setOtherSum').textContent = L.otherChurch;
     $('setOtherNote').textContent = L.otherNote;
     var pending = window.ChurchRegistry.list().filter(function (c) { return c.status === 'pending'; });
-    var soon = { ko: '준비 중', en: 'Coming soon', es: 'Próximamente' };
+    var soon = { ko: '준비 중', en: 'Coming soon', es: 'Próximamente', zh: '即将开放' };
     $('setOthers').innerHTML = list.filter(function (c) { return c.slug !== CFG.CHURCH.slug; }).map(function (c) {
       return '<a href="?church=' + esc(c.slug) + '&amp;lang=' + esc(preferredLang) + '">' + esc(churchName(c.slug)) + '</a>';
     }).join('') + pending.map(function (c) {
@@ -1372,7 +1401,7 @@
   $('nextWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i > 0) load(state.weeks[i - 1]); });
   // 대강당 스크린용 발표 화면 (새 창): 한국어 → 스페인어 → 영어
   $('presentBtn').addEventListener('click', function () {
-    var p = new URLSearchParams(); if (state.week) p.set('week', state.week); p.set('which', 'this'); p.set('lang', state.lang);
+    var p = new URLSearchParams(); if (state.week) p.set('week', state.week); p.set('which', 'this'); p.set('lang', state.lang); p.set('church', (CFG.CHURCH && CFG.CHURCH.slug) || 'lacc');
     var w = window.open('present.html?' + p.toString(), 'lacc-present');
     if (!w) location.href = 'present.html?' + p.toString();
   });

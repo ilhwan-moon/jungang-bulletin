@@ -10,7 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
   <script src="config.js"></script>
+  <script>
+    // 교회가 적히지 않은 예전 발표 주소는 LA로 연다(교회 선택 화면이 뜨지 않게)
+    if (!/[?&]church=/.test(location.search)) history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'church=lacc' + location.hash);
+  </script>
+  <script src="churches.js"></script>
   <script src="lacc-parser.js"></script>
+  <script src="sf-memory.js"></script>
   <script src="memory-data.js"></script>
   <style>
     :root { --bg1: #04213f; --bg2: #00427a; --ink: #ffffff; --ink2: #cfe4f6; --gold: #7fd3f7; --accent: #ffb703; }
@@ -33,6 +39,8 @@
     .theme { margin-left: .8vw; display: inline-block; padding: .2vh 1.1vw; border-radius: 99px; background: rgba(34,178,233,.18); color: var(--gold); font-weight: 700; font-size: .85em; vertical-align: .05em; }
     .verse { margin: 1.6vh 0 0; max-width: 92vw; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; line-height: 1.55; word-break: keep-all; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
     .ref { margin-top: 2.2vh; font-size: clamp(18px, 4.2vh, 56px); font-weight: 900; color: var(--gold); }
+    .slide:lang(zh) { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .slide:lang(zh) .verse { font-family: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif; word-break: normal; }
     .ref::before { content: "— "; }
     .empty { font-size: 4vh; color: var(--ink2); }
     /* 페이지 번호 · 안내 */
@@ -55,6 +63,7 @@
     <button type="button" data-jump="ko">🇰🇷 한국어</button>
     <button type="button" data-jump="es">🇲🇽 Español</button>
     <button type="button" data-jump="en">🇺🇸 English</button>
+    <button type="button" data-jump="zh" hidden>🇨🇳 中文</button>
     <span class="sep"></span>
     <button type="button" id="fsBtn"></button>
     <button type="button" id="closeBtn"></button>
@@ -69,7 +78,9 @@
   var params = new URLSearchParams(location.search);
   var week = params.get('week') || '';
   var which = ['last', 'this', 'next'].indexOf(params.get('which')) !== -1 ? params.get('which') : 'this';
-  var ORDER = ['ko', 'es', 'en'];   // 한국어 → 스페인어 → 영어
+  if (CFG.PENDING) return;
+  var isLA = !CFG.CHURCH || CFG.CHURCH.slug === 'lacc';
+  var ORDER = ['ko', 'es', 'en', 'zh'].filter(function (l) { return (CFG.LANGS || ['ko', 'es', 'en']).indexOf(l) !== -1; });   // 한국어 → 스페인어 → 영어 (→ 중국어)
   var UI = (params.get('lang') || 'ko');
   var FLAGS = {
     ko: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10) rotate(33.7)"><path d="M-5 0a5 5 0 0 1 10 0z" fill="#cd2e3a"/><path d="M-5 0a5 5 0 0 0 10 0z" fill="#0047a0"/><circle cx="-2.5" r="2.5" fill="#cd2e3a"/><circle cx="2.5" r="2.5" fill="#0047a0"/></g></svg>',
@@ -80,16 +91,20 @@
     ko: { name: 'LA 중앙교회', lang: '한국어', label: { last: '지난주 암송 말씀', this: '이번 주 암송 말씀', next: '다음 주 암송 말씀' } },
     es: { name: 'LA Central Church', lang: 'Español', label: { last: 'Versículo de la semana pasada', this: 'Versículo de esta semana', next: 'Versículo de la próxima semana' } },
     en: { name: 'LA Central Church', lang: 'English', label: { last: 'Last Week’s Memory Verse', this: 'This Week’s Memory Verse', next: 'Next Week’s Memory Verse' } },
+    zh: { name: '', lang: '中文', label: { last: '上周背诵经文', this: '本周背诵经文', next: '下周背诵经文' } },
   };
   var CTRL = {
     ko: { last: '지난주', this: '이번 주', next: '다음 주', fs: '⛶ 전체 화면', exitFs: '⛶ 전체 화면 끝', close: '✕ 닫기', hint: '↓ 다음 언어 · 키보드 ↓ / Space / 리모컨으로 넘기기', none: '이 주에는 암송 말씀이 없습니다.' },
     en: { last: 'Last week', this: 'This week', next: 'Next week', fs: '⛶ Full screen', exitFs: '⛶ Exit full screen', close: '✕ Close', hint: '↓ Next language · Arrow ↓ / Space / clicker', none: 'No memory verse for this week.' },
     es: { last: 'Semana pasada', this: 'Esta semana', next: 'Próxima semana', fs: '⛶ Pantalla completa', exitFs: '⛶ Salir', close: '✕ Cerrar', hint: '↓ Siguiente idioma · Flecha ↓ / Espacio / control', none: 'No hay versículo esta semana.' },
+    zh: { last: '上周', this: '本周', next: '下周', fs: '⛶ 全屏', exitFs: '⛶ 退出全屏', close: '✕ 关闭', hint: '↓ 下一种语言 · 键盘 ↓ / 空格 / 翻页笔', none: '本周没有背诵经文。' },
   }[UI] || null;
   var C = CTRL || { last: '지난주', this: '이번 주', next: '다음 주', fs: '⛶ 전체 화면', exitFs: '⛶ 전체 화면 끝', close: '✕ 닫기', hint: '↓', none: '' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var view = null;
+  if (!isLA) document.title = C.this + ' · ' + ((CFG.CHURCH_NAME || {})[UI] || (CFG.CHURCH_NAME || {}).ko || '');
+  document.querySelectorAll('#ctrl [data-jump]').forEach(function (b) { b.hidden = ORDER.indexOf(b.getAttribute('data-jump')) === -1; });
 
   function field(o, w) {
     if (!o) return { text: '', ref: '', theme: '' };
@@ -173,10 +188,24 @@
   setTimeout(function () { $('hint').style.opacity = 0; }, 6000);
   poke();
 
+  // LA가 아닌 교회: 받은 칸 그대로. 샌프란시스코는 소식지 화면과 같은 방법으로 원문에서 암송을 다시 읽는다.
+  function otherChurchView(b, manual) {
+    var v = {};
+    ORDER.forEach(function (l) {
+      if (!b || !b[l]) return;
+      v[l] = Object.assign({}, b[l]);
+      if (CFG.CHURCH.slug !== 'sf' || manual || !window.SfMemory || !b[l].raw) return;
+      var fix = window.SfMemory.parse(b[l].raw)[l] || {};
+      Object.keys(fix).forEach(function (k) { if (fix[k]) v[l][k] = fix[k]; });
+    });
+    return v;
+  }
+
   // 소식지 데이터 불러오기 (모바일 소식지와 같은 주소)
-  var url = CFG.API_URL ? CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now() : 'sample-data.json';
+  var url = CFG.API_URL ? CFG.API_URL + (CFG.API_URL.indexOf('?') === -1 ? '?' : '&') + (week ? 'week=' + encodeURIComponent(week) + '&' : '') + 't=' + Date.now() : (CFG.DATA_URL || CFG.SAMPLE_URL || 'sample-data.json') + '?t=' + Date.now();
   fetch(url, { redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (d) {
-    var b = d.bulletin || (d.bulletins && d.bulletins[week || d.weeks[0]]);
+    var b = d.bulletin || (d.bulletins && d.bulletins[week && d.bulletins[week] ? week : d.weeks[0]]);
+    if (!isLA) { view = otherChurchView(b, (d.apiVersion || 0) >= 2); return; }   // 다른 교회에는 LA 암송 데이터를 섞지 않는다
     view = window.LACCParser ? window.LACCParser.fromBulletin(b) : null;
     // 주보에 암송 구절이 없으면 성구암송 앱과 같은 데이터(memory/data.json)로 채움 (주보가 우선)
     return fetch('memory/data.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (md) {

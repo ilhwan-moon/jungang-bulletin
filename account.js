@@ -21,7 +21,8 @@
   var T = {
     ko: { login: '로그인', logout: '로그아웃', title: '구글 계정', same: '매일 성경 앱과 같은 계정이에요. 설정과 「외웠어요」가 다른 기기에도 저장돼요.', loading: '확인 중…', fail: '로그인하지 못했어요. 잠시 후 다시 해 주세요.', inapp: '카톡 등 앱 안에서는 구글 로그인이 안 돼요. 사파리나 크롬으로 열어 주세요.', offline: '인터넷이 연결되면 로그인할 수 있어요.' },
     en: { login: 'Sign in', logout: 'Sign out', title: 'Google account', same: 'Same account as the Daily Bible app. Your settings and “Memorized” marks are saved across devices.', loading: 'Checking…', fail: 'Could not sign in. Please try again later.', inapp: 'Google sign-in does not work inside apps like KakaoTalk. Please open this page in Safari or Chrome.', offline: 'You can sign in once you are online.' },
-    es: { login: 'Iniciar sesión', logout: 'Cerrar sesión', title: 'Cuenta de Google', same: 'Es la misma cuenta de la app Biblia Diaria. Sus ajustes y marcas de «Memorizado» se guardan en todos sus dispositivos.', loading: 'Comprobando…', fail: 'No se pudo iniciar sesión. Inténtelo más tarde.', inapp: 'El inicio con Google no funciona dentro de apps como KakaoTalk. Abra esta página en Safari o Chrome.', offline: 'Podrá iniciar sesión cuando tenga conexión.' }
+    es: { login: 'Iniciar sesión', logout: 'Cerrar sesión', title: 'Cuenta de Google', same: 'Es la misma cuenta de la app Biblia Diaria. Sus ajustes y marcas de «Memorizado» se guardan en todos sus dispositivos.', loading: 'Comprobando…', fail: 'No se pudo iniciar sesión. Inténtelo más tarde.', inapp: 'El inicio con Google no funciona dentro de apps como KakaoTalk. Abra esta página en Safari o Chrome.', offline: 'Podrá iniciar sesión cuando tenga conexión.' },
+    zh: { login: '登录', logout: '退出登录', title: 'Google 账号', same: '与每日圣经应用使用同一个账号。设置和“已背诵”标记会同步到其他设备。', loading: '正在确认…', fail: '无法登录，请稍后再试。', inapp: '在 KakaoTalk、微信等应用内无法使用 Google 登录，请用 Safari 或 Chrome 打开。', offline: '连接网络后即可登录。' }
   };
 
   var opts = null, api = null, loading = null, user = null, btn = null, menu = null;

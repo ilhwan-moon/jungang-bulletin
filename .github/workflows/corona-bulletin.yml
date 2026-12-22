@@ -1,0 +1,51 @@
+name: 코로나교회 소식지 읽기
+
+on:
+  schedule:
+    # 네 언어 파일이 토요일 낮부터 주일 아침 사이에 따로 올라온다(LA 시간). 붐비지 않는 분에 실행.
+    - cron: "9,39 20-23 * * 6"
+    - cron: "9,39 0-23 * * 0"
+    # 그 외: 정정본 확인, 하루 한 번
+    - cron: "23 18 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corona-bulletin
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 공개 드라이브 폴더에서 네 언어 주보 읽기
+        id: read
+        continue-on-error: true   # 한 언어 파일이 깨져도 읽은 언어는 올린다(아래에서 실패로 표시)
+        run: |
+          python3 -m unittest tests/test_corona_bulletin.py
+          python3 scripts/corona_bulletin.py
+      - name: 바뀌었으면 올리기
+        run: |
+          if [ -z "$(git status --porcelain data/corona/bulletins.json)" ]; then echo "no change"; exit 0; fi
+          node tests/corona-data.test.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/corona/bulletins.json
+          git commit -m "코로나교회 소식지 갱신"
+          # 유튜브 갱신이 그사이 main에 올렸으면 합친 뒤 올린다
+          for i in 1 2 3; do
+            git pull --no-rebase --no-edit origin main && git push origin HEAD:main && break
+            [ "$i" = 3 ] && exit 1
+            sleep 10
+          done
+          git push -f origin HEAD:gh-pages
+      - name: 읽기 실패 알림
+        if: steps.read.outcome == 'failure'
+        run: exit 1
