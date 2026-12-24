@@ -24,7 +24,8 @@
     html, body { margin: 0; height: 100%; background: var(--bg1); color: var(--ink); font-family: 'Noto Sans KR', system-ui, sans-serif; overflow: hidden; }
     #deck { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     #deck::-webkit-scrollbar { display: none; }
-    .slide { position: relative; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; padding: 3vh 4.5vw 6vh;
+    /* 위 여백 8% · 아래 여백 25%(앞사람 머리에 가려지는 아래쪽을 피함): 말씀 카드는 화면 위에서 8%~75% 사이에만 */
+    .slide { position: relative; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; padding: 8vh 9vw 25vh;
       background: radial-gradient(ellipse at 80% 10%, rgba(34,178,233,.14), transparent 55%), linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%); }
     .slide + .slide { border-top: 1px solid rgba(255,255,255,.06); }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
@@ -32,16 +33,18 @@
     .brand img { width: 5.2vh; height: 5.2vh; border-radius: 1vh; background: #fff; padding: .35vh; }
     .lang { display: inline-flex; align-items: center; gap: .9vw; padding: .8vh 1.6vw; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: clamp(14px, 2.6vh, 32px); font-weight: 900; }
     .lang svg { width: 4.4vh; height: 2.95vh; border-radius: .3vh; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
-    .body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; min-height: 0; }
-    .inner { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
-    .label { font-size: clamp(14px, 2.6vh, 34px); font-weight: 900; color: var(--gold); letter-spacing: .02em; }
+    .body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .card { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+      padding: 3vh 5vw; border-radius: 2.2vh; border: 1px solid rgba(255,255,255,.28);
+      background: linear-gradient(160deg, rgba(3,16,34,.72), rgba(0,40,80,.55)); box-shadow: 0 1vh 5vh rgba(0,0,0,.3); }
+    .label { font-size: clamp(13px, 2.2vh, 30px); font-weight: 900; color: var(--gold); letter-spacing: .02em; flex: none; }
     .slide[data-w="last"] .label, .slide[data-w="next"] .label { color: #bcd6dd; }
     .theme { margin-left: .8vw; display: inline-block; padding: .2vh 1.1vw; border-radius: 99px; background: rgba(34,178,233,.18); color: var(--gold); font-weight: 700; font-size: .85em; vertical-align: .05em; }
-    .verse { margin: 1.6vh 0 0; max-width: 92vw; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; line-height: 1.55; word-break: keep-all; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
-    .ref { margin-top: 2.2vh; font-size: clamp(18px, 4.2vh, 56px); font-weight: 900; color: var(--gold); }
+    /* 출처는 말씀 바로 위에 작게 */
+    .ref { margin-top: 1.4vh; flex: none; font-size: clamp(13px, 2.6vh, 36px); font-weight: 700; color: var(--gold); }
+    .verse { margin: 1.4vh 0 0; width: 100%; max-width: 100%; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; line-height: 1.75; word-break: keep-all; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
     .slide:lang(zh) { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
     .slide:lang(zh) .verse { font-family: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif; word-break: normal; }
-    .ref::before { content: "— "; }
     .empty { font-size: 4vh; color: var(--ink2); }
     /* 페이지 번호 · 안내 */
     #pager { position: fixed; right: 2.2vw; bottom: 2.4vh; font-size: clamp(12px, 2vh, 22px); color: rgba(255,255,255,.55); font-weight: 700; z-index: 5; }
@@ -53,7 +56,7 @@
     #ctrl button[aria-pressed="true"] { background: var(--gold); color: #2b1d00; border-color: var(--gold); }
     #ctrl .sep { width: 8px; }
     #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 3vh; color: var(--ink2); }
-    @media (max-width: 700px) { #ctrl { flex-wrap: wrap; max-width: 80vw; } #ctrl button { min-height: 38px; padding: 0 10px; font-size: 13px; } }
+    @media (max-width: 700px) { .slide { padding-left: 5vw; padding-right: 5vw; } .card { padding: 2vh 4vw; } #ctrl { flex-wrap: wrap; max-width: 80vw; } #ctrl button { min-height: 38px; padding: 0 10px; font-size: 13px; } }
   </style>
 </head>
 <body>
@@ -126,19 +129,28 @@
       var which = w;
       return '<section class="slide" lang="' + l + '" data-w="' + w + '">' +
 
-        '<div class="body"><div class="inner"><div class="label">' + esc(T[l].label[which]) + (f.theme ? ' <span class="theme">' + esc(f.theme) + '</span>' : '') + '</div>' +
-        '<p class="verse">' + esc(f.text) + '</p>' + (f.ref ? '<div class="ref">' + esc(f.ref) + '</div>' : '') + '</div></div></section>';
+        '<div class="body"><div class="card"><div class="label">' + esc(T[l].label[which]) + (f.theme ? ' <span class="theme">' + esc(f.theme) + '</span>' : '') + '</div>' +
+        (f.ref ? '<div class="ref">' + esc(f.ref) + '</div>' : '') +
+        '<p class="verse">' + esc(f.text) + '</p></div></div></section>';
   }
 
-  // 글씨를 화면에 꽉 차게 (넘치면 줄임)
+  // 글씨 크기: 짧은 구절은 크게(상한), 긴 구절은 카드 안에 들어가도록 줄임(하한). 한 구절은 항상 한 장.
+  // 상한·하한은 화면 높이 비율이라 1080p·4K 모두 같은 모양이고, 하한 아래로는 줄이지 않는다(그 경우 카드 안에서만 스크롤).
   function fitAll() {
     document.querySelectorAll('.slide').forEach(function (sl) {
-      var v = sl.querySelector('.verse'), body = sl.querySelector('.body'), inner = sl.querySelector('.inner');
-      if (!v || !inner) return;
-      var size = Math.min(window.innerHeight * 0.13, window.innerWidth * 0.08);
-      v.style.fontSize = size + 'px';
-      var room = body.clientHeight * 0.98, guard = 0;
-      while (inner.offsetHeight > room && size > 12 && guard++ < 80) { size *= 0.95; v.style.fontSize = size + 'px'; }
+      var v = sl.querySelector('.verse'), card = sl.querySelector('.card');
+      if (!v || !card) return;
+      var H = window.innerHeight, W = window.innerWidth;
+      var max = Math.max(20, Math.min(H * 0.075, W * 0.05, 200)), min = Math.max(16, Math.min(H * 0.03, W * 0.02));
+      if (min > max) min = max;
+      card.style.overflowY = 'hidden';
+      function fits(px) { v.style.fontSize = px + 'px'; return card.scrollHeight <= card.clientHeight + 1; }
+      var lo = min, hi = max;
+      if (fits(hi)) return;
+      if (!fits(lo)) { card.style.overflowY = 'auto'; return; }   // 하한에서도 넘치면 하한 유지
+      card.style.overflowY = 'hidden';
+      for (var i = 0; i < 14 && hi - lo > 0.5; i++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      v.style.fontSize = lo + 'px';
     });
   }
 

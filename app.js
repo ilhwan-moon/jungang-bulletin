@@ -10,7 +10,7 @@
       bulletin: '주일 모바일 소식지', textSize: '글씨 크기', settings: '계정·설정', welcome: '처음 오셨네요! 편한 언어와 글씨 크기를 골라 주세요.', langLbl: '언어', screenLbl: '화면', myChurch: '내 교회', myChurchNote: '이 기기와 로그인한 계정에 기억돼요. 바꾸려면 여기서만 바꿀 수 있어요.', otherChurch: '다른 교회 소식 보기', otherNote: '잠깐 둘러보는 거예요. 내 교회는 바뀌지 않아요.', backMine: '내 교회로 돌아가기', visitingTpl: '{c} 소식을 둘러보는 중이에요', mineSet: '내 교회를 바꿨어요', done: '완료', themeShort: { auto: '자동', light: '밝게', dark: '어둡게' }, sizeHint: '오른쪽 위 계정·설정에서 글씨를 키울 수 있어요.', ok: '알겠어요', themeN: { auto: '화면: 자동', light: '화면: 밝게', dark: '화면: 어둡게' }, textSizeN: ['보통 글씨', '큰 글씨', '아주 큰 글씨'],
       prev: '지난주', next: '다음주', latest: '최신 소식지', thisWeek: '이번 주일',
       sermon: '주일 말씀', scripture: '본문', preacher: '설교', hymns: '찬양', order: '예배 순서 전체 보기',
-      memory: '이번 주 암송 말씀', present: '발표', presentTip: '대강당 스크린용 발표 화면 (새 창)', practice: '암송 연습', practiceHint: '가려진 단어를 눌러서 확인해 보세요.',
+      memory: '이번 주 암송 말씀', present: '스크린에 띄우기', presentTip: '스크린에 띄우기 · 대강당 스크린용 발표 화면 (새 창)', practice: '암송 연습', practiceHint: '가려진 단어를 눌러서 확인해 보세요.',
       news: '교회 소식', schedule: '일정', serve: '봉사 안내', prayer: '기도 제목', original: '원본 소식지',
       openOriginal: '{lang} 원본 보기', rawText: '소식지 전체 글 보기', findName: '내 이름 찾기', findPh: '이름으로 찾기 (예: 김영희)',
       share: '공유하기', qr: 'QR 코드', qrTitle: '휴대폰 카메라로 찍으면 소식지가 열립니다', close: '닫기', toTop: '맨 위로',
@@ -30,7 +30,7 @@
       bulletin: 'Sunday Mobile Newsletter', textSize: 'Text size', settings: 'Account & settings', welcome: 'Welcome! Choose your language and text size.', langLbl: 'Language', screenLbl: 'Display', myChurch: 'My church', myChurchNote: 'Remembered on this device and your signed-in account. It changes only here.', otherChurch: 'View another church’s news', otherNote: 'Just a visit. Your church stays the same.', backMine: 'Back to my church', visitingTpl: 'Viewing news from {c}', mineSet: 'My church updated', done: 'Done', themeShort: { auto: 'Auto', light: 'Light', dark: 'Dark' }, sizeHint: 'Choose a larger text size in Account & settings.', ok: 'Got it', themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }, textSizeN: ['Normal text', 'Large text', 'Extra large'],
       prev: 'Prev', next: 'Next', latest: 'Latest newsletter', thisWeek: 'This Sunday',
       sermon: "Sunday Message", scripture: 'Scripture', preacher: 'Speaker', hymns: 'Hymns & Songs', order: 'Full order of worship',
-      memory: 'Memory Verse of the Week', present: 'Present', presentTip: 'Presentation for the sanctuary screen (new window)', practice: 'Practice', practiceHint: 'Tap a hidden word to reveal it.',
+      memory: 'Memory Verse of the Week', present: 'Show on screen', presentTip: 'Show on screen · presentation for the sanctuary screen (new window)', practice: 'Practice', practiceHint: 'Tap a hidden word to reveal it.',
       news: 'Announcements', schedule: 'Schedule', serve: 'Volunteers', prayer: 'Prayer Requests', original: 'Original Newsletter',
       openOriginal: 'Open {lang} original', rawText: 'Show full newsletter text', findName: 'Find my name', findPh: 'Search by name',
       share: 'Share', qr: 'QR code', qrTitle: 'Scan with your phone camera to open', close: 'Close', toTop: 'Top',
@@ -50,7 +50,7 @@
       bulletin: 'Boletín Dominical Móvil', textSize: 'Tamaño de letra', settings: 'Cuenta y ajustes', welcome: '¡Bienvenido! Elija su idioma y tamaño de letra.', langLbl: 'Idioma', screenLbl: 'Pantalla', myChurch: 'Mi iglesia', myChurchNote: 'Se recuerda en este dispositivo y en su cuenta. Solo se cambia aquí.', otherChurch: 'Ver noticias de otra iglesia', otherNote: 'Solo una visita. Su iglesia no cambia.', backMine: 'Volver a mi iglesia', visitingTpl: 'Viendo noticias de {c}', mineSet: 'Iglesia actualizada', done: 'Listo', themeShort: { auto: 'Auto', light: 'Claro', dark: 'Oscuro' }, sizeHint: 'Elija una letra más grande en Cuenta y ajustes.', ok: 'Entendido', themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' }, textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'],
       prev: 'Anterior', next: 'Siguiente', latest: 'Boletín más reciente', thisWeek: 'Este domingo',
       sermon: 'Mensaje Dominical', scripture: 'Texto', preacher: 'Predicador', hymns: 'Himnos y alabanzas', order: 'Orden del culto completo',
-      memory: 'Versículo para memorizar', present: 'Presentar', presentTip: 'Presentación para la pantalla del santuario (nueva ventana)', practice: 'Practicar', practiceHint: 'Toca una palabra oculta para verla.',
+      memory: 'Versículo para memorizar', present: 'Mostrar en pantalla', presentTip: 'Mostrar en pantalla · presentación para el santuario (nueva ventana)', practice: 'Practicar', practiceHint: 'Toca una palabra oculta para verla.',
       news: 'Anuncios', schedule: 'Calendario', serve: 'Voluntarios', prayer: 'Peticiones de oración', original: 'Boletín original',
       openOriginal: 'Ver original en {lang}', rawText: 'Ver todo el texto del boletín', findName: 'Buscar mi nombre', findPh: 'Buscar por nombre',
       share: 'Compartir', qr: 'Código QR', qrTitle: 'Escanea con la cámara del teléfono', close: 'Cerrar', toTop: 'Arriba',
@@ -81,7 +81,7 @@
 
   // 중국어(간체): 코로나교회처럼 LANGS에 zh가 있는 교회에서만 고를 수 있다
   T.zh = {
-    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投影', presentTip: '大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
+    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投到屏幕', presentTip: '投到屏幕 · 大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
     themeShort: { auto: '自动', light: '浅色', dark: '深色' }, themeN: { auto: '显示：自动', light: '显示：浅色', dark: '显示：深色' }, textSizeN: ['普通字体', '大字体', '特大字体'],
     nav: { weekplan: '本周', monthplan: '本月', offering: '奉献', sermon: '话语', memory: '背诵', readings: '默想', news: '消息', schedule: '日程', serve: '服事', prayer: '祷告' },
     iosSteps: ['点按 Safari 底部<b>地址栏左侧的图标</b> {menu}', '在菜单中点按<b>“共享”</b>', '向上滑动并点按<b>“添加到主屏幕”</b>', '点按右上角的<b>“添加”</b>即可完成！'],
@@ -627,7 +627,7 @@
       bt.querySelector('.g').textContent = L === 'ko' ? '가' : 'A';
     });
     $('sizeHintText').textContent = T[L].sizeHint;
-    $('presentBtn').title = T[L].presentTip; $('presentBtn').setAttribute('aria-label', T[L].presentTip);
+    $('presentBtn').title = T[L].presentTip; $('presentBtn').setAttribute('aria-label', T[L].presentTip); $('presentBubble').textContent = T[L].present;
     $('setLabel').textContent = T[L].settings;
     if ($('setDialog').open) renderSettings();
     document.documentElement.setAttribute('data-size', String(state.size));
@@ -729,7 +729,7 @@
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v) + fromTag(mr.from || mt.from) : '';
-    $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v);
+    $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
     $('memoryTheme').hidden = !has(th.v);
@@ -1451,6 +1451,25 @@
     var w = window.open('present.html?' + p.toString(), 'lacc-present');
     if (!w) location.href = 'present.html?' + p.toString();
   });
+  // 처음 들어왔을 때만 '스크린에 띄우기' 말풍선을 잠깐 보임(한 번 보면 숨김). 꾹 누르면 다시 보임.
+  var presentBubbleT = 0;
+  function showPresentBubble(ms) { var b = $('presentBubble'); b.hidden = false; clearTimeout(presentBubbleT); presentBubbleT = setTimeout(function () { b.hidden = true; }, ms || 4500); }
+  var presentTipTried = false;
+  window.__maybeShowPresentTip = function () {
+    if (presentTipTried || $('presentBtn').hidden || $('sec-memory').hidden || store('bb_presentTip')) return;
+    presentTipTried = true; store('bb_presentTip', '1'); setTimeout(function () { showPresentBubble(5000); }, 600);
+  };
+  (function () {
+    var btn = $('presentBtn'), lp = 0, longFired = false;
+    function start() { longFired = false; clearTimeout(lp); lp = setTimeout(function () { longFired = true; showPresentBubble(4500); }, 500); }
+    function stop() { clearTimeout(lp); }
+    btn.addEventListener('touchstart', start, { passive: true });
+    btn.addEventListener('mousedown', start);
+    ['touchend', 'touchmove', 'touchcancel', 'mouseup', 'mouseleave'].forEach(function (ev) { btn.addEventListener(ev, stop, { passive: true }); });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    // 꾹 눌러 설명을 본 경우에는 발표 화면을 열지 않음
+    btn.addEventListener('click', function (e) { if (longFired) { longFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  })();
   $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(state.memText || ''); });
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });
   $('memoryText').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('h')) { e.preventDefault(); e.target.classList.remove('h'); } });

@@ -228,6 +228,13 @@ mark { background: #F6D58A; color: #261D17; border-radius: 4px; padding: 0 2px; 
 .chip-btn { border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; border-radius: 999px; padding: 0 .9rem; min-height: 40px; font-size: .85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .chip-btn[aria-pressed="true"] { background: #fff; color: #261D17; border-color: #fff; }
 .present-btn { padding: 0; width: 40px; display: inline-grid; place-items: center; font-size: 1.05rem; }
+.present-ico { width: 22px; height: 22px; display: block; }
+.present-wrap { position: relative; display: inline-flex; }
+.present-bubble { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; white-space: nowrap; padding: .45rem .8rem; border-radius: 10px; background: #fff; color: #261D17; font-size: .85rem; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,.35); animation: presentBubbleIn .25s ease-out; }
+.present-bubble::before { content: ""; position: absolute; right: 14px; top: -6px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+.present-bubble[hidden] { display: none; }
+@keyframes presentBubbleIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .present-bubble { animation: none; } }
 .verse-theme { align-self: center; margin: 1.4rem 0 .2rem; padding: .15rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #F3D9A4; letter-spacing: .04em; border: 1px solid rgba(243,217,164,.45); }
 .verse { margin: 1rem auto .6rem; max-width: 30em; font-family: var(--serif); font-size: 1.42rem; line-height: 1.85; font-weight: 500; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.45); flex: 1; display: flex; align-items: center; justify-content: center; }
 .verse.practice { display: block; }
