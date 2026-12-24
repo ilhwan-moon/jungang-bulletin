@@ -120,7 +120,7 @@
 
   /* ── 저장소 (실패해도 동작) ── */
   // 교회마다 저장 공간을 나눈다(LA는 예전 키 그대로). 언어·글씨·화면 모드는 교회와 상관없는 내 설정이라 공통.
-  var SHARED_KEYS = /^bb_(lang|size|theme|hint|setup|updated|church)$/;
+  var SHARED_KEYS = /^bb_(lang|size|theme|hint|setup|updated|church|presentTip)$/;
   var CKEY = (CFG.CHURCH && CFG.CHURCH.key) || '';
   var isSF = !!(CFG.CHURCH && CFG.CHURCH.slug === 'sf');
   // 암송·본문 구절을 매일 성경 앱으로 잇는 교회(LA는 글자 그대로 둔다)
@@ -1457,18 +1457,18 @@
   var presentTipTried = false;
   window.__maybeShowPresentTip = function () {
     if (presentTipTried || $('presentBtn').hidden || $('sec-memory').hidden || store('bb_presentTip')) return;
-    presentTipTried = true; store('bb_presentTip', '1'); setTimeout(function () { showPresentBubble(5000); }, 600);
+    presentTipTried = true; setTimeout(function () { store('bb_presentTip', '1'); showPresentBubble(5000); }, 600);
   };
   (function () {
-    var btn = $('presentBtn'), lp = 0, longFired = false;
-    function start() { longFired = false; clearTimeout(lp); lp = setTimeout(function () { longFired = true; showPresentBubble(4500); }, 500); }
-    function stop() { clearTimeout(lp); }
+    var btn = $('presentBtn'), lp = 0, longAt = 0;
+    function start() { if (lp) return; lp = setTimeout(function () { longAt = Date.now(); showPresentBubble(4500); }, 500); }
+    function stop() { clearTimeout(lp); lp = 0; }
     btn.addEventListener('touchstart', start, { passive: true });
     btn.addEventListener('mousedown', start);
     ['touchend', 'touchmove', 'touchcancel', 'mouseup', 'mouseleave'].forEach(function (ev) { btn.addEventListener(ev, stop, { passive: true }); });
     btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     // 꾹 눌러 설명을 본 경우에는 발표 화면을 열지 않음
-    btn.addEventListener('click', function (e) { if (longFired) { longFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    btn.addEventListener('click', function (e) { if (longAt && Date.now() - longAt < 1500) { longAt = 0; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   })();
   $('practiceBtn').addEventListener('click', function () { state.practice = !state.practice; renderVerse(state.memText || ''); });
   $('memoryText').addEventListener('click', function (e) { if (e.target.classList.contains('h')) e.target.classList.remove('h'); });

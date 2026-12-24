@@ -34,15 +34,15 @@
     .lang { display: inline-flex; align-items: center; gap: .9vw; padding: .8vh 1.6vw; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: clamp(14px, 2.6vh, 32px); font-weight: 900; }
     .lang svg { width: 4.4vh; height: 2.95vh; border-radius: .3vh; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
     .body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-    .card { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+    .card { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
       padding: 3vh 5vw; border-radius: 2.2vh; border: 1px solid rgba(255,255,255,.28);
       background: linear-gradient(160deg, rgba(3,16,34,.72), rgba(0,40,80,.55)); box-shadow: 0 1vh 5vh rgba(0,0,0,.3); }
-    .label { font-size: clamp(13px, 2.2vh, 30px); font-weight: 900; color: var(--gold); letter-spacing: .02em; flex: none; }
+    .label { margin-top: auto; font-size: clamp(13px, 2.2vh, 30px); font-weight: 900; color: var(--gold); letter-spacing: .02em; flex: none; }
     .slide[data-w="last"] .label, .slide[data-w="next"] .label { color: #bcd6dd; }
     .theme { margin-left: .8vw; display: inline-block; padding: .2vh 1.1vw; border-radius: 99px; background: rgba(34,178,233,.18); color: var(--gold); font-weight: 700; font-size: .85em; vertical-align: .05em; }
     /* 출처는 말씀 바로 위에 작게 */
     .ref { margin-top: 1.4vh; flex: none; font-size: clamp(13px, 2.6vh, 36px); font-weight: 700; color: var(--gold); }
-    .verse { margin: 1.4vh 0 0; width: 100%; max-width: 100%; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; line-height: 1.75; word-break: keep-all; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+    .verse { margin: 1.4vh 0 0; width: 100%; max-width: 100%; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; line-height: 1.75; word-break: keep-all; text-wrap: balance; margin-bottom: auto; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
     .slide:lang(zh) { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
     .slide:lang(zh) .verse { font-family: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif; word-break: normal; }
     .empty { font-size: 4vh; color: var(--ink2); }
