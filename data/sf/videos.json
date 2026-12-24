@@ -2,6 +2,12 @@
  "channel": "https://www.youtube.com/@jbchsf",
  "videos": [
   {
+   "id": "oCI6258VV8k",
+   "title": "드디어 우리도 새 교회당이 생겼습니다! | 미국 샌프란시스코교회 새 교회당 건축 🇺🇸 JBCH 생명의말씀선교회",
+   "published": "2026-12-24T04:51:48+00:00",
+   "approx": true
+  },
+  {
    "id": "5CAr7h3VgZI",
    "title": "기억하시나요? 우리가 함께 써 내려간 2026 - JBCH 샌프란시스코교회 성도 교제의날 생명의말씀선교회",
    "published": "2026-12-22T07:55:54+00:00"
@@ -82,6 +88,30 @@
    "published": "2026-11-29T07:01:30+00:00"
   },
   {
+   "id": "OJyqYRM2ghw",
+   "title": "[Sunday Service] (11/15) What God Sees as Good",
+   "published": "2026-11-24T07:51:48+00:00",
+   "approx": true
+  },
+  {
+   "id": "yGMvei8wTms",
+   "title": "[Sunday Service] (11/8) At Your Word,I'll Let Down the Net",
+   "published": "2026-11-24T07:51:48+00:00",
+   "approx": true
+  },
+  {
+   "id": "JIT5tdV3rms",
+   "title": "[Sunday Service] (11/1) Look to God",
+   "published": "2026-11-24T07:51:48+00:00",
+   "approx": true
+  },
+  {
+   "id": "q13vh4UOUZo",
+   "title": "[Sunday Service] (10/25) The true church",
+   "published": "2026-11-24T07:51:48+00:00",
+   "approx": true
+  },
+  {
    "id": "MNPQnwMk_Ps",
    "title": "[Sunday Service] (11/22) I will make you fishers of men",
    "published": "2026-11-23T09:07:50+00:00"
@@ -111,33 +141,9 @@
    "approx": true
   },
   {
-   "id": "OJyqYRM2ghw",
-   "title": "[Sunday Service] (11/15) What God Sees as Good",
-   "published": "2026-11-23T07:49:18+00:00",
-   "approx": true
-  },
-  {
    "id": "Ygab5LkMfa0",
    "title": "[말씀 다시듣기] 너희로 사람을 낚는 어부가 되게 하리라 - 문동찬 목사 (JBCH 샌프란시스코교회 주일말씀)",
    "published": "2026-11-22T22:08:34+00:00"
-  },
-  {
-   "id": "yGMvei8wTms",
-   "title": "[Sunday Service] (11/8) At Your Word,I'll Let Down the Net",
-   "published": "2026-11-22T07:57:04+00:00",
-   "approx": true
-  },
-  {
-   "id": "JIT5tdV3rms",
-   "title": "[Sunday Service] (11/1) Look to God",
-   "published": "2026-11-22T07:57:04+00:00",
-   "approx": true
-  },
-  {
-   "id": "q13vh4UOUZo",
-   "title": "[Sunday Service] (10/25) The true church",
-   "published": "2026-11-22T07:57:04+00:00",
-   "approx": true
   }
  ]
 }
