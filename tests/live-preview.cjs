@@ -73,7 +73,7 @@ async function check(browser, width, slug, lang) {
   const frame = box.locator('iframe');
   const button = box.locator('button');
   await cover.scrollIntoViewIfNeeded();
-  await page.locator('.yt-watch').waitFor();
+  await page.locator('.covered .yt-cover').waitFor();
   assert.equal(await page.locator('.yt-card').count(), 0);
   await page.waitForFunction(() => document.querySelector('.yt-cover img')?.naturalWidth > 120);
   assert.match(await cover.locator('img').getAttribute('src'), /hqdefault/);   // 큰 그림이 없으면 작은 그림
