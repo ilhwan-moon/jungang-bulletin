@@ -12,6 +12,7 @@ const cases = [
   ['lacc', 'ko', 'Titulo de prueba - P Test Kim', false, '마태복음 14장 읽기'],
   ['lacc', 'es', 'Titulo de prueba - P Test Kim', false, 'Leer Mateo 14'],
   ['lacc', 'en', 'Titulo de prueba - P Test Kim', true, 'Read Matthew 14'],
+  ['lacc', 'ko', 'Boda de Juan - P Test Kim', true, '마태복음 14장 읽기'],   // 설교자만 맞은 영상
   ['corona', 'ko', '[12/20/2026] 시험 설교 제목/Título de prueba_P Test Kim', false, '마태복음 14장 읽기'],
   ['corona', 'ko', '[12/20/2026] Fixture Title/测试讲道题目_P Test Kim', true, '마태복음 14장 읽기'],
   ['corona', 'zh', '[12/20/2026] Fixture Title/测试讲道题目_P Test Kim', true, '阅读马太福音 14:1'],
@@ -33,7 +34,7 @@ async function open(browser, slug, lang, title, width, image, big) {
       return route.fulfill({ json: { channel: 'https://www.youtube.com/@' + at,
         videos: title ? [{ id: 'Recording01', title, published: date + 'T21:00:00Z' }] : [] } });
     }
-    if (u.host === 'i.ytimg.com') return image ? route.fulfill({ contentType: 'image/svg+xml', body: svg }) : route.abort();
+    if (u.host === 'i.ytimg.com') return image === 'tiny' ? route.fulfill({ status: 404, contentType: 'image/svg+xml', body: svg.replace('1280', '120').replace('720', '90') }) : image ? route.fulfill({ contentType: 'image/svg+xml', body: svg }) : route.abort();
     return u.host === '127.0.0.1:8765' ? route.continue() : route.abort();
   });
   await page.goto(base + '?church=' + slug + '&lang=' + lang);
@@ -61,13 +62,15 @@ async function noOverflow(page) {
       assert.equal(await page.locator('.yt-watch').isVisible(), false);
       const y = s => page.locator(s).evaluate(el => el.getBoundingClientRect().top);
       assert.ok(await y('.yt-screen') < await y('#readScripture'));
+      await page.evaluate(() => document.querySelector('[data-size="2"]')?.click());   // 글자 크기를 바꿔도 본문이 남는다
+      assert.equal(await page.locator('#readScripture').innerText(), button);
       await noOverflow(page);
       assert.deepEqual(page.errors, []);
       if (width === 390) await page.locator('#sec-sermon').screenshot({ path: ['sermon-cover', slug, lang, shown ? 'title' : 'bare', big ? 'big' : 'std'].join('-') + '.png' });
       await page.close();
     }
     // 영상이 없을 때 · 그림을 못 받을 때: 말씀 카드 그대로
-    for (const [title, image] of [['', true], [cases[0][2], false]]) {
+    for (const [title, image] of [['', true], [cases[0][2], false], [cases[0][2], 'tiny']]) {
       const page = await open(browser, 'lacc', 'ko', title, 390, image);
       await page.waitForFunction(t => document.querySelector('.yt-watch') && (!t || !document.querySelector('.yt-cover img[src]')), title);
       await page.locator('#sec-sermon:not(.covered)').waitFor();

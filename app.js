@@ -555,14 +555,20 @@
     var card = $('sec-sermon'), video = $('videoBlock');
     if (card.classList.contains('covered') === covered) return;
     card.classList.toggle('covered', covered);
+    var focused = card.contains(document.activeElement) ? document.activeElement : null;
     var parts = [$('sermonTitle'), document.querySelector('.sermon-meta'), $('heroActs')];
     if (covered) video.after(parts[0], parts[2], parts[1]);
     else video.before(parts[0], parts[1], parts[2]);
+    if (focused && document.activeElement !== focused) focused.focus({ preventScroll: true });
   }
   // 영상 그림에 이 제목이 적혀 있는가. 그림 속 글은 읽을 수 없어 교회별 그림 양식(COVER_LANGS)으로 판단하고, 모르면 제목을 보여 준다.
   function titleOnCover(vd, title, lang) {
     if ((CFG.COVER_LANGS || []).indexOf(lang) === -1) return false;
-    return !CFG.COVER_BY_TITLE || norm(vd.title).indexOf(norm(title)) !== -1;
+    var nt = norm(vd.title), v = state.view || {};
+    if (CFG.COVER_BY_TITLE) return nt.indexOf(norm(title)) !== -1;
+    // 설교자 이름만 맞은 영상일 수 있으므로, 주보의 어느 언어 제목과도 겹치는 낱말이 없으면 제목을 남긴다
+    var words = LANGS.map(function (l) { return norm(v[l] && v[l].sermonTitle); }).join(' ').split(/[^\p{L}\p{N}]+/u).filter(function (w) { return w.length > 3; });
+    return !words.length || words.some(function (w) { return nt.indexOf(w) !== -1; });
   }
   function renderVideo(b) {
     var el = $('videoBlock');
@@ -598,12 +604,14 @@
       if (vd) {
         var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(vd.id) + '/';
         // 큰 그림이 없는 영상은 유튜브가 120px 빈 그림을 준다 → 늘 있는 작은 그림으로
-        img.onload = function () { if (img.naturalWidth <= 120 && img.src.indexOf('hq720') !== -1) img.src = thumb + 'hqdefault.jpg'; };
+        // 그림을 못 받으면(오프라인·지운 영상) 제목이 사라지지 않게 말씀 카드로 되돌린다
         img.onerror = function () {
+          if (!img.isConnected) return;   // 이미 다른 주보로 넘어간 뒤 늦게 온 결과
           if (img.src.indexOf('hq720') !== -1) { img.src = thumb + 'hqdefault.jpg'; return; }
           img.removeAttribute('src');
-          placeCard(false);   // 그림을 못 받으면(오프라인 등) 제목이 사라지지 않게 말씀 카드로 되돌린다
+          placeCard(false);
         };
+        img.onload = function () { if (img.naturalWidth <= 120) img.onerror(); };
         img.src = thumb + 'hq720.jpg';
       } else img.removeAttribute('src');
     }
@@ -700,6 +708,7 @@
     var sRefs = has(scr.v) && window.BibleReader ? BibleReader.parse(String(scr.v)) : [];
     $('heroActs').hidden = !sRefs.length;
     if (sRefs.length) $('readScripture').href = BibleReader.appUrl(sRefs);
+    $('readScripture').lastElementChild.removeAttribute('data-i18n');   // 저장된 예전 화면 파일이면 글자 크기를 바꿀 때 덮어쓴다
     $('readScripture').lastElementChild.innerHTML = '<span class="read-l">' + esc(t('readScripture')) + '</span><span class="read-ref">' + esc(fmt(t('readRef'), { ref: nbh(scr.v) })) + '</span>';
     $('sec-sermon').classList.toggle('has-ref', !!sRefs.length);
     $('preacher').innerHTML = esc(pre.v) + fromTag(pre.from);

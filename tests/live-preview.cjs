@@ -111,6 +111,9 @@ async function check(browser, width, slug, lang) {
   await button.waitFor();
   assert.equal(await ratio(frame), dims);
   assert.equal(await frame.getAttribute('title'), await button.innerText());
+  // 생방송이 그림을 덮는 동안에는 제목 글과 녹화본 링크가 보인다
+  assert.ok((await page.locator('#sermonTitle').boundingBox()).height > 10);
+  assert.ok(await box.locator('.yt-watch').isVisible());
   assert.match(await button.innerText(), { ko: /재생/, en: /Play/, es: /Reproducir/ }[lang]);
   assert.equal(await page.evaluate(() => fixture.options.videoId), live.videoId);
   assert.equal(await page.evaluate(() => fixture.options.playerVars.playsinline), 1);
