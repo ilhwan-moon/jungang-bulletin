@@ -20,7 +20,7 @@
     // 공용 Firebase(bible-app-c778a)를 쓰되 CHURCH_ID로 데이터를 나눈다(교회 간 읽기·쓰기 분리).
     sf: { status: 'active', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
       APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: 'data/sf/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchsf', MEMORY: false, PLAN: false, PARSER: 'generic',
-      LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json',
+      LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json', COVER_LANGS: ['ko', 'en'],   // 영상 그림에 설교 제목이 적혀 있는 언어
       CHURCH_ID: 'sf', DRIVE_FOLDER_ID: '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK', ADMIN_EMAILS: [] },
     lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
       APP_NAME: { ko: '라스베가스 교회', en: 'Las Vegas Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
@@ -28,7 +28,8 @@
     corona: { status: 'active', name: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' },
       APP_NAME: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' }, API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', MEMORY: false, PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en', 'zh', 'es'], REF_LINKS: true, SERVE_NAMES: false, NEWS_TITLES: true,   // NEWS_TITLES: 소식이 「제목 — 내용」 꼴
-      CHURCH_ID: 'corona', DRIVE_FOLDER_ID: '1gyAwWfJhyqiVD__JstFLS154bhNysDDC', ADMIN_EMAILS: [] },
+      CHURCH_ID: 'corona', COVER_LANGS: ['ko', 'es'], COVER_BY_TITLE: true,   // 그림 속 언어가 주마다 달라 영상 제목에도 있을 때만 제목 글을 뺀다
+      DRIVE_FOLDER_ID: '1gyAwWfJhyqiVD__JstFLS154bhNysDDC', ADMIN_EMAILS: [] },
   };
   var SLUG_RE = /^[a-z][a-z0-9-]{1,19}$/;
 
@@ -62,6 +63,7 @@
     if (slug !== DEFAULT) {
       // 다른 교회는 LA 값(API·주소·전화·사이트)을 물려받지 않는다.
       ['API_URL', 'ADDRESS', 'PHONE', 'WEBSITE', 'CHURCH_NAME'].forEach(function (k) { cfg[k] = k === 'API_URL' ? '' : (k === 'CHURCH_NAME' ? {} : ''); });
+      cfg.COVER_LANGS = [];   // 영상 그림 양식은 교회마다 다르다
       Object.keys(c).forEach(function (k) { if (k !== 'name' && k !== 'status') cfg[k] = c[k]; });
       cfg.CHURCH_NAME = c.name;
     }

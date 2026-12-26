@@ -2,7 +2,7 @@ name: 주일 말씀 제목 검증
 on:
   push:
     branches: ['codex/**', 'claude/**']
-    paths: ['app.js', 'live-preview.js', 'styles.css', 'tests/live-*', 'tests/video-news.test.js', 'churches.js', 'apps-script/Code.gs', 'tests/sermon-title.cjs', '.github/workflows/sermon-title.yml']
+    paths: ['app.js', 'live-preview.js', 'styles.css', 'tests/live-*', 'tests/video-cover.cjs', 'index.html', 'config.js', 'tests/video-news.test.js', 'churches.js', 'apps-script/Code.gs', 'tests/sermon-title.cjs', '.github/workflows/sermon-title.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           node tests/sermon-title.cjs
           node tests/live-preview.cjs
+          node tests/video-cover.cjs
       - name: 배포본 확인
         if: github.event_name == 'workflow_dispatch'
         run: node tests/sermon-title.cjs --live

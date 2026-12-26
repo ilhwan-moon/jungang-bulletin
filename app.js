@@ -69,9 +69,9 @@
   };
 
   // 개편(2026-12) 추가 문구
-  Object.assign(T.ko, { weekplan: '주간 계획', monthplan: '월간 계획', offering: '헌금 안내', offerQr: '헌금 QR 코드', views: '{n}명 봤어요', readScripture: '본문 읽기', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
-  Object.assign(T.en, { weekplan: 'Weekly Plan', monthplan: 'Monthly Plan', offering: 'Offering Info', offerQr: 'Offering QR code', views: '{n} views', readScripture: 'Read passage', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
-  Object.assign(T.es, { weekplan: 'Plan semanal', monthplan: 'Plan mensual', offering: 'Ofrenda', offerQr: 'Código QR de ofrenda', views: '{n} visitas', readScripture: 'Leer el pasaje', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
+  Object.assign(T.ko, { weekplan: '주간 계획', monthplan: '월간 계획', offering: '헌금 안내', offerQr: '헌금 QR 코드', views: '{n}명 봤어요', readScripture: '본문 읽기', readRef: '{ref} 읽기', ytShort: '유튜브 채널', myName: '내 이름: {n}', myChange: '바꾸기', mySave: '「{n}」을(를) 내 이름으로 저장', myHint: '이름을 찾아 「내 이름으로 저장」을 누르면, 다음부터 내 봉사가 맨 위에 보여요.', saveFail: '저장하지 못했어요. 다시 눌러 주세요.', myBadge: '내 봉사', myNone: '이번 주에는 내 봉사가 없어요', moreN: '{n}개 더 보기', less: '접기', nc_offering: '헌금', nc_event: '행사', nc_serve: '봉사', nc_prayer: '기도', nc_welcome: '환영', nc_family: '경조사', nc_notice: '알림' });
+  Object.assign(T.en, { weekplan: 'Weekly Plan', monthplan: 'Monthly Plan', offering: 'Offering Info', offerQr: 'Offering QR code', views: '{n} views', readScripture: 'Read passage', readRef: 'Read {ref}', ytShort: 'YouTube channel', myName: 'My name: {n}', myChange: 'Change', mySave: 'Save “{n}” as my name', myHint: 'Find your name and tap “Save as my name” to see your duties first.', saveFail: 'Could not save. Please tap again.', myBadge: 'Mine', myNone: 'No duty for you this week', moreN: 'Show {n} more', less: 'Show less', nc_offering: 'Offering', nc_event: 'Event', nc_serve: 'Serve', nc_prayer: 'Prayer', nc_welcome: 'Welcome', nc_family: 'Family', nc_notice: 'Notice' });
+  Object.assign(T.es, { weekplan: 'Plan semanal', monthplan: 'Plan mensual', offering: 'Ofrenda', offerQr: 'Código QR de ofrenda', views: '{n} visitas', readScripture: 'Leer el pasaje', readRef: 'Leer {ref}', ytShort: 'Canal de YouTube', myName: 'Mi nombre: {n}', myChange: 'Cambiar', mySave: 'Guardar «{n}» como mi nombre', myHint: 'Busque su nombre y toque «Guardar» para ver primero su servicio.', saveFail: 'No se pudo guardar. Toque otra vez.', myBadge: 'Mío', myNone: 'Esta semana no tiene servicio', moreN: 'Ver {n} más', less: 'Ver menos', nc_offering: 'Ofrenda', nc_event: 'Evento', nc_serve: 'Servicio', nc_prayer: 'Oración', nc_welcome: 'Bienvenida', nc_family: 'Familia', nc_notice: 'Aviso' });
   Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
   Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
   Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
@@ -81,7 +81,7 @@
 
   // 중국어(간체): 코로나교회처럼 LANGS에 zh가 있는 교회에서만 고를 수 있다
   T.zh = {
-    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投到屏幕', presentTip: '投到屏幕 · 大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
+    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投到屏幕', presentTip: '投到屏幕 · 大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', readRef: '阅读{ref}', ytShort: 'YouTube 频道', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
     themeShort: { auto: '自动', light: '浅色', dark: '深色' }, themeN: { auto: '显示：自动', light: '显示：浅色', dark: '显示：深色' }, textSizeN: ['普通字体', '大字体', '特大字体'],
     nav: { weekplan: '本周', monthplan: '本月', offering: '奉献', sermon: '话语', memory: '背诵', readings: '默想', news: '消息', schedule: '日程', serve: '服事', prayer: '祷告' },
     iosSteps: ['点按 Safari 底部<b>地址栏左侧的图标</b> {menu}', '在菜单中点按<b>“共享”</b>', '向上滑动并点按<b>“添加到主屏幕”</b>', '点按右上角的<b>“添加”</b>即可完成！'],
@@ -549,6 +549,27 @@
   var disposeLive, liveKey;
   /* 영상 칸은 하나만: 그 주 설교 영상을 크게, 아래에 제목과 채널 링크.
      설교 영상이 아직 없으면 채널 링크만 보이고, 생방송이 확인되면 같은 자리에 방송 화면이 나온다. */
+  /* 설교 영상이 있으면 영상 그림(제목·본문·설교자가 적혀 있다)이 말씀 글을 대신한다.
+     그림으로 할 수 없는 것(본문 읽기·장소·채널)만 영상 아래에 둔다. 영상 칸은 옮기지 않는다(재생이 끊긴다). */
+  function placeCard(covered) {
+    var card = $('sec-sermon'), video = $('videoBlock');
+    if (card.classList.contains('covered') === covered) return;
+    card.classList.toggle('covered', covered);
+    var focused = card.contains(document.activeElement) ? document.activeElement : null;
+    var parts = [$('sermonTitle'), document.querySelector('.sermon-meta'), $('heroActs')];
+    if (covered) video.after(parts[0], parts[2], parts[1]);
+    else video.before(parts[0], parts[1], parts[2]);
+    if (focused && document.activeElement !== focused) focused.focus({ preventScroll: true });
+  }
+  // 영상 그림에 이 제목이 적혀 있는가. 그림 속 글은 읽을 수 없어 교회별 그림 양식(COVER_LANGS)으로 판단하고, 모르면 제목을 보여 준다.
+  function titleOnCover(vd, title, lang) {
+    if ((CFG.COVER_LANGS || []).indexOf(lang) === -1) return false;
+    var nt = norm(vd.title), v = state.view || {};
+    if (CFG.COVER_BY_TITLE) return nt.indexOf(norm(title)) !== -1;
+    // 설교자 이름만 맞은 영상일 수 있으므로, 주보의 어느 언어 제목과도 겹치는 낱말이 없으면 제목을 남긴다
+    var words = LANGS.map(function (l) { return norm(v[l] && v[l].sermonTitle); }).join(' ').split(/[^\p{L}\p{N}]+/u).filter(function (w) { return w.length > 3; });
+    return !words.length || words.some(function (w) { return nt.indexOf(w) !== -1; });
+  }
   function renderVideo(b) {
     var el = $('videoBlock');
     var vd = state.videoChannel === YT_CHANNEL ? findVideo(b) : null;
@@ -572,7 +593,7 @@
       }
     }
     var box = el.firstChild;
-    if (!box) return;
+    if (!box) { placeCard(false); return null; }
     var cover = box.querySelector('.yt-cover'), img = cover.querySelector('img'), watch = box.querySelector('.yt-watch');
     box.classList.toggle('no-video', !vd);
     var href = vd ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(vd.id) : YT_CHANNEL + '/live';
@@ -583,12 +604,20 @@
       if (vd) {
         var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(vd.id) + '/';
         // 큰 그림이 없는 영상은 유튜브가 120px 빈 그림을 준다 → 늘 있는 작은 그림으로
-        img.onload = function () { if (img.naturalWidth <= 120 && img.src.indexOf('hq720') !== -1) img.src = thumb + 'hqdefault.jpg'; };
-        img.onerror = function () { if (img.src.indexOf('hq720') !== -1) img.src = thumb + 'hqdefault.jpg'; else img.removeAttribute('src'); };
+        // 그림을 못 받으면(오프라인·지운 영상) 제목이 사라지지 않게 말씀 카드로 되돌린다
+        img.onerror = function () {
+          if (!img.isConnected) return;   // 이미 다른 주보로 넘어간 뒤 늦게 온 결과
+          if (img.src.indexOf('hq720') !== -1) { img.src = thumb + 'hqdefault.jpg'; return; }
+          img.removeAttribute('src');
+          placeCard(false);
+        };
+        img.onload = function () { if (img.naturalWidth <= 120) img.onerror(); };
         img.src = thumb + 'hq720.jpg';
       } else img.removeAttribute('src');
     }
     if (latest && !disposeLive && window.mountLivePreview) disposeLive = window.mountLivePreview(box, CFG, YT_CHANNEL, state.lang, t('playLive'));
+    placeCard(!!vd && img.hasAttribute('src'));
+    return vd;
   }
 
   function renderStatic() {
@@ -679,6 +708,9 @@
     var sRefs = has(scr.v) && window.BibleReader ? BibleReader.parse(String(scr.v)) : [];
     $('heroActs').hidden = !sRefs.length;
     if (sRefs.length) $('readScripture').href = BibleReader.appUrl(sRefs);
+    $('readScripture').lastElementChild.removeAttribute('data-i18n');   // 저장된 예전 화면 파일이면 글자 크기를 바꿀 때 덮어쓴다
+    $('readScripture').lastElementChild.innerHTML = '<span class="read-l">' + esc(t('readScripture')) + '</span><span class="read-ref">' + esc(fmt(t('readRef'), { ref: nbh(scr.v) })) + '</span>';
+    $('sec-sermon').classList.toggle('has-ref', !!sRefs.length);
     $('preacher').innerHTML = esc(pre.v) + fromTag(pre.from);
     $('preacherRow').hidden = !has(pre.v);
     var loc = field('sermonLocation'), fel = field('fellowship'), tm = field('serviceTimes');
@@ -693,7 +725,9 @@
       var tv = p.slice(1).join(' : ').replace(/\s*(AM|PM)$/i, ' $1');
       return '<li><span class="t-v">' + esc(tv || p[0]) + '</span><span class="t-k">' + esc(tv ? p[0] : '') + '</span></li>';
     }).join('');
-    renderVideo(b);
+    var vd = renderVideo(b);
+    $('sec-sermon').classList.toggle('title-on-cover', !has(title.v) || !!vd && titleOnCover(vd, title.v, title.from || L));
+    if (YT_CHANNEL && $('heroChannel')) { $('heroChannel').href = YT_CHANNEL; $('heroChannel').hidden = false; }
     $('scriptureText').hidden = !has(scrText.v);
 
     $('scriptureText').textContent = scrText.v || '';

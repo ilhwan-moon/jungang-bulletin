@@ -15,4 +15,7 @@ window.BULLETIN_CONFIG = {
   ADDRESS: '',
   PHONE: '',
   WEBSITE: '',
+
+  // 유튜브 설교 영상 그림에 설교 제목이 적혀 있는 언어 (이 언어로 볼 때는 영상 아래에 제목 글을 되풀이하지 않는다)
+  COVER_LANGS: ['ko', 'es'],
 };
