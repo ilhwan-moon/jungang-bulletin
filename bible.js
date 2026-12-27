@@ -106,10 +106,12 @@
   /* 매일 성경 앱 바로가기: 첫 장(절)으로 열림. 앱의 book은 0부터 시작하는 책 번호(이 표와 같은 순서) */
   var APP_URL = 'https://ilhwan-moon.github.io/bible/';
   // 중국어로 보면 본문도 중국어(和合本)로 열어 달라고 함께 보낸다
-  function appUrl(refs, lang) {
-    var r = refs && refs[0], zh = lang === 'zh' ? 'version=cuv' : '';
-    if (!r || !(r.book >= 0 && r.book < BOOKS.length)) return APP_URL + (zh && '?' + zh);
-    return APP_URL + '?book=' + r.book + '&chapter=' + r.c1 + (r.v1 ? '&verse=' + r.v1 : '') + (zh && '&' + zh);
+  // sameLang: 읽는 사람이 매일 성경에서 고른 번역 대신, 교회소식 언어의 번역으로 연다(그 화면에서만. 고른 번역은 바뀌지 않는다)
+  var LANG_VERSION = { ko: 'krv', en: 'kjv', es: 'rvr', zh: 'cuv' };   // LA 암송 말씀과 같은 번역(샌프란시스코·코로나의 영어 주보는 다른 번역을 쓴다)
+  function appUrl(refs, lang, sameLang) {
+    var r = refs && refs[0], ver = sameLang || lang === 'zh' ? LANG_VERSION[lang] : '', vq = ver ? 'version=' + ver : '';
+    if (!r || !(r.book >= 0 && r.book < BOOKS.length)) return APP_URL + (vq && '?' + vq);
+    return APP_URL + '?book=' + r.book + '&chapter=' + r.c1 + (r.v1 ? '&verse=' + r.v1 : '') + (vq && '&' + vq);
   }
 
   /* 개역한글 본문 불러오기 */
