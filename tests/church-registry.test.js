@@ -41,7 +41,7 @@ const co = R.build(base, 'corona');
 assert.deepStrictEqual(co.LANGS, ['ko', 'en', 'zh', 'es']);
 assert.strictEqual(co.DATA_URL, 'data/corona/bulletins.json');
 assert.strictEqual(co.API_URL, '');
-assert.ok(['ko', 'en', 'zh', 'es'].every(l => co.APP_NAME[l] && co.CHURCH_NAME[l]));
+assert.ok(['ko', 'en', 'zh', 'es'].every(l => co.CHURCH_NAME[l]));
 assert.strictEqual(sf.DATA_URL, undefined);
 assert.strictEqual(R.build(base, 'lacc').DATA_URL, undefined);
 // 교회 ID는 서로 달라야 한다(같은 Firebase 안에서 섞이지 않게)

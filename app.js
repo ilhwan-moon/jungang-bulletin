@@ -627,13 +627,13 @@
     var church = CFG.CHURCH_NAME || (state.resp && state.resp.church) || {};
     var cname = church[L] || church.ko || '';
     document.title = cname;
-    // 홈 화면 바로가기 이름도 언어에 맞게: 한국어 → LA 중앙교회 / English·Español → LA Central Church
+    // 홈 화면 바로가기 이름은 언어와 상관없이 영어(churches.js의 APP_NAME). 매니페스트는 그 언어로 열리도록 언어별 파일을 쓴다.
     var dslug = (CFG.CHURCH && CFG.CHURCH.defaultSlug) || 'lacc';
     var cslug = dslug === 'lacc' ? '' : dslug;
-    var an = (cslug && window.ChurchRegistry && window.ChurchRegistry.CHURCHES[cslug] && window.ChurchRegistry.CHURCHES[cslug].APP_NAME) || { ko: 'LA 중앙교회', en: 'LA Central Church' };
-    // 홈 화면 이름·매니페스트가 준비된 언어만 쓰고, 없으면 영어
-    var instLang = (cslug ? an[preferredLang] : /^(ko|en|es)$/.test(preferredLang)) ? preferredLang : 'en';
-    var appName = an[instLang] || an.en;
+    var dch = (window.ChurchRegistry && window.ChurchRegistry.CHURCHES[dslug]) || {};
+    // 매니페스트가 준비된 언어(그 교회의 LANGS)만 쓰고, 없으면 영어
+    var instLang = (dch.LANGS || ['ko', 'en', 'es']).indexOf(preferredLang) !== -1 ? preferredLang : 'en';
+    var appName = dch.APP_NAME || 'LA Central';
     var mf = document.querySelector('link[rel="manifest"]');
     var mfHref = cslug ? 'manifest.' + cslug + '.' + instLang + '.webmanifest' : (instLang === 'ko' ? 'manifest.webmanifest' : 'manifest.' + instLang + '.webmanifest');
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);

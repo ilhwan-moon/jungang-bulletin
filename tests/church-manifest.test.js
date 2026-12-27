@@ -11,4 +11,13 @@ Object.keys(R.CHURCHES).filter(s => s !== R.DEFAULT && R.CHURCHES[s].status === 
   });
   assert.ok(fs.existsSync(`apple-touch-icon-${s}.png`) && fs.existsSync(`${s}/index.html`));
 });
+// 홈 화면 바로가기 이름은 모든 교회·모든 언어에서 영어 하나이고, 아이폰용 이름(APP_NAME)과 안드로이드용(short_name)이 같다
+Object.keys(R.CHURCHES).forEach(s => assert.ok(/^[\x20-\x7e]+$/.test(R.CHURCHES[s].APP_NAME), 'APP_NAME ' + s));
+fs.readdirSync('.').filter(f => /^manifest\..*webmanifest$|^manifest\.webmanifest$/.test(f)).forEach(f => {
+  const m = JSON.parse(fs.readFileSync(f, 'utf8')), k = f.split('.')[1], s = R.CHURCHES[k] ? k : R.DEFAULT;
+  assert.strictEqual(m.short_name, R.CHURCHES[s].APP_NAME, f);
+  assert.ok(/^[\x20-\x7e]+$/.test(m.name), f);
+});
+assert.strictEqual(R.CHURCHES.lacc.APP_NAME, 'LA Central');
+assert.ok(fs.readFileSync('index.html', 'utf8').includes('app-title" content="LA Central"'));
 console.log('church-manifest ok');

@@ -1,7 +1,7 @@
 {
   "id": "./?church=corona",
-  "name": "科罗娜教会 · 教会消息",
-  "short_name": "科罗娜教会",
+  "name": "Corona Church",
+  "short_name": "Corona Church",
   "description": "科罗娜教会 · 教会消息",
   "start_url": "./?church=corona&lang=zh&source=home",
   "scope": "./",
