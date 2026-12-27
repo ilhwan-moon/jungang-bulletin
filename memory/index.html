@@ -42,6 +42,12 @@ a{color:var(--blue)}
 .seg button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 #lang{margin-left:auto}
+/* 교회소식으로 돌아가기: 홈 화면 앱에는 브라우저의 뒤로 단추가 없어 늘 보이게 둔다 */
+.back{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
+.back svg{width:12px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.back:hover{background:#e6f3fc}}
+@media (max-width:640px){.bar .brand{display:none}}
+@media (max-width:359px){.seg button{padding:0 6px}.bar .back{padding:0 10px 0 8px;font-size:16px}}
 @media (max-width:420px){.seg button{padding:0 9px}.bar-in{gap:6px}.bar-in .ca-btn{width:40px;min-width:40px;height:40px}}
 
 /* 이번 주 — 자연 사진 위의 말씀 */
@@ -118,7 +124,8 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
 <body>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="../"><img src="../logo.png" alt="" width="40" height="40"><div><div class="bn" id="church">LA 중앙교회</div><div class="bs" id="brand">주간 성구암송</div></div></a>
+    <a class="back" href="../" data-back><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="backL">교회소식</span></a>
+    <a class="brand" href="../" data-back><img src="../logo.png" alt="" width="40" height="40"><div><div class="bn" id="church">LA 중앙교회</div><div class="bs" id="brand">주간 성구암송</div></div></a>
     <div class="seg" role="group" aria-label="Language" id="lang">
       <button type="button" data-l="ko" lang="ko">한국어</button>
       <button type="button" data-l="en" lang="en">EN</button>
@@ -153,17 +160,17 @@ const T={
     ios:['🍎 아이폰 (사파리)',['화면 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요','메뉴에서 <b>「공유」</b> {share} 를 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!<small>홈 화면에 「성구암송」 아이콘이 생깁니다</small>']],
     iosChrome:['🍎 아이폰 (크롬)',['주소창 <b>오른쪽 공유 버튼</b> {share} 을 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!']],
     and:['🤖 안드로이드 (크롬)',['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요','<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요','<b>「설치」</b>(또는 「추가」)를 누르면 끝!']],
-    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',home:'모바일 주보',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.',memo:'외웠어요',memoDone:'✓ 외웠어요'},
+    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',back:'교회소식',home:'교회소식으로 돌아가기',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.',memo:'외웠어요',memoDone:'✓ 외웠어요'},
   en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',inst:'Add to Home Screen',instSub:'Open it like an app, in one tap',instGo:'Show me how',later:'Later',ok:'OK',installed:'Added to Home Screen',
     ios:['🍎 iPhone (Safari)',['Tap the <b>icon left of the address bar</b> {menu} at the bottom','Tap <b>“Share”</b> {share} in the menu','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     iosChrome:['🍎 iPhone (Chrome)',['Tap the <b>Share button</b> {share} at the right of the address bar','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     and:['🤖 Android (Chrome)',['Tap <b>⋮ (3 dots)</b> at the top right of Chrome','Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>','Tap <b>“Install”</b> (or “Add”). Done!']],
-    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',home:'Mobile bulletin',credit:'Photos',err:'Could not load the verses. Please refresh.',memo:'Memorized',memoDone:'✓ Memorized'},
+    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',back:'Church news',home:'Back to church news',credit:'Photos',err:'Could not load the verses. Please refresh.',memo:'Memorized',memoDone:'✓ Memorized'},
   es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',inst:'Agregar a inicio',instSub:'Ábralo como una app, con un toque',instGo:'Ver cómo',later:'Después',ok:'Entendido',installed:'Agregado a la pantalla de inicio',
     ios:['🍎 iPhone (Safari)',['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo','Toque <b>«Compartir»</b> {share} en el menú','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     iosChrome:['🍎 iPhone (Chrome)',['Toque el <b>botón Compartir</b> {share} a la derecha de la barra','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     and:['🤖 Android (Chrome)',['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome','Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>','Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!']],
-    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',home:'Boletín móvil',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.',memo:'Memorizado',memoDone:'✓ Memorizado'}
+    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',back:'Noticias',home:'Volver a las noticias de la iglesia',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.',memo:'Memorizado',memoDone:'✓ Memorizado'}
 };
 const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
 
@@ -231,6 +238,27 @@ function setHero(){
     on.style.backgroundImage='url("'+u+'")';on.classList.add('on');off.classList.remove('on');
   });
 }
+/* 교회소식으로 돌아가기: 보던 교회와 주(교회소식이 링크에 적어 보낸 값)로 연다. 언어는 bb_lang을 함께 쓰므로 주소에 적지 않는다 */
+const backUrl=(()=>{
+  const q=new URLSearchParams(location.search),p=new URLSearchParams(),c=q.get('church')||'',w=q.get('week')||'';
+  if(/^[a-z][a-z0-9-]{1,19}$/.test(c))p.set('church',c);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(w))p.set('week',w);
+  return '../'+(String(p)?'?'+p:'');
+})();
+document.querySelectorAll('[data-back]').forEach(a=>{a.href=backUrl});
+/* 바로 앞 화면이 교회소식이면 뒤로 가서 보던 자리까지 그대로 보여 준다. 여기서 언어를 바꿨으면 새로 연다 */
+const startLang=lang;
+const fromNews=(()=>{try{const u=new URL(document.referrer),b=new URL('../',location.href);return u.origin===b.origin&&u.pathname.replace(/index\.html$/,'')===b.pathname}catch(e){return false}})();
+let backT=0;
+addEventListener('pagehide',()=>clearTimeout(backT));
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-back]');
+  if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+  stopSay();
+  if(!fromNews||history.length<2||lang!==startLang)return;
+  ev.preventDefault();history.back();
+  clearTimeout(backT);backT=setTimeout(()=>{location.href=backUrl},700);   // 뒤로 가지 못했으면 주소로 연다
+});
 function renderTop(){
   const t=T[lang];
   if(typeof renderInstall==='function')try{renderInstall()}catch(e){}
@@ -239,7 +267,9 @@ function renderTop(){
   document.getElementById('church').textContent=t.church;
   document.getElementById('brand').textContent=t.brand;
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
-  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a href="../">'+esc(t.home)+'</a>';
+  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a class="back" style="margin-top:14px" href="'+esc(backUrl)+'" data-back>'+esc(t.home)+'</a>';
+  document.getElementById('backL').textContent=t.back;
+  document.querySelector('.bar .back').setAttribute('aria-label',t.home);
 }
 let sidePics={};
 function render(){
