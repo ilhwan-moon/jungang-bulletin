@@ -1,7 +1,7 @@
 {
   "id": "./?church=corona",
-  "name": "Iglesia de Corona · Anuncios",
-  "short_name": "Iglesia Corona",
+  "name": "Corona Church",
+  "short_name": "Corona Church",
   "description": "Iglesia de Corona · Anuncios",
   "start_url": "./?church=corona&lang=es&source=home",
   "scope": "./",

@@ -1,7 +1,7 @@
 {
   "id": "./?church=sf",
-  "name": "샌프란시스코 교회 소식",
-  "short_name": "샌프란시스코 교회",
+  "name": "San Francisco Church",
+  "short_name": "SF Church",
   "description": "샌프란시스코 교회 소식",
   "start_url": "./?church=sf&lang=ko&source=home",
   "scope": "./",
