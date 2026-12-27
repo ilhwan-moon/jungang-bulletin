@@ -46,8 +46,8 @@ a{color:var(--blue)}
 .back{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
 .back svg{width:12px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.back:hover{background:#e6f3fc}}
-@media (max-width:640px){.bar .brand{display:none}}
-@media (max-width:359px){.seg button{padding:0 6px}.bar .back{padding:0 10px 0 8px;font-size:16px}}
+@media (max-width:719px){.bar .brand{display:none}}
+@media (max-width:389px){.seg{padding:2px}.seg button{padding:0 5px}.bar-in{padding-inline:10px}.bar .back{padding:0 8px 0 7px;gap:5px;font-size:16px}}
 @media (max-width:420px){.seg button{padding:0 9px}.bar-in{gap:6px}.bar-in .ca-btn{width:40px;min-width:40px;height:40px}}
 
 /* 이번 주 — 자연 사진 위의 말씀 */
@@ -247,17 +247,22 @@ const backUrl=(()=>{
 })();
 document.querySelectorAll('[data-back]').forEach(a=>{a.href=backUrl});
 /* 바로 앞 화면이 교회소식이면 뒤로 가서 보던 자리까지 그대로 보여 준다. 여기서 언어를 바꿨으면 새로 연다 */
-const startLang=lang;
+const startLang=(()=>{   // 새로고침해도 처음 들어온 언어를 기억한다
+  try{const h=history.state||{};if(h.startLang)return h.startLang;history.replaceState(Object.assign({},h,{startLang:lang}),'')}catch(e){}
+  return lang;
+})();
 const fromNews=(()=>{try{const u=new URL(document.referrer),b=new URL('../',location.href);return u.origin===b.origin&&u.pathname.replace(/index\.html$/,'')===b.pathname}catch(e){return false}})();
-let backT=0;
+let backT=0,leaving=false;
+addEventListener('pageshow',()=>{leaving=false});
 addEventListener('pagehide',()=>clearTimeout(backT));
 document.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-back]');
   if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
-  stopSay();
+  if(leaving){ev.preventDefault();return}   // 두 번 눌러도 한 번만 돌아간다
+  stopSay();leaving=true;
   if(!fromNews||history.length<2||lang!==startLang)return;
   ev.preventDefault();history.back();
-  clearTimeout(backT);backT=setTimeout(()=>{location.href=backUrl},700);   // 뒤로 가지 못했으면 주소로 연다
+  clearTimeout(backT);backT=setTimeout(()=>{leaving=false;location.href=backUrl},700);   // 뒤로 가지 못했으면 주소로 연다
 });
 function renderTop(){
   const t=T[lang];
@@ -371,7 +376,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 function go(n){
   stopSay();
   off=n;sidePics={};heroIdx=0;
-  try{history.replaceState(null,'',off?'#'+iso(base()):location.pathname+location.search)}catch(e){}
+  try{history.replaceState(history.state,'',off?'#'+iso(base()):location.pathname+location.search)}catch(e){}
   if(!data)return;
   heroPool=poolFor(entryFor(base()).c[0]);render();setHero();
 }

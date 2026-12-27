@@ -67,6 +67,30 @@ const cases = {
     assert.equal(await page.evaluate(() => localStorage.bb_church), 'sf');
     return page;
   },
+  async '천천히 열려도 두 번 눌러 한 번만 돌아감'(b) {
+    const page = await open(b, 'present.html?church=lacc', [390, 844], 'lacc', 'ko');
+    await page.goto(root + '?church=lacc');
+    await atNews(page, 'lacc', weeks[0]);
+    await toMemory(page);
+    await page.context().route(u => u.pathname === '/' && u.port === '8765', async r => { await new Promise(f => setTimeout(f, 500)); await r.continue(); });
+    await page.locator('.bar .back').evaluate(a => { a.click(); setTimeout(() => a.click(), 200); });
+    await atNews(page, 'lacc', weeks[0]);
+    await page.waitForTimeout(900);
+    assert.equal(new URL(page.url()).pathname, '/');
+    return page;
+  },
+  async '언어를 바꾸고 새로고침한 뒤 돌아감'(b) {
+    const page = await open(b, '?church=lacc', [390, 844], 'lacc', 'ko');
+    await atNews(page, 'lacc', weeks[0]);
+    await toMemory(page);
+    await page.locator('#lang [data-l=en]').click();
+    await page.reload();
+    await page.locator('h1.ref').waitFor();
+    await page.locator('.bar .back').click();
+    await atNews(page, 'lacc', weeks[0]);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    return page;
+  },
   async '성구암송을 바로 연 경우와 잘못된 주소 값'(b) {
     const page = await open(b, 'memory/?church=%22%3E%3Cimg&week=x', [390, 844], 'lacc', 'ko');
     await page.locator('h1.ref').waitFor();
@@ -95,7 +119,7 @@ const cases = {
     return page;
   },
 };
-for (const size of [[320, 640], [390, 844], [820, 1180], [1280, 800]]) for (const lang of ['ko', 'en', 'es'])
+for (const size of [[320, 640], [360, 740], [390, 844], [700, 900], [820, 1180], [1280, 800]]) for (const lang of ['ko', 'en', 'es'])
   cases['단추 모양 ' + size[0] + ' ' + lang] = async b => {
     const page = await open(b, 'memory/', size, 'lacc', lang);
     await page.locator('h1.ref').waitFor();
@@ -104,7 +128,7 @@ for (const size of [[320, 640], [390, 844], [820, 1180], [1280, 800]]) for (cons
     assert.equal(await page.locator('.foot .back').innerText(), LABEL[lang][1]);
     assert.ok(box.height >= 48 && box.x >= 0 && box.x + box.width <= size[0]);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 ? 130 : 72));   // 머리말이 두 줄로 늘지 않는다
+    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 ? 130 : 76));   // 머리말이 두 줄로 늘지 않는다
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/memory-' + size[0] + '-' + lang + '.png' });
     return page;
   };

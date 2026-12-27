@@ -1500,7 +1500,7 @@
     if (!$('setDialog').open && !store('bb_setup') && !(CFG.CHURCH && CFG.CHURCH.visiting)) openSettings(true);
   }, 700);
   $('sizeHintClose').addEventListener('click', function () { $('sizeHint').hidden = true; store('bb_hint', '1'); });
-  $('memoryAppLink').addEventListener('click', function () { try { sessionStorage.setItem('bb_memSpot', String(Math.round(this.getBoundingClientRect().top))); } catch (e) {} });
+  $('memoryAppLink').addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.setItem('bb_memSpot', String(Math.round(this.getBoundingClientRect().top))); } catch (e) {} });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.removeItem('bb_memSpot'); } catch (x) {} } });
   $('prevWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i < state.weeks.length - 1) load(state.weeks[i + 1]); });
   $('nextWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i > 0) load(state.weeks[i - 1]); });
