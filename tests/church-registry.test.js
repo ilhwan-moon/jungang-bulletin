@@ -26,7 +26,7 @@ assert.strictEqual(la.ADDRESS, 'LA addr');
   assert.notStrictEqual(c.CHURCH_NAME.ko, 'LA 중앙교회', s);
   assert.strictEqual(c.CHURCH.key, s + '_');
   assert.strictEqual(c.PENDING, s === 'lv', s);   // 라스베가스만 준비 중
-  assert.strictEqual(c.MEMORY, false, s);
+  assert.strictEqual(c.MEMORY, s === 'lv' ? false : undefined, s);   // 성구암송 일정이 아직 없는 교회만 false
 });
 // 샌프란시스코: 영·한 2개 언어, 소식지 드라이브 폴더 연결됨(일환님 제공 2026-12-16), 공용 Firebase는 churchId로 분리
 const sf = R.build(base, 'sf');

@@ -35,4 +35,11 @@ s = {}; open = dev(s); a = open('?church=lv'); assert.strictEqual(a.cfg.PICK, fa
 s = { bb_size: '1' }; open = dev(s); a = open(''); assert.strictEqual(a.cfg.PICK, false); assert.strictEqual(a.cfg.CHURCH.slug, 'lacc'); assert.strictEqual(s.bb_church, 'lacc');
 // 준비 중인 교회 링크는 기본이 되지 않는다
 s = {}; open = dev(s); a = open('?church=lv'); assert.strictEqual(s.bb_church, undefined); assert.strictEqual(a.cfg.PENDING, true);
+// 성구암송 앱만 쓰던 기기(외웠어요·설치 흔적만 있음)도 LA 성도다: 다른 교회를 둘러봐도 기본은 LA
+for (const old of [{ mv_installed: '1' }, { mem_done: '{"2026-12-20":1}' }]) {
+  s = old; open = dev(s); a = open('?church=corona'); assert.strictEqual(a.cfg.CHURCH.visiting, true); assert.strictEqual(s.bb_church, 'lacc');
+}
+// 빈 기록은 흔적이 아니다
+s = { mem_done: '{}' }; open = dev(s); a = open(''); assert.strictEqual(a.cfg.PICK, true); assert.strictEqual(a.api.firstVisit, true);
+a = open('?church=sf'); assert.strictEqual(s.bb_church, 'sf'); assert.strictEqual(a.api.firstVisit, false);
 console.log('default-church-browser ok');

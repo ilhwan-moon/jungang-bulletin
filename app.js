@@ -274,7 +274,7 @@
   }
   function memParts(iso, add) {
     if (!state.mem || !window.MemoryData || !iso) return null;
-    return MemoryData.parts(MemoryData.entryFor(state.mem, MemoryData.addWeeks(MemoryData.sundayISO(iso), add)), state.lang);
+    return MemoryData.parts(MemoryData.entryFor(state.mem, MemoryData.addWeeks(MemoryData.sundayISO(iso), add), CFG.CHURCH && CFG.CHURCH.slug), state.lang);
   }
   var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'], zh: ['日', '一', '二', '三', '四', '五', '六'] };
   // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
@@ -778,8 +778,9 @@
     if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
     state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
-    // 성구암송 앱이 있는 교회(LA)는 연습을 앱에서 한다. 말씀에는 링크를 걸지 않고 아래 앱 단추로만 이동한다
+    // 성구암송 앱에 일정이 있는 교회는 연습을 앱에서 한다. 말씀에는 링크를 걸지 않고 아래 앱 단추로만 이동한다
     var hasMemApp = CFG.MEMORY !== false;
+    var memRef = function (ref) { return hasMemApp ? esc(nbh(ref)) : refLink(ref, true); };
     // 성구암송에서 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
     if (wk) $('memoryAppLink').href = 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
@@ -787,7 +788,7 @@
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
-    $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v, true) + fromTag(mr.from || mt.from) : '';
+    $('memoryRef').innerHTML = has(mr.v) ? '— ' + memRef(mr.v) + fromTag(mr.from || mt.from) : '';
     $('practiceBtn').hidden = hasMemApp || !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
@@ -796,12 +797,12 @@
     if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
     $('memoryLastBlock').hidden = !has(lt.v);
     $('memoryLastText').innerHTML = esc(lt.v || '');
-    $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + refLink(lr.v, true) : '';
+    $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + memRef(lr.v) : '';
     var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
     if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
     $('memoryNextBlock').hidden = !has(nt.v);
     $('memoryNextText').innerHTML = esc(nt.v || '');
-    $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + refLink(nr.v, true) : '';
+    $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + memRef(nr.v) : '';
 
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
     var laNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));

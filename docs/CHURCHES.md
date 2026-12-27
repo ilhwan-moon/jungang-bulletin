@@ -25,12 +25,21 @@
 4. 주보 양식이 LA와 다르면 `PARSER: 'generic'` 유지(LA 전용 분석기 미사용). 필요하면 교회별 파서를 추가.
 5. `node tests/church-registry.test.js`와 화면(`?church=슬러그`)을 확인한다.
 
+## 성구암송 (모든 교회가 앱 하나, 2026-12-27 일환님)
+- `memory/` 앱 하나를 모든 교회가 쓴다. 모든 교회가 같은 244개 말씀을 같은 순서로 외우고 지금 차례만 다르므로, `memory/data.json`의 `entries`는 함께 쓰고 기준 주만 교회마다 둔다(LA `anchors`, 다른 교회 `churches.<슬러그>`).
+- 여는 교회: 주소의 `?church=` → 내 교회(`bb_church`) → LA. 언어는 그 교회의 `LANGS`. 화면 맨 아래에서 다른 교회를 고를 수 있고, 둘러봐도 내 교회는 바뀌지 않는다. 내 교회를 정한 적 없는 기기에서 처음 고른 교회만 내 교회로 기억한다(성구암송만 쓰던 기기는 LA 성도로 본다).
+- 교회소식 암송 카드: 말씀에는 링크가 없고 맨 아래 앱 단추로만 이동한다. 주보에 암송이 어느 언어에도 없을 때만 그 교회 일정으로 채운다.
+- 「외웠어요」는 교회마다 따로다(`2026-12-27`은 LA, `sf_2026-12-27`은 SF).
+- `memory-sync.yml`이 교회마다 주보와 비교해 기준 주를 고친다. 언어마다 구절이 다르면 많은 쪽을 따르고, 반반이면 건너뛴다.
+- 교회 추가: 주보에서 `python3 scripts/sync_memory.py --church <슬러그> --file …`로 첫 기준 주를 넣고, `MEMORY: false`를 지우고, `memory/manifest.<슬러그>.webmanifest`를 만들고, `memory-sync.yml`의 교회 목록에 더한다.
+- 중국어 본문은 매일 성경 앱과 같은 和合本 1919(퍼블릭 도메인). 역주(或译·原文 등)와 짝이 안 맞는 따옴표만 뺐다. 영어·스페인어는 King James Version·Reina-Valera 1909라, 다른 번역을 쓰는 SF·코로나 주보와 글자가 다르다.
+
 ## 남은 작업 (이 PR 범위 밖)
 - 교회별 홈 화면 매니페스트(설치 이름·아이콘), 교회별 영상 갱신 워크플로(`scripts/fetch_videos.py`), 구글 로그인(account.js) 교회별 분리.
 - 설계: 160행 마스터 설계(church-platform-design-20261211). 이 PR은 그중 공개 교회소식 앱의 레지스트리 1단계다.
 
 ## 샌프란시스코(sf) 현황 — 263행
-- 열림(active): `?church=sf`. 영·한 2개 언어, 예시 데이터(`data/sf/sample-data.json`)로 화면 표시. LA 데이터·읽기표·암송은 쓰지 않는다.
+- 열림(active): `?church=sf`. 영·한 2개 언어, 예시 데이터(`data/sf/sample-data.json`)로 화면 표시. LA 데이터·읽기표는 쓰지 않는다(암송은 아래 「성구암송」).
 - 새 칸: 주간 계획(`weekPlan`), 월간 계획(`monthPlan`), 헌금 안내(`offering`, QR은 `offeringQr`). 형식은 "요일/날짜 | 내용" 한 줄씩. 기도 부탁은 기존 `prayer`.
 - 설정값(지금은 비어 있음, 나중에 `churches.js`의 `sf`에 채우면 됨): `DRIVE_FOLDER_ID`(소식지 드라이브 폴더), `ADMIN_EMAILS`(관리자), `API_URL`(그 교회 Apps Script 주소). `CHURCH_ID: 'sf'`는 공용 Firebase(bible-app-c778a)에서 교회별 데이터를 나누는 값.
 - 남은 일: 드라이브 연결 뒤 Apps Script가 PDF에서 SF 양식을 읽도록 SF 파서 추가(PDF가 디자인 이미지라 폴더 확정 후 실측), 교회별 og/홈 화면 이름, 관리자 기능은 통합 관리자 페이지(churchId)와 연결.

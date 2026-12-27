@@ -3,7 +3,7 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const root = 'http://127.0.0.1:8765/', weeks = ['2026-12-20', '2026-12-13'];
-const LABEL = { ko: ['교회소식', '교회소식으로 돌아가기'], en: ['Church news', 'Back to church news'], es: ['Noticias', 'Volver a las noticias de la iglesia'] };
+const LABEL = { ko: ['교회소식', '교회소식으로 돌아가기'], en: ['Church news', 'Back to church news'], es: ['Noticias', 'Volver a las noticias de la iglesia'], zh: ['教会消息', '返回教会消息'] };
 const L = date => ({ sermonTitle: 'Test ' + date, memoryVerseRef: '디모데후서 3:16', memoryVerseText: '모든 성경은' });
 const bulletin = date => ({ date, ko: L(date), en: L(date), es: L(date) });
 
@@ -131,17 +131,79 @@ const cases = {
     await toMemory(page);
     return page;
   },
-  async '성구암송 앱이 없는 교회: 세 주 말씀과 연습, 구절 이름만 교회소식 언어의 매일 성경으로'(b) {
+  async '코로나: 카드에는 링크 없이 앱 단추, 앱은 코로나 말씀, 돌아오면 코로나'(b) {
     const page = await open(b, '?church=corona', [390, 844], 'corona', 'ko');
-    await page.locator('#memoryRef a').waitFor();
-    assert.equal(await page.locator('#memoryAppLink').isVisible(), false);
-    for (const [id, ref] of [['memoryText', 'memoryRef'], ['memoryLastText', 'memoryLastRef'], ['memoryNextText', 'memoryNextRef']]) {
-      assert.ok(await page.locator('#' + id).isVisible(), id);
-      assert.equal(await page.locator('#' + id + ' a').count(), 0);
-      assert.match(await page.locator('#' + ref + ' a').getAttribute('href'), /&version=krv$/);
+    await page.locator('#memoryAppLink').waitFor();
+    const REF = { ko: '로마서 8:22-23', en: 'Romans 8:22-23', zh: '罗马书 8:22-23', es: 'Romanos 8:22-23' };
+    for (const lang of ['en', 'es', 'zh', 'ko']) {
+      await page.evaluate(l => document.querySelector('[data-lang="' + l + '"]').click(), lang);
+      assert.deepEqual(await page.locator('#sec-memory a').evaluateAll(a => a.map(x => x.id)), ['memoryAppLink']);
     }
-    await page.locator('#practiceBtn').click();
-    assert.ok(await page.locator('#memoryText .w.h').count());
+    assert.equal(await page.locator('#practiceBtn').isVisible(), false);
+    if (process.env.SHOTS) await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/card-corona.png' });
+    await toMemory(page);
+    await page.evaluate(() => { location.hash = '2026-12-27'; });
+    for (const lang of ['ko', 'en', 'zh', 'es']) {
+      await page.locator('#lang [data-l=' + lang + ']').click();
+      await page.waitForFunction(r => document.querySelector('h1.ref').textContent === r, REF[lang]);
+    }
+    await page.locator('#lang [data-l=zh]').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    await page.locator('#now [data-hide]').click();   // 중국어도 가리고 외우기가 된다
+    assert.ok(await page.locator('#now .w i').count() > 5);
+    await page.locator('.bar .back').click();
+    await page.waitForURL(u => u.pathname === '/');
+    await page.waitForFunction(() => document.querySelector('#memoryText')?.textContent);
+    assert.equal(await slug(page), 'corona');
+    return page;
+  },
+  async 'SF: 한국어·영어만, 주보에 암송이 없어도 SF 일정으로'(b) {
+    const page = await open(b, '?church=sf', [390, 844], 'sf', 'ko');
+    await atNews(page, 'sf', weeks[0]);
+    await page.waitForFunction(() => /평안을 너희에게/.test(document.querySelector('#memoryLastText').textContent));   // 예시 주보에는 지난주가 없다
+    assert.match(await page.locator('#memoryNextRef').textContent(), /잠언 14:12/);
+    if (process.env.SHOTS) await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/card-sf.png' });
+    await toMemory(page);
+    assert.equal(await page.locator('h1.ref').textContent(), '마태복음 11:28-30');
+    assert.deepEqual(await page.locator('#lang button:visible').evaluateAll(a => a.map(x => x.dataset.l)), ['ko', 'en']);
+    await page.locator('.bar .back').click();
+    await atNews(page, 'sf', weeks[0]);
+    return page;
+  },
+  async '성구암송을 바로 열면 내 교회, 고르면 그 교회, 외웠어요는 교회마다 따로'(b) {
+    const page = await open(b, 'memory/#2026-12-27', [390, 844], 'sf', 'ko');
+    const ref = r => page.waitForFunction(r => document.querySelector('h1.ref')?.textContent === r, r);
+    await ref('잠언 14:12-13');
+    assert.match(await page.locator('link[rel=manifest]').getAttribute('href'), /manifest\.sf\./);
+    await page.locator('#memoBtn').click();
+    assert.equal(await page.locator('#memoBtn').getAttribute('aria-pressed'), 'true');
+    await page.locator('#churchSel').selectOption('lacc');
+    await ref('디모데후서 3:16-17');
+    assert.equal(await page.locator('#memoBtn').getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.evaluate(() => localStorage.bb_church), 'sf');   // 둘러봐도 내 교회는 그대로
+    assert.match(await page.locator('link[rel=manifest]').getAttribute('href'), /manifest\.sf\./);
+    await page.locator('#memoBtn').click();
+    assert.deepEqual(await page.evaluate(() => Object.keys(JSON.parse(localStorage.mem_done)).sort()), ['2026-12-27', 'sf_2026-12-27']);
+    await page.locator('.bar .back').click();
+    await atNews(page, 'lacc', weeks[0]);
+    return page;
+  },
+  async '처음 온 기기에서 주소만 열면 선택 화면 없이 LA'(b) {
+    const context = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', locale: 'ko-KR' });
+    const page = await context.newPage();
+    page.errors = []; page.on('pageerror', e => page.errors.push(e.message));
+    await context.route('**/*', r => new URL(r.request().url()).host === '127.0.0.1:8765' ? r.continue() : r.abort());
+    await page.goto(root + 'memory/#2026-12-27');
+    await page.waitForFunction(() => document.querySelector('h1.ref')?.textContent === '디모데후서 3:16-17');
+    assert.equal(await page.locator('#churchPicker').count(), 0);
+    assert.equal(await page.evaluate(() => localStorage.getItem('bb_church')), null);
+    await page.locator('#lang [data-l=en]').click();   // 언어를 먼저 바꿔도 처음 고른 교회가 내 교회
+    await page.locator('#churchSel').selectOption('sf');
+    await page.waitForFunction(() => document.querySelector('h1.ref')?.textContent === 'Proverbs 14:12-13');
+    assert.equal(await page.evaluate(() => localStorage.bb_church), 'sf');
+    await page.locator('#churchSel').focus();   // 교회 고르기에서 누른 화살표가 주를 옮기지 않는다
+    await page.locator('#churchSel').dispatchEvent('keydown', { key: 'ArrowRight', bubbles: true });
+    assert.equal(await page.locator('h1.ref').textContent(), 'Proverbs 14:12-13');
     return page;
   },
   async '새 창 발표 화면 닫기'(b) {
@@ -154,30 +216,38 @@ const cases = {
     return page;
   },
 };
-for (const size of [[320, 640], [360, 740], [390, 844], [700, 900], [820, 1180], [1280, 800]]) for (const lang of ['ko', 'en', 'es'])
-  cases['단추 모양 ' + size[0] + ' ' + lang] = async b => {
-    const page = await open(b, 'memory/', size, 'lacc', lang);
+for (const size of [[320, 640], [360, 740], [390, 844], [700, 900], [820, 1180], [1280, 800]]) for (const [church, lang] of [['lacc', 'ko'], ['lacc', 'en'], ['lacc', 'es'], ['sf', 'en'], ['corona', 'ko'], ['corona', 'en'], ['corona', 'es'], ['corona', 'zh']])
+  cases['단추 모양 ' + church + ' ' + size[0] + ' ' + lang] = async b => {
+    const page = await open(b, 'memory/', size, church, lang);
     await page.locator('h1.ref').waitFor();
     const back = page.locator('.bar .back'), box = await back.boundingBox();
     assert.equal(await back.innerText(), LABEL[lang][0]);
     assert.equal(await page.locator('.foot .back').innerText(), LABEL[lang][1]);
     assert.ok(box.height >= 48 && box.x >= 0 && box.x + box.width <= size[0]);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 ? 130 : 76));   // 머리말이 두 줄로 늘지 않는다
-    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/memory-' + size[0] + '-' + lang + '.png' });
+    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 || (church === 'corona' && size[0] < 390) ? 130 : 76));   // 머리말이 두 줄로 늘지 않는다(네 언어는 작은 휴대폰에서만 두 줄)
+    if (church === 'corona') for (const w of await page.locator('#lang button').evaluateAll(a => a.map(x => x.getBoundingClientRect().width))) assert.ok(w >= 40, '언어 단추 폭 ' + w);
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/memory-' + church + '-' + size[0] + '-' + lang + '.png' });
     return page;
   };
 
 (async () => {
   const browser = await chromium.launch(process.env.CI ? { channel: 'chrome' } : {});
   try {
-    const results = await Promise.allSettled(Object.entries(cases).map(async ([name, run]) => {
-      const page = await run(browser);
-      assert.deepEqual(page.errors, []);
-      await page.context().close();
-      return name;
+    // 한꺼번에 다 열면 느린 기기에서 시간 초과가 나 여섯 개씩 연다. 일부만: ONLY=낱말
+    const todo = Object.entries(cases).filter(([name]) => name.includes(process.env.ONLY || '')), results = [];
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      for (let c; (c = todo.shift());) {
+        const [name, run] = c;
+        try {
+          const page = await run(browser);
+          assert.deepEqual(page.errors, []);
+          await page.context().close();
+          results.push('');
+        } catch (e) { results.push(name + ': ' + e.stack); }
+      }
     }));
-    const bad = results.map((r, i) => r.status === 'rejected' ? Object.keys(cases)[i] + ': ' + r.reason.stack : '').filter(Boolean);
+    const bad = results.filter(Boolean);
     assert.deepEqual(bad, [], bad.join('\n'));
     console.log('memory-back: ' + results.length + '개 통과');
   } finally { await browser.close(); }
