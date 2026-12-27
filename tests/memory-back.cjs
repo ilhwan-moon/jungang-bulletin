@@ -197,6 +197,13 @@ const cases = {
     await page.waitForFunction(() => document.querySelector('h1.ref')?.textContent === '디모데후서 3:16-17');
     assert.equal(await page.locator('#churchPicker').count(), 0);
     assert.equal(await page.evaluate(() => localStorage.getItem('bb_church')), null);
+    await page.locator('#lang [data-l=en]').click();   // 언어를 먼저 바꿔도 처음 고른 교회가 내 교회
+    await page.locator('#churchSel').selectOption('sf');
+    await page.waitForFunction(() => document.querySelector('h1.ref')?.textContent === 'Proverbs 14:12-13');
+    assert.equal(await page.evaluate(() => localStorage.bb_church), 'sf');
+    await page.locator('#churchSel').focus();   // 교회 고르기에서 누른 화살표가 주를 옮기지 않는다
+    await page.locator('#churchSel').dispatchEvent('keydown', { key: 'ArrowRight', bubbles: true });
+    assert.equal(await page.locator('h1.ref').textContent(), 'Proverbs 14:12-13');
     return page;
   },
   async '새 창 발표 화면 닫기'(b) {
@@ -218,7 +225,8 @@ for (const size of [[320, 640], [360, 740], [390, 844], [700, 900], [820, 1180],
     assert.equal(await page.locator('.foot .back').innerText(), LABEL[lang][1]);
     assert.ok(box.height >= 48 && box.x >= 0 && box.x + box.width <= size[0]);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 ? 130 : 76));   // 머리말이 두 줄로 늘지 않는다
+    assert.ok((await page.locator('.bar').boundingBox()).height <= (size[0] < 360 || (church === 'corona' && size[0] < 390) ? 130 : 76));   // 머리말이 두 줄로 늘지 않는다(네 언어는 작은 휴대폰에서만 두 줄)
+    if (church === 'corona') for (const w of await page.locator('#lang button').evaluateAll(a => a.map(x => x.getBoundingClientRect().width))) assert.ok(w >= 40, '언어 단추 폭 ' + w);
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/memory-' + church + '-' + size[0] + '-' + lang + '.png' });
     return page;
   };

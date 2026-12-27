@@ -139,7 +139,7 @@
   var saved = null, legacy = false;
   try {
     saved = win.localStorage.getItem('bb_church');
-    for (var i = 0; i < win.localStorage.length; i++) { var k = win.localStorage.key(i) || ''; if (/^bb_/.test(k) && k !== 'bb_church') { legacy = true; break; } }
+    for (var i = 0; i < win.localStorage.length; i++) { var k = win.localStorage.key(i) || ''; if ((/^bb_/.test(k) && k !== 'bb_church') || k === 'mv_installed' || (k === 'mem_done' && !/^(\{\})?$/.test(win.localStorage.getItem(k) || ''))) { legacy = true; break; } }   // mv_installed·mem_done: 성구암송 앱만 쓰던 기기도 LA 성도
   } catch (e) {}
   var pick = resolve(win.location.search, saved, legacy);
   try { if (pick.persist) win.localStorage.setItem('bb_church', pick.defaultSlug); } catch (e) {}
@@ -148,6 +148,7 @@
   api.setDefault = function (slug) { if (!usable(slug)) return false; try { win.localStorage.setItem('bb_church', slug); } catch (e) { return false; } return true; };
   api.getDefault = function () { try { var d = win.localStorage.getItem('bb_church'); return usable(d) ? d : DEFAULT; } catch (e) { return DEFAULT; } };
   api.usable = usable;
+  api.firstVisit = !!pick.needPick;   // 아직 내 교회를 고른 적 없는 기기
   win.BULLETIN_CONFIG = build(win.BULLETIN_CONFIG, pick.slug, pick);
   win.ChurchRegistry = api;
   api.showPicker = function () { showPicker(win, win.location.search); };

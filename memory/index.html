@@ -51,9 +51,9 @@ a{color:var(--blue)}
 @media (max-width:420px){.seg button{padding:0 9px}.bar-in{gap:6px}.bar-in .ca-btn{width:40px;min-width:40px;height:40px}}
 @media (max-width:389px){.seg{padding:2px}.seg button{padding:0 5px}.bar-in{padding-inline:10px}.bar .back{padding:0 8px 0 7px;gap:5px;font-size:16px}}
 
-/* 언어가 네 개인 교회 */
-@media (max-width:420px){.seg.four button{padding:0 5px}.bar-in:has(.four){padding-inline:10px}.bar-in:has(.four) .back{padding:0 8px 0 7px;gap:5px;font-size:16px}}
-@media (max-width:389px){.seg.four button{padding:0 4px;font-size:13px}.seg.four~#acct .ca-btn{width:36px;min-width:36px}}
+/* 언어가 네 개인 교회: 휴대폰에서는 남는 폭을 단추가 나눠 갖고, 작은 휴대폰에서는 언어 줄을 아래로 내려 넓힌다 */
+@media (max-width:420px){.bar-in:has(.four){padding-inline:10px}.bar-in:has(.four) .back{padding:0 8px 0 7px;gap:5px;font-size:16px}.seg.four{flex:1 1 auto}.seg.four button{flex:1 1 auto;min-width:40px;padding:0 3px}}
+@media (max-width:389px){.seg.four{order:3;flex-basis:100%}}
 
 /* 이번 주 — 자연 사진 위의 말씀 */
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0a6fb8,#22b2e9)}
@@ -136,8 +136,8 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
     <div class="seg" role="group" aria-label="Language" id="lang">
       <button type="button" data-l="ko" lang="ko">한국어</button>
       <button type="button" data-l="en" lang="en">EN</button>
-      <button type="button" data-l="es" lang="es">ES</button>
       <button type="button" data-l="zh" lang="zh-CN" hidden>中文</button>
+      <button type="button" data-l="es" lang="es">ES</button>
     </div>
     <span id="acct" style="display:flex"></span>
   </div>
@@ -231,7 +231,7 @@ function pickLang(){
   let s=store('bb_lang');if(T[s])return own(s);
   const m=(document.cookie||'').match(/(?:^|;\s*)bb_lang=(ko|en|es|zh)/);if(m)return own(m[1]);
   for(const l of (navigator.languages||[navigator.language||'en'])){const p=String(l).slice(0,2).toLowerCase();if(LANGS.includes(p))return p}
-  return 'en';
+  return CH==='lacc'?'en':(CFG.DEFAULT_LANG||LANGS[0]);   // LA는 예전 그대로 영어, 다른 교회는 교회소식과 같은 언어
 }
 function saveLang(l){store('bb_lang',l);try{document.cookie='bb_lang='+l+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
 
@@ -411,12 +411,12 @@ function go(n){
   heroPool=poolFor(entryFor(base()).c[0]);render();setHero();
 }
 function goDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;go(weeksBetween(sundayOf(new Date()),sundayOf(parseIso(s))));return true}
-document.getElementById('churchSel').addEventListener('change',e=>{stopSay();location.href='?church='+e.target.value+location.hash});
+document.getElementById('churchSel').addEventListener('change',e=>{stopSay();if(REG.firstVisit)REG.setDefault(e.target.value);location.href='?church='+e.target.value+location.hash});
 document.getElementById('prevBtn').onclick=()=>go(off-1);
 document.getElementById('nextBtn').onclick=()=>go(off+1);
 document.getElementById('todayBtn').onclick=()=>go(0);
 document.getElementById('pickDate').addEventListener('change',e=>goDate(e.target.value));
-document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowLeft')go(off-1);if(e.key==='ArrowRight')go(off+1)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowLeft')go(off-1);if(e.key==='ArrowRight')go(off+1)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)go(0);else if(h!==iso(base()))goDate(h)});
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-l]');
