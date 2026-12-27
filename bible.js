@@ -103,10 +103,11 @@
 
   /* 매일 성경 앱 바로가기: 첫 장(절)으로 열림. 앱의 book은 0부터 시작하는 책 번호(이 표와 같은 순서) */
   var APP_URL = 'https://ilhwan-moon.github.io/bible/';
-  function appUrl(refs) {
-    var r = refs && refs[0];
-    if (!r || !(r.book >= 0 && r.book < BOOKS.length)) return APP_URL;
-    return APP_URL + '?book=' + r.book + '&chapter=' + r.c1 + (r.v1 ? '&verse=' + r.v1 : '');
+  // 중국어로 보면 본문도 중국어(和合本)로 열어 달라고 함께 보낸다
+  function appUrl(refs, lang) {
+    var r = refs && refs[0], zh = lang === 'zh' ? 'version=cuv' : '';
+    if (!r || !(r.book >= 0 && r.book < BOOKS.length)) return APP_URL + (zh && '?' + zh);
+    return APP_URL + '?book=' + r.book + '&chapter=' + r.c1 + (r.v1 ? '&verse=' + r.v1 : '') + (zh && '&' + zh);
   }
 
   /* 개역한글 본문 불러오기 */

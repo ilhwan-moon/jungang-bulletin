@@ -430,7 +430,7 @@
     var txt = esc(nbh(ref));
     if (!refLinks || !window.BibleReader) return txt;
     var refs = window.BibleReader.parse(String(ref));
-    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
+    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
   function has(v) { return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
   function fromTag(from) { return from && from !== state.lang ? ' <small class="from">' + esc(fmt(t('fromLang'), { lang: LANG_NAME[from] })) + '</small>' : ''; }
@@ -707,7 +707,7 @@
     $('scriptureRow').hidden = !has(scr.v);
     var sRefs = has(scr.v) && window.BibleReader ? BibleReader.parse(String(scr.v)) : [];
     $('heroActs').hidden = !sRefs.length;
-    if (sRefs.length) $('readScripture').href = BibleReader.appUrl(sRefs);
+    if (sRefs.length) $('readScripture').href = BibleReader.appUrl(sRefs, state.lang);
     $('readScripture').lastElementChild.removeAttribute('data-i18n');   // 저장된 예전 화면 파일이면 글자 크기를 바꿀 때 덮어쓴다
     $('readScripture').lastElementChild.innerHTML = '<span class="read-l">' + esc(t('readScripture')) + '</span><span class="read-ref">' + esc(fmt(t('readRef'), { ref: nbh(scr.v) })) + '</span>';
     $('sec-sermon').classList.toggle('has-ref', !!sRefs.length);
@@ -1058,7 +1058,7 @@
         var lb = BibleReader.label(r, state.lang), id = cur.key + '|' + BibleReader.label(r, 'ko'), on = tileOn(cur, r);
         if (on) got++;
         var m = lb.match(/^(.*?)\s*(\d[\d\s:\-–,]*\S*)$/) || [null, lb, ''];
-        return '<div class="rd-tile' + (on ? ' on' : '') + '"><a class="rd-go" href="' + esc(BibleReader.appUrl([r])) + '" target="_blank" rel="noopener" title="' + esc(t('readOpen')) + '"><small>' + esc(m[1]) + '</small><b>' + esc(m[2] || '') + '</b></a>' +
+        return '<div class="rd-tile' + (on ? ' on' : '') + '"><a class="rd-go" href="' + esc(BibleReader.appUrl([r], state.lang)) + '" target="_blank" rel="noopener" title="' + esc(t('readOpen')) + '"><small>' + esc(m[1]) + '</small><b>' + esc(m[2] || '') + '</b></a>' +
           '<button type="button" class="chk" data-rchk="' + esc(id) + '" data-ri="' + cur.refs.indexOf(r) + '" aria-pressed="' + on + '" aria-label="' + esc(lb + ' ' + t('readMark')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
       }).join('');
       var pct = Math.round(got * 100 / cur.refs.length);
