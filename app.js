@@ -786,6 +786,9 @@
     if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
     state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
+    // 성구암송 앱이 있는 교회(LA)는 이번 주 말씀과 앱 링크만 보인다(자료를 받기 전에도 같게). 지난주·다음 주·연습은 앱에 있다. 앱이 없는 교회는 그대로 둔다
+    var memOnly = CFG.MEMORY !== false;
+    if (memOnly) state.practice = false;
     // 성구암송에서 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
     if (wk) $('memoryAppLink').href = 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
@@ -796,18 +799,18 @@
     state.memUrl = verseUrl(mr.v);
     renderVerse(mt.v || '');
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v, true) + fromTag(mr.from || mt.from) : '';
-    $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
+    $('practiceBtn').hidden = memOnly || !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
     $('memoryTheme').hidden = !has(th.v);
     var lt = field('memoryLastText'), lr = field('memoryLastRef'), mlast = memParts(wk, -1);
     if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
-    $('memoryLastBlock').hidden = !has(lt.v);
+    $('memoryLastBlock').hidden = memOnly || !has(lt.v);
     $('memoryLastText').innerHTML = verseLink(lt.v, verseUrl(lr.v));
     $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + refLink(lr.v, true) : '';
     var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
     if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
-    $('memoryNextBlock').hidden = !has(nt.v);
+    $('memoryNextBlock').hidden = memOnly || !has(nt.v);
     $('memoryNextText').innerHTML = verseLink(nt.v, verseUrl(nr.v));
     $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + refLink(nr.v, true) : '';
 
