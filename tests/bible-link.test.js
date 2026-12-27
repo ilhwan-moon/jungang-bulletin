@@ -16,3 +16,7 @@ assert.strictEqual(B.appUrl(B.parse('Romans 8:22-23'), 'en'), U + '?book=44&chap
 // 성구암송 목록의 모든 구절이 매일 성경 링크로 이어진다('요한1서' 표기 포함)
 assert.strictEqual(B.appUrl(B.parse('요한1서 1:5')), U + '?book=61&chapter=1&verse=5');
 require('../memory/data.json').entries.forEach(e => e.r.forEach(r => assert.strictEqual(B.parse(r).length, 1, r)));
+// 암송 말씀: 교회소식 언어의 번역으로 연다. 다른 링크는 예전 그대로
+[['ko', 'krv'], ['en', 'kjv'], ['es', 'rvr'], ['zh', 'cuv']].forEach(([l, v]) =>
+  assert.strictEqual(B.appUrl(B.parse('요 3:16'), l, true), U + '?book=42&chapter=3&verse=16&version=' + v));
+assert.strictEqual(B.appUrl(B.parse('요 3:16'), 'ko'), U + '?book=42&chapter=3&verse=16');

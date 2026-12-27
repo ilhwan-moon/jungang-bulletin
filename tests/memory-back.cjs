@@ -118,7 +118,12 @@ const cases = {
     assert.ok((await page.locator('#memoryAppLink').boundingBox()).height >= 48);
     for (const w of ['Last', 'Next']) await page.locator('#memory' + w + 'Block summary').click();
     for (const id of ['memoryText', 'memoryRef', 'memoryLastText', 'memoryLastRef', 'memoryNextText', 'memoryNextRef'])
-      assert.match(await page.locator('#' + id + ' a').getAttribute('href'), /^https:\/\/ilhwan-moon\.github\.io\/bible\/\?book=\d+&chapter=\d+&verse=\d+$/);
+      assert.match(await page.locator('#' + id + ' a').getAttribute('href'), /^https:\/\/ilhwan-moon\.github\.io\/bible\/\?book=\d+&chapter=\d+&verse=\d+&version=krv$/);
+    for (const [lang, version] of [['en', 'kjv'], ['es', 'rvr'], ['ko', 'krv']]) {   // 교회소식 언어를 바꾸면 링크도 그 언어 본문으로
+      await page.evaluate(l => document.querySelector('[data-lang="' + l + '"]').click(), lang);
+      for (const id of ['memoryText', 'memoryRef', 'memoryLastText', 'memoryNextText'])
+        await page.waitForFunction(([id, v]) => new URL(document.querySelector('#' + id + ' a').href).searchParams.get('version') === v, [id, version]);
+    }
     if (process.env.SHOTS) for (const w of [320, 390, 820, 1280]) {
       await page.setViewportSize({ width: w, height: 1400 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -451,12 +451,12 @@
     var txt = esc(nbh(ref));
     if (!(refLinks || always) || !window.BibleReader) return txt;
     var refs = window.BibleReader.parse(String(ref));
-    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
+    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang, always)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
   // 암송 말씀 → 매일 성경 그 장·절
   function verseUrl(ref) {
     var refs = has(ref) && window.BibleReader ? window.BibleReader.parse(String(ref)) : [];
-    return refs.length ? window.BibleReader.appUrl(refs, state.lang) : '';
+    return refs.length ? window.BibleReader.appUrl(refs, state.lang, true) : '';   // 보고 있는 언어의 본문으로
   }
   function verseLink(text, url) {
     return url && has(text) ? '<a class="verse-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text || '');
