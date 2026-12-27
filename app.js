@@ -251,6 +251,27 @@
     fetch('memory/data.json?t=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.entries) { state.mem = d; render(); } }).catch(function () {});
   }
+  // 성구암송에 다녀오면 누르던 자리로 돌아온다. 화면이 새로 열린 경우(사진·영상이 늦게 채워짐)에만 잠깐 자리를 맞추고, 손을 대면 멈춘다.
+  var memReturn = null;
+  try {
+    var nav0 = performance.getEntriesByType('navigation')[0];
+    if (/\/memory\/(index\.html)?([?#]|$)/.test(document.referrer) || (nav0 && nav0.type === 'back_forward')) {
+      var spot = sessionStorage.getItem('bb_memSpot');
+      if (spot !== null && isFinite(spot)) memReturn = { top: Number(spot), until: 0 };
+    }
+    sessionStorage.removeItem('bb_memSpot');
+  } catch (e) {}
+  function stopMemReturn() { memReturn = null; }
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopMemReturn, { passive: true }); });
+  function keepMemSpot() {
+    var a = $('memoryAppLink');
+    if (!memReturn || !a.offsetParent) return;
+    if (!memReturn.until) memReturn.until = Date.now() + 2500;
+    if (Date.now() > memReturn.until) { memReturn = null; return; }
+    var gap = a.getBoundingClientRect().top - memReturn.top;
+    if (Math.abs(gap) > 2) window.scrollBy({ top: gap, behavior: 'instant' });
+    clearTimeout(keepMemSpot.t); keepMemSpot.t = setTimeout(keepMemSpot, 150);
+  }
   function memParts(iso, add) {
     if (!state.mem || !window.MemoryData || !iso) return null;
     return MemoryData.parts(MemoryData.entryFor(state.mem, MemoryData.addWeeks(MemoryData.sundayISO(iso), add)), state.lang);
@@ -757,8 +778,10 @@
     if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
     state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
-    if (wk) $('memoryAppLink').href = 'memory/#' + MemoryData.sundayISO(wk);
+    // 성구암송에서 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
+    if (wk) $('memoryAppLink').href = 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
+    if (mcur && showMem && memReturn) setTimeout(keepMemSpot, 0);
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
@@ -1477,6 +1500,8 @@
     if (!$('setDialog').open && !store('bb_setup') && !(CFG.CHURCH && CFG.CHURCH.visiting)) openSettings(true);
   }, 700);
   $('sizeHintClose').addEventListener('click', function () { $('sizeHint').hidden = true; store('bb_hint', '1'); });
+  $('memoryAppLink').addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.setItem('bb_memSpot', String(Math.round(this.getBoundingClientRect().top))); } catch (e) {} });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.removeItem('bb_memSpot'); } catch (x) {} } });
   $('prevWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i < state.weeks.length - 1) load(state.weeks[i + 1]); });
   $('nextWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i > 0) load(state.weeks[i - 1]); });
   // 대강당 스크린용 발표 화면 (새 창): 한국어 → 스페인어 → 영어

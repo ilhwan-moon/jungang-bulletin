@@ -181,7 +181,16 @@
   }
   document.addEventListener('fullscreenchange', function () { $('fsBtn').textContent = document.fullscreenElement ? C.exitFs : C.fs; setTimeout(function () { fitAll(); go(current()); }, 250); });
   $('fsBtn').addEventListener('click', toggleFs);
-  $('closeBtn').addEventListener('click', function () { window.close(); });
+  $('closeBtn').addEventListener('click', function () {
+    window.close();
+    // 휴대폰 홈 화면 앱처럼 새 창이 아니라 같은 화면에서 열렸으면 창이 닫히지 않는다 → 보던 교회소식으로 돌아간다
+    setTimeout(function () {
+      var p = new URLSearchParams(), c = params.get('church'), w = params.get('week');
+      if (c) p.set('church', c);
+      if (w) p.set('week', w);
+      location.href = './?' + p.toString();
+    }, 300);
+  });
   // 언어 바로가기: 그 언어의 「지난주」 화면으로
   document.querySelectorAll('#ctrl [data-jump]').forEach(function (b) {
     b.addEventListener('click', function () {
