@@ -13,6 +13,7 @@
   env = env || {};
   var DEFAULT = 'lacc';
   // 새 교회 값은 일환님 확인 후 채운다(정식 이름·출처·유튜브). name은 임시 표기.
+  // MEMORY: false = 성구암송 일정이 아직 없는 교회. 일정은 memory/data.json 의 churches[슬러그](기준 주)에 넣는다.
   // APP_NAME: 홈 화면 바로가기 이름. 화면 언어와 상관없이 영어 하나만 쓴다(manifest.*.webmanifest의 short_name과 같아야 한다).
   var CHURCHES = {
     lacc: { status: 'active', name: null, APP_NAME: 'LA Central' },   // config.js 값을 그대로 사용
@@ -20,14 +21,14 @@
     // 비워 둔 값(API_URL·DRIVE_FOLDER_ID·ADMIN_EMAILS)은 나중에 채우면 된다. API_URL이 비어 있으면 예시 화면(SAMPLE_URL).
     // 공용 Firebase(bible-app-c778a)를 쓰되 CHURCH_ID로 데이터를 나눈다(교회 간 읽기·쓰기 분리).
     sf: { status: 'active', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
-      APP_NAME: 'SF Church', API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: 'data/sf/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchsf', MEMORY: false, PLAN: false, PARSER: 'generic',
+      APP_NAME: 'SF Church', API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: 'data/sf/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchsf', PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json', COVER_LANGS: ['ko', 'en'],   // 영상 그림에 설교 제목이 적혀 있는 언어
       CHURCH_ID: 'sf', DRIVE_FOLDER_ID: '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK', ADMIN_EMAILS: [] },
     lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
       APP_NAME: 'Las Vegas Church', API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
     // 코로나: 한·영·중(간체)·스 4개 언어. 교회가 링크로 공개한 드라이브 폴더의 Word 주보를 GitHub Actions(corona-bulletin.yml)가 읽어 DATA_URL 파일로 만든다.
     corona: { status: 'active', name: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' },
-      APP_NAME: 'Corona Church', API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', MEMORY: false, PLAN: false, PARSER: 'generic',
+      APP_NAME: 'Corona Church', API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en', 'zh', 'es'], REF_LINKS: true, SERVE_NAMES: false, NEWS_TITLES: true,   // NEWS_TITLES: 소식이 「제목 — 내용」 꼴
       CHURCH_ID: 'corona', COVER_LANGS: ['ko', 'es'], COVER_BY_TITLE: true,   // 그림 속 언어가 주마다 달라 영상 제목에도 있을 때만 제목 글을 뺀다
       DRIVE_FOLDER_ID: '1gyAwWfJhyqiVD__JstFLS154bhNysDDC', ADMIN_EMAILS: [] },
@@ -71,7 +72,7 @@
     cfg.CHURCH = { slug: slug, status: c.status, key: slug === DEFAULT ? '' : slug + '_',
       defaultSlug: pick ? pick.defaultSlug : slug, visiting: !!(pick && pick.visiting) };
     cfg.PENDING = c.status !== 'active';
-    cfg.PICK = !!(pick && pick.needPick);   // 처음 방문자: 교회 선택 화면만 보이고 앱 데이터는 읽지 않는다
+    cfg.PICK = !!(pick && pick.needPick) && !cfg.NO_PICK;   // 처음 방문자: 교회 선택 화면만 보이고 앱 데이터는 읽지 않는다. NO_PICK(성구암송 앱)은 선택 화면 없이 LA로 열고 화면 안에서 고른다
     return cfg;
   }
   function list() { return Object.keys(CHURCHES).map(function (s) { return { slug: s, status: CHURCHES[s].status, name: CHURCHES[s].name }; }); }

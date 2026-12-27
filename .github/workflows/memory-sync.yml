@@ -30,10 +30,12 @@ jobs:
           node-version: 20
       - name: 주보 암송 구절과 비교해 기준 주 갱신
         run: |
-          URL=$(grep "API_URL" config.js | grep -o "https://script.google.com[^']*" | head -1)
-          # 한국어 주보 내용은 원문을 lacc-parser.js로 분석해야 나온다 (웹앱은 원문만 보냄)
-          node scripts/fetch_bulletins.js "$URL" > "$RUNNER_TEMP/bulletins.json"
-          python3 scripts/sync_memory.py --file "$RUNNER_TEMP/bulletins.json" --data memory/data.json
+          # 한 교회 주보를 못 읽어도 다른 교회는 맞춘다(못 읽은 교회는 마지막에 실패로 알린다)
+          for c in lacc sf corona; do
+            if node scripts/fetch_bulletins.js $c > "$RUNNER_TEMP/$c.json" && python3 scripts/sync_memory.py --church $c --file "$RUNNER_TEMP/$c.json" --data memory/data.json; then :
+            else FAILED="$FAILED $c"; fi
+          done
+          echo "FAILED=$FAILED" >> "$GITHUB_ENV"
       - name: Commit and publish
         run: |
           if git diff --quiet -- memory/data.json; then echo "no change"; exit 0; fi
@@ -44,3 +46,8 @@ jobs:
           git commit -m "성구암송 기준 주를 주보에 맞춰 자동 갱신"
           git push origin HEAD:main
           git push -f origin HEAD:gh-pages
+      - name: 못 읽은 교회 알림
+        # 잠깐의 오류로 메일이 되풀이되지 않게 하루 한 번(또는 직접 실행 때)만 실패로 표시한다
+        if: env.FAILED != '' && (github.event_name != 'schedule' || github.event.schedule == '29 14 * * *')
+        run: |
+          echo "주보를 읽지 못한 교회:$FAILED"; exit 1

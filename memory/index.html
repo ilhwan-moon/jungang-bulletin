@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주간 성구암송 · LA 중앙교회</title>
-<meta name="description" content="LA 중앙교회 주간 성구암송 — 지난주 · 이번주 · 다음주 말씀 (한국어 · English · Español)">
+<title>주간 성구암송</title>
+<meta name="description" content="주간 성구암송 — 지난주 · 이번주 · 다음주 말씀 (한국어 · English · Español · 中文)">
 <meta name="theme-color" content="#005599">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,6 +22,7 @@
 /* 생명의말씀선교회 홈페이지 색 — 진한 파랑 · 하늘색 · 연회색 바탕. 밝은 화면 고정 */
 :root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#1f2933;--ink2:#4a5662;--muted:#6c7683;--line:#dde3ea;--blue:#005599;--blue2:#0066ad;--sky:#22b2e9;--red:#d0341c;--focus:#ffb703;
   --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif}
+html[lang^=zh]{--serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;--sans:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -49,6 +50,10 @@ a{color:var(--blue)}
 @media (max-width:719px){.bar .brand{display:none}}
 @media (max-width:420px){.seg button{padding:0 9px}.bar-in{gap:6px}.bar-in .ca-btn{width:40px;min-width:40px;height:40px}}
 @media (max-width:389px){.seg{padding:2px}.seg button{padding:0 5px}.bar-in{padding-inline:10px}.bar .back{padding:0 8px 0 7px;gap:5px;font-size:16px}}
+
+/* 언어가 네 개인 교회 */
+@media (max-width:420px){.seg.four button{padding:0 5px}.bar-in:has(.four){padding-inline:10px}.bar-in:has(.four) .back{padding:0 8px 0 7px;gap:5px;font-size:16px}}
+@media (max-width:389px){.seg.four button{padding:0 4px;font-size:13px}.seg.four~#acct .ca-btn{width:36px;min-width:36px}}
 
 /* 이번 주 — 자연 사진 위의 말씀 */
 .hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0a6fb8,#22b2e9)}
@@ -117,6 +122,8 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
 .ins-box .ok{border:0;background:var(--blue);color:#fff;border-radius:12px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer}
 .ins-arrow{text-align:center;font-size:28px;color:var(--blue);animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
+.ch-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:28px 0 0;color:var(--ink2);font-size:16px}
+.ch-pick select{font:inherit;font-weight:500;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;max-width:70vw}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin:28px 0 0;line-height:1.8}
 .foot a{white-space:nowrap}
 </style>
@@ -125,11 +132,12 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
 <header class="bar">
   <div class="bar-in">
     <a class="back" href="../" data-back><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg><span id="backL">교회소식</span></a>
-    <a class="brand" href="../" data-back><img src="../logo.png" alt="" width="40" height="40"><div><div class="bn" id="church">LA 중앙교회</div><div class="bs" id="brand">주간 성구암송</div></div></a>
+    <a class="brand" href="../" data-back><img src="../logo.png" alt="" width="40" height="40"><div><div class="bn" id="church"></div><div class="bs" id="brand">주간 성구암송</div></div></a>
     <div class="seg" role="group" aria-label="Language" id="lang">
       <button type="button" data-l="ko" lang="ko">한국어</button>
       <button type="button" data-l="en" lang="en">EN</button>
       <button type="button" data-l="es" lang="es">ES</button>
+      <button type="button" data-l="zh" lang="zh-CN" hidden>中文</button>
     </div>
     <span id="acct" style="display:flex"></span>
   </div>
@@ -147,32 +155,50 @@ dialog::backdrop{background:rgba(10,30,60,.45)}
     <button type="button" id="nextBtn"><span id="nextL"></span> ›</button>
   </div>
   <div class="side" id="side"></div>
+  <p class="ch-pick"><label for="churchSel" id="churchL"></label><select id="churchSel"></select></p>
   <p class="foot" id="foot"></p>
   <p style="text-align:center"><button type="button" class="instBtn" id="instBtn" hidden></button></p>
 </main>
 <dialog id="insDlg"><div class="ins-box"><p class="ins-title" id="insTitle"></p><ol class="ins-steps" id="insSteps"></ol><div class="ins-arrow" id="insArrow" aria-hidden="true">↓</div><button type="button" class="ok" id="insOk"></button></div></dialog>
 
 <script src="../account.js"></script>
+<script src="../config.js"></script>
+<script>window.BULLETIN_CONFIG.NO_PICK=true;window.BULLETIN_CONFIG.DEFAULT_LANG=''</script>
+<script src="../churches.js"></script>
+<script src="../memory-data.js"></script>
 <script>
 {
 const T={
-  ko:{church:'LA 중앙교회',brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',inst:'홈 화면에 추가',instSub:'앱처럼 한 번에 열 수 있어요',instGo:'추가 방법 보기',later:'나중에',ok:'확인',installed:'홈 화면에 추가되었습니다',
+  ko:{brand:'주간 성구암송',last:'지난주',cur:'이번 주 암송',next:'다음주',hide:'가리고 외우기',show:'전체 보기',copy:'복사',copied:'복사했어요',tap:'가려진 낱말을 누르면 보입니다',photo:'다른 풍경',inst:'홈 화면에 추가',instSub:'앱처럼 한 번에 열 수 있어요',instGo:'추가 방법 보기',later:'나중에',ok:'확인',installed:'홈 화면에 추가되었습니다',
     ios:['🍎 아이폰 (사파리)',['화면 아래 <b>주소창 왼쪽 아이콘</b> {menu} 을 누르세요','메뉴에서 <b>「공유」</b> {share} 를 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!<small>홈 화면에 「성구암송」 아이콘이 생깁니다</small>']],
     iosChrome:['🍎 아이폰 (크롬)',['주소창 <b>오른쪽 공유 버튼</b> {share} 을 누르세요','목록을 위로 올려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!']],
     and:['🤖 안드로이드 (크롬)',['크롬 오른쪽 위 <b>⋮ (점 3개)</b> 를 누르세요','<b>「홈 화면에 추가」</b> 또는 <b>「앱 설치」</b>를 누르세요','<b>「설치」</b>(또는 「추가」)를 누르면 끝!']],
-    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',foot:'성경: 개역한글 · King James Version · Reina-Valera 1909 · 매주 일요일에 다음 구절로 넘어갑니다',back:'교회소식',home:'교회소식으로 돌아가기',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.',memo:'외웠어요',memoDone:'✓ 외웠어요'},
-  en:{church:'LA Central Church',brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',inst:'Add to Home Screen',instSub:'Open it like an app, in one tap',instGo:'Show me how',later:'Later',ok:'OK',installed:'Added to Home Screen',
+    inapp:['먼저 사파리/크롬으로 열어 주세요',['카톡 등 앱 안에서는 추가가 안 됩니다. 오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요','<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요','열린 화면에서 <b>「홈 화면에 추가」</b> 버튼을 다시 누르세요']],say:'▶ 읽어주기',stop:'■ 멈춤',prev:'이전 주',nextW:'다음 주',today:'오늘',pick:'날짜로 찾기',before:'그 전 주',after:'그 다음 주',bibles:'성경',weekly:'매주 일요일에 다음 구절로 넘어갑니다',pickChurch:'교회',back:'교회소식',home:'교회소식으로 돌아가기',credit:'사진',err:'말씀을 불러오지 못했습니다. 새로고침 해 주세요.',memo:'외웠어요',memoDone:'✓ 외웠어요'},
+  en:{brand:'Weekly Memory Verse',last:'Last week',cur:'This week',next:'Next week',hide:'Hide words',show:'Show all',copy:'Copy',copied:'Copied',tap:'Tap a hidden word to reveal it',photo:'New scenery',inst:'Add to Home Screen',instSub:'Open it like an app, in one tap',instGo:'Show me how',later:'Later',ok:'OK',installed:'Added to Home Screen',
     ios:['🍎 iPhone (Safari)',['Tap the <b>icon left of the address bar</b> {menu} at the bottom','Tap <b>“Share”</b> {share} in the menu','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     iosChrome:['🍎 iPhone (Chrome)',['Tap the <b>Share button</b> {share} at the right of the address bar','Scroll up and tap <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> at the top right. Done!']],
     and:['🤖 Android (Chrome)',['Tap <b>⋮ (3 dots)</b> at the top right of Chrome','Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>','Tap <b>“Install”</b> (or “Add”). Done!']],
-    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',foot:'Scripture: King James Version · Reina-Valera 1909 · Korean Revised Version · A new verse begins every Sunday',back:'Church news',home:'Back to church news',credit:'Photos',err:'Could not load the verses. Please refresh.',memo:'Memorized',memoDone:'✓ Memorized'},
-  es:{church:'LA Central Church',brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',inst:'Agregar a inicio',instSub:'Ábralo como una app, con un toque',instGo:'Ver cómo',later:'Después',ok:'Entendido',installed:'Agregado a la pantalla de inicio',
+    inapp:['Please open in Safari/Chrome first',['It can’t be added from inside apps like KakaoTalk. Tap the <b>menu</b> at the top (or bottom) right','Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>','Then tap <b>“Add to Home Screen”</b> again']],say:'▶ Read aloud',stop:'■ Stop',prev:'Previous',nextW:'Next',today:'Today',pick:'Go to date',before:'Week before',after:'Week after',bibles:'Scripture',weekly:'A new verse begins every Sunday',pickChurch:'Church',back:'Church news',home:'Back to church news',credit:'Photos',err:'Could not load the verses. Please refresh.',memo:'Memorized',memoDone:'✓ Memorized'},
+  es:{brand:'Versículo semanal',last:'Semana pasada',cur:'Esta semana',next:'Próxima semana',hide:'Ocultar palabras',show:'Ver todo',copy:'Copiar',copied:'Copiado',tap:'Toque una palabra oculta para verla',photo:'Otro paisaje',inst:'Agregar a inicio',instSub:'Ábralo como una app, con un toque',instGo:'Ver cómo',later:'Después',ok:'Entendido',installed:'Agregado a la pantalla de inicio',
     ios:['🍎 iPhone (Safari)',['Toque el <b>ícono a la izquierda de la barra de dirección</b> {menu} abajo','Toque <b>«Compartir»</b> {share} en el menú','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     iosChrome:['🍎 iPhone (Chrome)',['Toque el <b>botón Compartir</b> {share} a la derecha de la barra','Deslice y toque <b>«Agregar a inicio»</b>','Toque <b>«Agregar»</b> arriba a la derecha. ¡Listo!']],
     and:['🤖 Android (Chrome)',['Toque <b>⋮ (3 puntos)</b> arriba a la derecha en Chrome','Toque <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>','Toque <b>«Instalar»</b> (o «Agregar»). ¡Listo!']],
-    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',foot:'Biblia: Reina-Valera 1909 · King James Version · Versión coreana revisada · Cada domingo comienza un nuevo versículo',back:'Noticias',home:'Volver a las noticias de la iglesia',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.',memo:'Memorizado',memoDone:'✓ Memorizado'}
+    inapp:['Primero ábralo en Safari/Chrome',['No se puede agregar desde apps como KakaoTalk. Toque el <b>menú</b> arriba (o abajo) a la derecha','Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>','Luego toque <b>«Agregar a inicio»</b> otra vez']],say:'▶ Escuchar',stop:'■ Detener',prev:'Anterior',nextW:'Siguiente',today:'Hoy',pick:'Ir a fecha',before:'Semana anterior',after:'Semana siguiente',bibles:'Biblia',weekly:'Cada domingo comienza un nuevo versículo',pickChurch:'Iglesia',back:'Noticias',home:'Volver a las noticias de la iglesia',credit:'Fotos',err:'No se pudieron cargar los versículos. Actualice la página.',memo:'Memorizado',memoDone:'✓ Memorizado'},
+  zh:{brand:'每周背诵经文',last:'上周',cur:'本周背诵',next:'下周',hide:'遮住背诵',show:'全部显示',copy:'复制',copied:'已复制',tap:'点按被遮住的字即可显示',photo:'换个风景',inst:'添加到主屏幕',instSub:'像应用一样一键打开',instGo:'查看添加方法',later:'以后再说',ok:'知道了',installed:'已添加到主屏幕',
+    ios:['🍎 iPhone（Safari）',['点按屏幕底部<b>地址栏左侧的图标</b> {menu}','在菜单中点按<b>“共享”</b> {share}','向上滑动并点按<b>“添加到主屏幕”</b>','点按右上角的<b>“添加”</b>即可完成！']],
+    iosChrome:['🍎 iPhone（Chrome）',['点按地址栏<b>右侧的共享按钮</b> {share}','向上滑动并点按<b>“添加到主屏幕”</b>','点按右上角的<b>“添加”</b>即可完成！']],
+    and:['🤖 安卓（Chrome）',['点按 Chrome 右上角的<b>⋮（三个点）</b>','点按<b>“添加到主屏幕”</b>或<b>“安装应用”</b>','点按<b>“安装”</b>（或“添加”）即可完成！']],
+    inapp:['请先用 Safari 或 Chrome 打开',['在 KakaoTalk、微信等应用内无法添加。请点按右上角（或底部）的<b>菜单</b>','点按<b>“在浏览器中打开”</b>或<b>“在 Safari 中打开”</b>','在打开的页面中再次点按<b>“添加到主屏幕”</b>']],say:'▶ 朗读',stop:'■ 停止',prev:'上一周',nextW:'下一周',today:'今天',pick:'按日期查找',before:'前一周',after:'后一周',bibles:'圣经',weekly:'每个主日更换新的经文',pickChurch:'教会',back:'教会消息',home:'返回教会消息',credit:'图片',err:'无法加载经文，请刷新页面。',memo:'已背诵',memoDone:'✓ 已背诵'}
 };
-const LI={ko:0,en:1,es:2},LOC={ko:'ko-KR',en:'en-US',es:'es-ES'};
+const LOC={ko:'ko-KR',en:'en-US',es:'es-ES',zh:'zh-CN'},LI={ko:0,en:1,es:2,zh:3};
+const BIBLE={ko:'개역한글',en:'King James Version',es:'Reina-Valera 1909',zh:'和合本 1919'};
+
+/* 교회: 앱은 하나이고, 들어온 교회(?church= → 내 교회 → LA)의 차례와 언어로 보인다. 규칙은 교회소식과 같다(../churches.js) */
+const CFG=window.BULLETIN_CONFIG,REG=window.ChurchRegistry;
+const CH=CFG.CHURCH.slug,LANGS=CFG.LANGS||['ko','en','es'];
+/* 홈 화면 바로가기는 둘러보는 교회가 아니라 내 교회로 열린다(아이폰은 바로가기의 저장 공간이 따로라 주소에 교회를 적어 둔다) */
+if(CFG.CHURCH.defaultSlug!=='lacc')document.querySelector('link[rel=manifest]').href='manifest.'+CFG.CHURCH.defaultSlug+'.webmanifest';
+const churchName=n=>n[lang]||(lang==='zh'&&n.en)||n.ko;
 
 /* 자연 사진 (Unsplash, 무료 사용) — 주제별 묶음 */
 const P={
@@ -200,16 +226,18 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 /* 언어: 주보와 같은 기억(bb_lang)을 함께 씁니다 → ?lang= → 전에 고른 언어 → 브라우저 언어 */
 function pickLang(){
   const q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2);
-  if(T[q]){saveLang(q);return q}
-  let s=store('bb_lang');if(T[s])return s;
-  const m=(document.cookie||'').match(/(?:^|;\s*)bb_lang=(ko|en|es)/);if(m)return m[1];
-  for(const l of (navigator.languages||[navigator.language||'en'])){const p=String(l).slice(0,2).toLowerCase();if(T[p])return p}
+  const own=l=>LANGS.includes(l)?l:l==='zh'?'en':(CFG.DEFAULT_LANG||LANGS[0]);   // 이 교회에 없는 언어면 교회소식과 같은 언어로(고른 언어는 그대로 기억)
+  if(LANGS.includes(q)){saveLang(q);return q}
+  let s=store('bb_lang');if(T[s])return own(s);
+  const m=(document.cookie||'').match(/(?:^|;\s*)bb_lang=(ko|en|es|zh)/);if(m)return own(m[1]);
+  for(const l of (navigator.languages||[navigator.language||'en'])){const p=String(l).slice(0,2).toLowerCase();if(LANGS.includes(p))return p}
   return 'en';
 }
 function saveLang(l){store('bb_lang',l);try{document.cookie='bb_lang='+l+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
 
-/* 「외웠어요」: 주(일요일 날짜)마다 표시. 로그인하면 구글 계정에 저장돼 다른 기기와 같습니다 (account.js) */
+/* 「외웠어요」: 교회와 주(일요일 날짜)마다 표시. LA는 예전 그대로 날짜만, 다른 교회는 앞에 슬러그를 붙인다(같은 주라도 말씀이 다르다). 로그인하면 구글 계정에 저장돼 다른 기기와 같습니다 (account.js) */
 let done=(()=>{try{return JSON.parse(store('mem_done')||'{}')||{}}catch(e){return {}}})();
+const doneKey=sun=>(CH==='lacc'?'':CH+'_')+iso(sun);
 function saveDone(){store('mem_done',JSON.stringify(done));if(window.ChurchAccount)ChurchAccount.save({done})}
 let lang=pickLang(),data=null,off=0,hide={'-1':false,'0':false,'1':false},heroPool=[],heroIdx=0,flip=false;
 const pad=n=>String(n).padStart(2,'0');
@@ -219,14 +247,11 @@ const sundayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay());
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const base=()=>addDays(sundayOf(new Date()),7*off);
 const weeksBetween=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/(7*864e5));
-function entryFor(sun){
-  const N=data.entries.length,wk=iso(sun);
-  const an=data.anchors.slice().sort((a,b)=>a.week<b.week?1:-1);
-  const a=an.find(x=>x.week<=wk)||an[an.length-1];
-  return data.entries[((a.index+weeksBetween(parseIso(a.week),sun))%N+N)%N];
-}
+const entryFor=sun=>MemoryData.entryFor(data,iso(sun),CH);
 function range(sun){const f=new Intl.DateTimeFormat(LOC[lang],{month:'short',day:'numeric'});return f.format(sun)+' – '+f.format(addDays(sun,6))}
-const words=t=>esc(t).split(/(\s+)/).map(w=>!w||/^\s+$/.test(w)?w:'<span class="w">'+w.charAt(0)+'<i>'+w.slice(1)+'</i></span>').join('');
+/* 중국어는 띄어쓰기가 없어 세 글자씩 나누고, 문장 부호는 가리지 않는다 */
+const split=t=>lang==='zh'?t.match(/[\u4e00-\u9fff]{1,3}|[^\u4e00-\u9fff]+/g)||[]:t.split(/(\s+)/);
+const words=t=>split(esc(t)).map(w=>!w||/^\s+$/.test(w)||(lang==='zh'&&!/[\u4e00-\u9fff]/.test(w))?w:'<span class="w">'+w.charAt(0)+'<i>'+w.slice(1)+'</i></span>').join('');
 const verses=(e,mask)=>e.v.map(v=>'<p><span class="vn">'+esc(v.v.split(':')[1])+'</span>'+(mask?words(v[lang]):esc(v[lang]))+'</p>').join('');
 
 function setHero(){
@@ -267,12 +292,16 @@ document.addEventListener('click',ev=>{
 function renderTop(){
   const t=T[lang];
   if(typeof renderInstall==='function')try{renderInstall()}catch(e){}
-  document.documentElement.lang=lang;
-  document.title=t.brand+' · '+t.church;
-  document.getElementById('church').textContent=t.church;
+  const cname=churchName(CFG.CHURCH_NAME);
+  document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+  document.title=t.brand+' · '+cname;
+  document.getElementById('church').textContent=cname;
   document.getElementById('brand').textContent=t.brand;
-  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
-  document.getElementById('foot').innerHTML=esc(t.foot)+'<br><a class="back" style="margin-top:14px" href="'+esc(backUrl)+'" data-back>'+esc(t.home)+'</a>';
+  document.getElementById('lang').classList.toggle('four',LANGS.length>3);
+  document.querySelectorAll('#lang button').forEach(b=>{b.hidden=!LANGS.includes(b.dataset.l);b.setAttribute('aria-pressed',String(b.dataset.l===lang))});
+  document.getElementById('churchL').textContent=t.pickChurch;
+  document.getElementById('churchSel').innerHTML=REG.list().filter(c=>c.status==='active').map(c=>'<option value="'+c.slug+'"'+(c.slug===CH?' selected':'')+'>'+esc(churchName(c.name))+'</option>').join('');
+  document.getElementById('foot').innerHTML=esc(t.bibles+': '+[lang].concat(LANGS.filter(l=>l!==lang)).map(l=>BIBLE[l]).join(' · ')+' · '+t.weekly)+'<br><a class="back" style="margin-top:14px" href="'+esc(backUrl)+'" data-back>'+esc(t.home)+'</a>';
   document.getElementById('backL').textContent=t.back;
   document.querySelector('.bar .back').setAttribute('aria-label',t.home);
 }
@@ -286,14 +315,14 @@ function render(){
   const tb=document.getElementById('todayBtn');tb.textContent=t.today;tb.disabled=off===0;
   document.getElementById('pickL').textContent=t.pick;document.getElementById('pickDate').value=iso(sun);
   document.getElementById('now').innerHTML=
-    '<div class="tag"><span class="pill">'+esc(rel)+'</span><span class="chip">'+esc(range(sun))+'</span><span class="chip">'+esc(cur.c[L])+'</span></div>'+
+    '<div class="tag"><span class="pill">'+esc(rel)+'</span><span class="chip">'+esc(churchName(CFG.CHURCH_NAME))+'</span><span class="chip">'+esc(range(sun))+'</span><span class="chip">'+esc(cur.c[L])+'</span></div>'+
     '<h1 class="ref">'+esc(cur.r[L])+'</h1>'+
     '<div class="vs'+(hide[0]?' hide':'')+'">'+verses(cur,hide[0])+'</div>'+
     '<p class="hint">'+(hide[0]?esc(t.tap):'')+'</p>'+
     '<div class="tools">'+sayBtn(0,'btn')+'<button class="btn" type="button" data-hide="0" aria-pressed="'+hide[0]+'">'+esc(hide[0]?t.show:t.hide)+'</button>'+
     '<button class="btn" type="button" id="copyBtn">'+esc(t.copy)+'</button>'+
     '<button class="btn" type="button" id="photoBtn">'+esc(t.photo)+'</button>'+
-    '<button class="btn memo" type="button" id="memoBtn" aria-pressed="'+!!done[iso(sun)]+'">'+esc(done[iso(sun)]?t.memoDone:t.memo)+'</button></div>';
+    '<button class="btn memo" type="button" id="memoBtn" aria-pressed="'+!!done[doneKey(sun)]+'">'+esc(done[doneKey(sun)]?t.memoDone:t.memo)+'</button></div>';
   document.getElementById('side').innerHTML=[[-1,off?t.before:t.last],[1,off?t.after:t.next]].map(([n,lbl])=>{
     const s=addDays(sun,7*n),e=entryFor(s);
     return '<article class="sc"><div class="body"><span class="lbl">'+esc(lbl)+'</span>'+
@@ -305,7 +334,7 @@ function render(){
 
 /* 읽어주기 — 휴대폰·컴퓨터에 들어 있는 음성(Web Speech)을 씁니다. 따로 비용이나 설치가 없습니다 */
 const TTS='speechSynthesis' in window;
-const VL={ko:'ko-KR',en:'en-US',es:'es-ES'};
+const VL=LOC;
 let saying=null;
 function sayBtn(n,cls){if(!TTS)return '';const on=saying===String(n);return '<button class="'+cls+'" type="button" data-say="'+n+'" aria-pressed="'+on+'">'+esc(on?T[lang].stop:T[lang].say)+'</button>'}
 function voiceFor(l){
@@ -319,6 +348,7 @@ function spokenRef(r){
   const m=r.match(/^(.*\S)\s+(\d+):(\d+)(?:-(\d+))?$/);if(!m)return r;
   const [,b,c,v1,v2]=m;
   if(lang==='ko')return b+' '+c+'장 '+v1+'절'+(v2?'에서 '+v2+'절':'');
+  if(lang==='zh')return b+c+'章'+v1+(v2?'至'+v2:'')+'节';
   if(lang==='es')return b+', capítulo '+c+(v2?', versículos '+v1+' al '+v2:', versículo '+v1);
   return b+', chapter '+c+(v2?', verses '+v1+' to '+v2:', verse '+v1);
 }
@@ -381,6 +411,7 @@ function go(n){
   heroPool=poolFor(entryFor(base()).c[0]);render();setHero();
 }
 function goDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;go(weeksBetween(sundayOf(new Date()),sundayOf(parseIso(s))));return true}
+document.getElementById('churchSel').addEventListener('change',e=>{stopSay();location.href='?church='+e.target.value+location.hash});
 document.getElementById('prevBtn').onclick=()=>go(off-1);
 document.getElementById('nextBtn').onclick=()=>go(off+1);
 document.getElementById('todayBtn').onclick=()=>go(0);
@@ -390,7 +421,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)g
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-l]');
   if(b){stopSay();lang=b.dataset.l;saveLang(lang);render();if(window.ChurchAccount)ChurchAccount.repaint();return}
-  if(ev.target.closest('#memoBtn')){const k=iso(base());if(done[k])delete done[k];else done[k]=Date.now();saveDone();render();return}
+  if(ev.target.closest('#memoBtn')){const k=doneKey(base());if(done[k])delete done[k];else done[k]=Date.now();saveDone();render();return}
   const sb=ev.target.closest('[data-say]');if(sb){say(sb.dataset.say);return}
   const hb=ev.target.closest('[data-hide]');if(hb){const k=hb.dataset.hide;hide[k]=!hide[k];render();return}
   if(ev.target.closest('#photoBtn')){heroIdx=(heroIdx+1)%heroPool.length;setHero();return}
