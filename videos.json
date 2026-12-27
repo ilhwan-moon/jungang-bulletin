@@ -2,6 +2,21 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "kzc_dngBOU8",
+   "title": "Los encomiendo a Dios y al mensaje de su gracia",
+   "published": "2026-12-27T19:10:34+00:00"
+  },
+  {
+   "id": "0qWaPNb629w",
+   "title": "Los encomiendo a Dios y al mensaje de su gracia - P. Ezra Lee",
+   "published": "2026-12-27T19:09:23+00:00"
+  },
+  {
+   "id": "avnpHAUkAGs",
+   "title": "Los encomiendo a Dios y al mensaje de su gracia - P. Ezra Lee",
+   "published": "2026-12-27T18:42:36+00:00"
+  },
+  {
    "id": "grAS_5Ogojk",
    "title": "Las cuatro grandies tragedias - P Jonas Kim",
    "published": "2026-12-20T19:32:06+00:00"
@@ -135,23 +150,6 @@
    "id": "zHoiDbPTxLk",
    "title": "Shalom - P. Jonas Kim",
    "published": "2026-09-20T19:44:55+00:00"
-  },
-  {
-   "id": "OI3xxJLnsEk",
-   "title": "B. Noah & S. Christiana Wedding",
-   "published": "2026-09-17T06:12:11+00:00",
-   "approx": true
-  },
-  {
-   "id": "lgYqsL7Anmk",
-   "title": "Arrebatado hasta el tercer Cielo - P. Ezra Lee",
-   "published": "2026-09-17T06:12:11+00:00",
-   "approx": true
-  },
-  {
-   "id": "tENT-Oli5kw",
-   "title": "Cien Veces - P. Dongchan Moon",
-   "published": "2026-09-14T07:36:44+00:00"
   }
  ]
 }
