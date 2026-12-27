@@ -785,6 +785,10 @@
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
     renderVerse(mt.v || '');
+    // 말씀을 앞뒤 문맥까지 읽도록 매일 성경의 그 장·절로 잇는다(구절을 못 읽으면 숨김)
+    var mrefs = has(mr.v) && window.BibleReader ? window.BibleReader.parse(String(mr.v)) : [];
+    $('memoryBibleLink').hidden = !mrefs.length;
+    if (mrefs.length) $('memoryBibleLink').href = window.BibleReader.appUrl(mrefs, state.lang);
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v) + fromTag(mr.from || mt.from) : '';
     $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');

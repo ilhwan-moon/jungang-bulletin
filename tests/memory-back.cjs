@@ -109,6 +109,21 @@ const cases = {
     await atNews(page, 'lacc', weeks[1]);
     return page;
   },
+  async '암송 말씀을 매일 성경에서 보기'(b) {
+    const page = await open(b, '?church=lacc', [390, 844], 'lacc', 'ko');
+    await atNews(page, 'lacc', weeks[0]);
+    await page.locator('#memoryAppLink').waitFor();
+    const link = page.locator('#memoryBibleLink');
+    assert.equal(await link.innerText(), '매일 성경에서 읽기');
+    assert.equal(await link.getAttribute('href'), 'https://ilhwan-moon.github.io/bible/?book=54&chapter=3&verse=16');
+    assert.ok((await link.boundingBox()).height >= 48);
+    if (process.env.SHOTS) for (const w of [320, 390, 820, 1280]) {
+      await page.setViewportSize({ width: w, height: 844 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/bible-' + w + '.png' });
+    }
+    return page;
+  },
   async '새 창 발표 화면 닫기'(b) {
     const page = await open(b, '?church=lacc', [1280, 800], 'lacc', 'ko');
     await atNews(page, 'lacc', weeks[0]);
