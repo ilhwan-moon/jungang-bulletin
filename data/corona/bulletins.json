@@ -9,7 +9,7 @@
   "2026-12-27",
   "2026-12-20"
  ],
- "lastUpdated": "2026-12-26T23:38:28Z",
+ "lastUpdated": "2026-12-27T02:53:21Z",
  "bulletins": {
   "2026-12-27": {
    "date": "2026-12-27",
@@ -72,6 +72,128 @@
      "찬양대 연습 | 주일 10:00AM",
      "수요 집회 | 수요일 7:00PM",
      "청년회 교제 | 토요일 6:00PM"
+    ]
+   },
+   "en": {
+    "scripture": "1 Thessalonians 1:2-4",
+    "sermonTitle": "Labor of Love",
+    "preacher": "Pastor Joel Park",
+    "hymns": [
+     "Ending Hymn: Amazing Grace (Kr/En 410, Sp 259, Cn 277)",
+     "Pre hymn: 434, 364",
+     "Choir: Young Adults"
+    ],
+    "memoryVerseTheme": "About Hope",
+    "memoryLastText": "Now hope does not disappoint, because the love of God has been poured out in our hearts by the Holy Spirit who was given to us. For when we were still without strength, in due time Christ died for the ungodly.",
+    "memoryLastRef": "Romans 5:5-6",
+    "memoryVerseText": "For we know that the whole creation groans and labors with birth pangs together until now. Not only that, but we also who have the firstfruits of the Spirit, even we ourselves groan within ourselves, eagerly waiting for the adoption, the redemption of our body.",
+    "memoryVerseRef": "Romans 8:22-23",
+    "memoryNextText": "And everyone who competes for the prize is temperate in all things. Now they do it to obtain a perishable crown, but we for an imperishable crown.",
+    "memoryNextRef": "1 Corinthians 9:25",
+    "announcements": [
+     "Afternoon Fellowship — After lunch, we will have fellowship by language group. Please join us.",
+     "This Week’s Meetings — 1/2, this Saturday at 10:30 AM at Corona Church, there is a Korean district meeting. Please prepare some food to share for lunch together.",
+     "Corona Church Bible Seminar — 3/8-14 Corona Bible Seminar (P. Sungyeol Kim)",
+     "Phrase of the Week — Korean: 주 안에서 사랑합니다. (Ju an-e-seo sa-rang-hap-ni-da) · English: I love you in the Lord. · Spanish: Te amo en el Señor. · Chinese: 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "Corona Church Slogan — “Give me this mountain” (Joshua 14:12)",
+     "All Saints’ Christian Life Goals — Follow and read daily bible reading chart every day"
+    ],
+    "schedule": [
+     "12/27 | P. Joel (KR/SP)",
+     "12/30 | Wed Sermon (19:00)",
+     "1/2 | YA (18:00)",
+     "1/3 | P. Joel (KR/SP)",
+     "1/6 | Wed Sermon (19:00)",
+     "1/9 | YA (18:00)",
+     "1/10 | P. Joel (EN/CN)",
+     "1/13 | Wed Sermon (19:00)",
+     "1/16 | YA (18:00)",
+     "1/17 | P. Joel (KR/SP)",
+     "1/20 | Wed Sermon (19:00)",
+     "1/23 | YA (18:00)"
+    ],
+    "volunteers": [
+     "Meal | Chinese 1",
+     "Cleaning (1:30PM) | YA (Kitchen) / KR (Bathroom) / LT (Main hall, lobby) / CH (cafeteria, pastor’s office)"
+    ],
+    "fellowship": "There is afternoon fellowship after cleaning every week.",
+    "volunteersNext": [
+     "Meal | Korean"
+    ],
+    "volunteersMonthly": [
+     "1/10 Meal | Lake Elsinore",
+     "1/17 Meal | Chinese 2"
+    ],
+    "serviceTimes": [
+     "Sunday Sermon : Sun 11:00AM"
+    ],
+    "meetings": [
+     "Sunday Sermon | Sun 11:00AM",
+     "Church School (Youth Group) | Sun 10:00AM",
+     "Church School (Elementary) | Sun 11:00AM",
+     "Choir Practice | Sun 10:00AM",
+     "Wednesday Sermon | Wed 7:00PM",
+     "Young Adults Fellowship | Sat 6:00PM"
+    ]
+   },
+   "es": {
+    "scripture": "1 Tesalonicenses 1:2-4",
+    "sermonTitle": "Trabajo de vuestro Amor",
+    "preacher": "P. Joel Park",
+    "hymns": [
+     "Himnario para terminar: 259 - Yo Sé a Quién He Creído",
+     "Himnario antes de empezar: 434, 364",
+     "Coro: Jóvenes"
+    ],
+    "memoryVerseTheme": "La Esperanza",
+    "memoryLastText": "Porque sabemos que toda la creación gime a una, y a una está con dolores de parto hasta ahora; y no sólo ella, sino que también nosotros mismos, que tenemos las primicias del Espíritu, nosotros también gemimos dentro de nosotros mismos, esperando la adopción, la redención de nuestro cuerpo.",
+    "memoryLastRef": "Romanos 8:22-23",
+    "memoryVerseText": "Todo aquel que lucha, de todo se abstiene; ellos, a la verdad, para recibir una corona corruptible, pero nosotros, una incorruptible.",
+    "memoryVerseRef": "1 Corintios 9:25",
+    "announcements": [
+     "Reunión de la Tarde — Después del almuerzo, tendremos las reuniones por idioma. Esperamos contar con su valiosa participación.",
+     "Reuniones de esta semana — Este sábado 2 de Enero a las 10:30am, tendremos la reunión de grupo coreano en la Iglesia de Corona. Por favor, preparen comida para compartir juntos en el almuerzo.",
+     "Seminarios en Corona — 3/8-14 Gran Seminario (P. Seongryul Kim)",
+     "Vocabulario de esta semana — Coreano: 주 안에서 사랑합니다. (Ju aneseo sarang hamnida) · Inglés: I love you in the Lord · Español: Te amo en el Señor. · Chino: 我在主里爱你。(Wǒ zài zhǔ lǐ ài nǐ.)",
+     "Eslogan de la Iglesia de Corona — “Dame, pues, ahora este monte” ㅣ“Give me this mountain” (Josué 14:12)",
+     "Objetivo de la vida cristiana para todos santos — Leer cada día según la Tabla de Leer la Biblia."
+    ],
+    "schedule": [
+     "12/27 | P. Joel Park (co./es)",
+     "12/30 | Sermón (7pm)",
+     "1/2 | Jóvenes (6pm)",
+     "1/3 | P. Joel Park (co./es)",
+     "1/6 | Sermón (7pm)",
+     "1/9 | Jóvenes (6pm)",
+     "1/10 | P. Joel Park (ing./ch)",
+     "1/13 | Sermón (7pm)",
+     "1/16 | Jóvenes (6pm)",
+     "1/17 | P. Joel Park (co./es)",
+     "1/20 | Sermón (7pm)",
+     "1/23 | Jóvenes (6pm)"
+    ],
+    "volunteers": [
+     "Comida | Chinas 1",
+     "Limpieza (1:30pm) | Jóvenes (Cocina) / Coreanos (Baños) / Latinos (Sala principal, Lobby) / Chinos (Comedor, Oficina)"
+    ],
+    "fellowship": "Hay reunión después de la limpieza",
+    "volunteersNext": [
+     "Comida | Coreanas"
+    ],
+    "volunteersMonthly": [
+     "1/10 Comida | Lake Elsinore",
+     "1/17 Comida | Chinas 2"
+    ],
+    "serviceTimes": [
+     "Sermón Dominical : Dom 11:00AM"
+    ],
+    "meetings": [
+     "Sermón Dominical | Dom 11:00AM",
+     "Escuela Dominical (Adolescentes) | Dom 10:00AM",
+     "Escuela Dominical (Primaria) | Dom 11:00AM",
+     "Práctica de Coro | Dom 10:00AM",
+     "Sermón de Miércoles | Mie 7:00PM",
+     "Reunión de Jóvenes | Sáb 6:00PM"
     ]
    }
   },
