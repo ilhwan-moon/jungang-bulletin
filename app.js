@@ -257,15 +257,19 @@
     var nav0 = performance.getEntriesByType('navigation')[0];
     if (/\/memory\/(index\.html)?([?#]|$)/.test(document.referrer) || (nav0 && nav0.type === 'back_forward')) {
       var spot = sessionStorage.getItem('bb_memSpot');
-      if (spot !== null && isFinite(spot)) memReturn = { top: Number(spot), until: 0 };
+      var sp = /^(memoryAppLink|memoryLastApp|memoryNextApp):(-?\d+)$/.exec(spot || '');
+      if (sp) memReturn = { id: sp[1], top: Number(sp[2]), until: 0 };
     }
     sessionStorage.removeItem('bb_memSpot');
   } catch (e) {}
   function stopMemReturn() { memReturn = null; }
   ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopMemReturn, { passive: true }); });
   function keepMemSpot() {
-    var a = $('memoryAppLink');
-    if (!memReturn || !a.offsetParent) return;
+    if (!memReturn) return;
+    var a = $(memReturn.id), box = a.closest('details');
+    if (a.hidden) return;
+    if (box && !memReturn.until) box.open = true;   // 지난주·다음 주는 펼쳐 둔 채로 돌아온다
+    if (!a.offsetParent) return;
     if (!memReturn.until) memReturn.until = Date.now() + 2500;
     if (Date.now() > memReturn.until) { memReturn = null; return; }
     var gap = a.getBoundingClientRect().top - memReturn.top;
@@ -453,6 +457,15 @@
     var refs = window.BibleReader.parse(String(ref));
     return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
+  // 암송 말씀 → 매일 성경 그 장·절
+  function verseUrl(ref) {
+    var refs = has(ref) && window.BibleReader ? window.BibleReader.parse(String(ref)) : [];
+    return refs.length ? window.BibleReader.appUrl(refs, state.lang) : '';
+  }
+  function verseLink(text, url) {
+    return url && has(text) ? '<a class="verse-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text || '');
+  }
+  function bibleBtn(id, url) { $(id).hidden = !url; if (url) $(id).href = url; }
   function has(v) { return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
   function fromTag(from) { return from && from !== state.lang ? ' <small class="from">' + esc(fmt(t('fromLang'), { lang: LANG_NAME[from] })) + '</small>' : ''; }
   // 성경 구절의 '-' 에서 줄이 끊기지 않도록 (5:16-18)
@@ -778,17 +791,17 @@
     if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
     state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
-    // 성구암송에서 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
-    if (wk) $('memoryAppLink').href = 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.sundayISO(wk);
+    // 성구암송은 누른 말씀의 주로 열고, 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
+    var memHref = function (add) { return 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.addWeeks(MemoryData.sundayISO(wk), add); };
+    if (wk) $('memoryAppLink').href = memHref(0);
     var showMem = has(mt.v) || has(mr.v);
     if (mcur && showMem && memReturn) setTimeout(keepMemSpot, 0);
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
+    // 말씀과 단추를 누르면 매일 성경의 그 장·절로 간다(구절을 못 읽으면 글자만 보이고 단추는 숨김)
+    state.memUrl = verseUrl(mr.v);
     renderVerse(mt.v || '');
-    // 말씀을 앞뒤 문맥까지 읽도록 매일 성경의 그 장·절로 잇는다(구절을 못 읽으면 숨김)
-    var mrefs = has(mr.v) && window.BibleReader ? window.BibleReader.parse(String(mr.v)) : [];
-    $('memoryBibleLink').hidden = !mrefs.length;
-    if (mrefs.length) $('memoryBibleLink').href = window.BibleReader.appUrl(mrefs, state.lang);
+    bibleBtn('memoryBibleLink', state.memUrl);
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v) + fromTag(mr.from || mt.from) : '';
     $('practiceBtn').hidden = !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');
@@ -797,12 +810,16 @@
     var lt = field('memoryLastText'), lr = field('memoryLastRef'), mlast = memParts(wk, -1);
     if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
     $('memoryLastBlock').hidden = !has(lt.v);
-    $('memoryLastText').textContent = lt.v || '';
+    $('memoryLastText').innerHTML = verseLink(lt.v, verseUrl(lr.v));
+    bibleBtn('memoryLastBible', verseUrl(lr.v));
+    $('memoryLastApp').hidden = !mlast; if (mlast) $('memoryLastApp').href = memHref(-1);
     $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + refLink(lr.v) : '';
     var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
     if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
     $('memoryNextBlock').hidden = !has(nt.v);
-    $('memoryNextText').textContent = nt.v || '';
+    $('memoryNextText').innerHTML = verseLink(nt.v, verseUrl(nr.v));
+    bibleBtn('memoryNextBible', verseUrl(nr.v));
+    $('memoryNextApp').hidden = !mnext; if (mnext) $('memoryNextApp').href = memHref(1);
     $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + refLink(nr.v) : '';
 
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
@@ -1104,7 +1121,7 @@
     el.classList.toggle('practice', state.practice);
     $('practiceBtn').setAttribute('aria-pressed', String(state.practice));
     $('practiceHint').hidden = !state.practice;
-    if (!state.practice) { el.textContent = text; return; }
+    if (!state.practice) { el.innerHTML = verseLink(text, state.memUrl); return; }   // 암송 연습 중에는 낱말을 눌러 확인하므로 링크를 걸지 않는다
     // 중국어는 띄어쓰기가 없어 두 글자씩 나눠 가린다
     var words = /[\u4e00-\u9fff]/.test(text) && !/[가-힣]/.test(text) ? text.match(/[\u4e00-\u9fff]{1,2}|\s+|[^\u4e00-\u9fff\s]+/g) : text.split(/(\s+)/);
     var n = 0;
@@ -1504,7 +1521,9 @@
     if (!$('setDialog').open && !store('bb_setup') && !(CFG.CHURCH && CFG.CHURCH.visiting)) openSettings(true);
   }, 700);
   $('sizeHintClose').addEventListener('click', function () { $('sizeHint').hidden = true; store('bb_hint', '1'); });
-  $('memoryAppLink').addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.setItem('bb_memSpot', String(Math.round(this.getBoundingClientRect().top))); } catch (e) {} });
+  ['memoryAppLink', 'memoryLastApp', 'memoryNextApp'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.setItem('bb_memSpot', id + ':' + Math.round(this.getBoundingClientRect().top)); } catch (x) {} });
+  });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.removeItem('bb_memSpot'); } catch (x) {} } });
   $('prevWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i < state.weeks.length - 1) load(state.weeks[i + 1]); });
   $('nextWeek').addEventListener('click', function () { var i = state.weeks.indexOf(state.week); if (i > 0) load(state.weeks[i - 1]); });

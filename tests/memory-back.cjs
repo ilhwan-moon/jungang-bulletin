@@ -124,6 +124,35 @@ const cases = {
     }
     return page;
   },
+  async '지난주·이번 주·다음 주 말씀을 누르면 매일 성경, 암송 앱 단추는 그 주로'(b) {
+    const page = await open(b, '?church=lacc', [390, 844], 'lacc', 'ko');
+    await atNews(page, 'lacc', weeks[0]);
+    await page.locator('#memoryAppLink').waitFor();
+    for (const [w, sunday] of [['Last', '2026-12-13'], ['Next', '2026-12-27']]) {
+      await page.locator('#memory' + w + 'Block summary').click();
+      const text = await page.locator('#memory' + w + 'Text a').getAttribute('href');
+      assert.match(text, /^https:\/\/ilhwan-moon\.github\.io\/bible\/\?book=\d+&chapter=\d+&verse=\d+$/);
+      assert.equal(await page.locator('#memory' + w + 'Bible').getAttribute('href'), text);
+      assert.equal(new URL(await page.locator('#memory' + w + 'App').evaluate(a => a.href)).hash, '#' + sunday);
+    }
+    if (process.env.SHOTS) for (const w of [390, 820, 1280]) {
+      await page.setViewportSize({ width: w, height: 1400 });
+      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/tap-' + w + '.png' });
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [bible] = await Promise.all([page.waitForEvent('popup'), page.locator('#memoryText a').click()]);
+    await bible.close();
+    await page.locator('#practiceBtn').click();   // 연습 중에는 낱말만 드러나고 이동하지 않는다
+    assert.equal(await page.locator('#memoryText a').count(), 0);
+    await page.locator('#practiceBtn').click();
+    await page.locator('#memoryNextApp').click();
+    await page.waitForURL(u => u.pathname === '/memory/' && u.hash === '#2026-12-27');
+    await page.locator('h1.ref').waitFor();
+    await page.locator('.bar .back').click();
+    await atNews(page, 'lacc', weeks[0]);
+    await page.locator('#memoryNextApp').waitFor();   // 펼친 채로 돌아온다
+    return page;
+  },
   async '새 창 발표 화면 닫기'(b) {
     const page = await open(b, '?church=lacc', [1280, 800], 'lacc', 'ko');
     await atNews(page, 'lacc', weeks[0]);
