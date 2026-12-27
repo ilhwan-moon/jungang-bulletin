@@ -446,20 +446,12 @@
     }
     return { v: Array.isArray(val) ? [] : '', from: null };
   }
-  // 구절 표기: 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). LA는 암송 칸(always)에서만 잇고 나머지는 글자 그대로.
-  function refLink(ref, always) {
+  // 구절 표기: 매일 성경 앱의 그 장·절로 가는 링크(새 탭이라 이 앱은 그대로 남는다). LA는 글자 그대로. sameLang(암송 칸): 교회소식 언어의 번역으로 연다
+  function refLink(ref, sameLang) {
     var txt = esc(nbh(ref));
-    if (!(refLinks || always) || !window.BibleReader) return txt;
+    if (!refLinks || !window.BibleReader) return txt;
     var refs = window.BibleReader.parse(String(ref));
-    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang, always)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
-  }
-  // 암송 말씀 → 매일 성경 그 장·절
-  function verseUrl(ref) {
-    var refs = has(ref) && window.BibleReader ? window.BibleReader.parse(String(ref)) : [];
-    return refs.length ? window.BibleReader.appUrl(refs, state.lang, true) : '';   // 보고 있는 언어의 본문으로
-  }
-  function verseLink(text, url) {
-    return url && has(text) ? '<a class="verse-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text || '');
+    return refs.length ? '<a class="ref-link" href="' + esc(window.BibleReader.appUrl(refs, state.lang, sameLang)) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt;
   }
   function has(v) { return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
   function fromTag(from) { return from && from !== state.lang ? ' <small class="from">' + esc(fmt(t('fromLang'), { lang: LANG_NAME[from] })) + '</small>' : ''; }
@@ -786,32 +778,29 @@
     if (mcur && !has(mt.v)) { mt = { v: mcur.text, from: null }; if (!has(mr.v)) mr = { v: mcur.ref, from: null }; }
     state.memText = mt.v || '';
     $('memoryAppLink').hidden = !mcur;
-    // 성구암송 앱이 있는 교회(LA)는 이번 주 말씀과 앱 링크만 보인다(자료를 받기 전에도 같게). 지난주·다음 주·연습은 앱에 있다. 앱이 없는 교회는 그대로 둔다
-    var memOnly = CFG.MEMORY !== false;
-    if (memOnly) state.practice = false;
+    // 성구암송 앱이 있는 교회(LA)는 연습을 앱에서 한다. 말씀에는 링크를 걸지 않고 아래 앱 단추로만 이동한다
+    var hasMemApp = CFG.MEMORY !== false;
     // 성구암송에서 보던 교회·주로 돌아올 수 있게 함께 적어 보낸다
     if (wk) $('memoryAppLink').href = 'memory/?church=' + ((CFG.CHURCH && CFG.CHURCH.slug) || 'lacc') + (state.week && state.weeks[0] !== state.week ? '&week=' + encodeURIComponent(state.week) : '') + '#' + MemoryData.sundayISO(wk);
     var showMem = has(mt.v) || has(mr.v);
     if (mcur && showMem && memReturn) setTimeout(keepMemSpot, 0);
     if (showMem) showPhoto(wk); 
     $('sec-memory').hidden = !showMem;
-    // 말씀이나 구절 이름을 누르면 매일 성경의 그 장·절로 간다(구절을 못 읽으면 글자만 보인다)
-    state.memUrl = verseUrl(mr.v);
     renderVerse(mt.v || '');
     $('memoryRef').innerHTML = has(mr.v) ? '— ' + refLink(mr.v, true) + fromTag(mr.from || mt.from) : '';
-    $('practiceBtn').hidden = memOnly || !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
+    $('practiceBtn').hidden = hasMemApp || !has(mt.v); $('presentBtn').hidden = !has(mt.v); if (window.__maybeShowPresentTip) window.__maybeShowPresentTip();
     var th = field('memoryVerseTheme');
     $('memoryTheme').textContent = th.v || '';
     $('memoryTheme').hidden = !has(th.v);
     var lt = field('memoryLastText'), lr = field('memoryLastRef'), mlast = memParts(wk, -1);
     if (mlast && !has(lt.v)) { lt = { v: mlast.text }; lr = { v: mlast.ref }; }
-    $('memoryLastBlock').hidden = memOnly || !has(lt.v);
-    $('memoryLastText').innerHTML = verseLink(lt.v, verseUrl(lr.v));
+    $('memoryLastBlock').hidden = !has(lt.v);
+    $('memoryLastText').innerHTML = esc(lt.v || '');
     $('memoryLastRef').innerHTML = has(lr.v) ? '— ' + refLink(lr.v, true) : '';
     var nt = field('memoryNextText'), nr = field('memoryNextRef'), mnext = memParts(wk, 1);
     if (mnext && !has(nt.v)) { nt = { v: mnext.text }; nr = { v: mnext.ref }; }
-    $('memoryNextBlock').hidden = memOnly || !has(nt.v);
-    $('memoryNextText').innerHTML = verseLink(nt.v, verseUrl(nr.v));
+    $('memoryNextBlock').hidden = !has(nt.v);
+    $('memoryNextText').innerHTML = esc(nt.v || '');
     $('memoryNextRef').innerHTML = has(nr.v) ? '— ' + refLink(nr.v, true) : '';
 
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
@@ -1113,7 +1102,7 @@
     el.classList.toggle('practice', state.practice);
     $('practiceBtn').setAttribute('aria-pressed', String(state.practice));
     $('practiceHint').hidden = !state.practice;
-    if (!state.practice) { el.innerHTML = verseLink(text, state.memUrl); return; }   // 암송 연습 중에는 낱말을 눌러 확인하므로 링크를 걸지 않는다
+    if (!state.practice) { el.textContent = text; return; }
     // 중국어는 띄어쓰기가 없어 두 글자씩 나눠 가린다
     var words = /[\u4e00-\u9fff]/.test(text) && !/[가-힣]/.test(text) ? text.match(/[\u4e00-\u9fff]{1,2}|\s+|[^\u4e00-\u9fff\s]+/g) : text.split(/(\s+)/);
     var n = 0;

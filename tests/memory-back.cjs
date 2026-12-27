@@ -109,38 +109,39 @@ const cases = {
     await atNews(page, 'lacc', weeks[1]);
     return page;
   },
-  async 'LA 암송 카드: 이번 주 말씀과 성구암송 앱 링크만, 말씀은 교회소식 언어의 매일 성경으로'(b) {
+  async 'LA 암송 카드: 세 주 말씀이 펼쳐져 있고, 말씀에는 링크가 없고, 앱 단추만 이동'(b) {
     const page = await open(b, '?church=lacc', [390, 844], 'lacc', 'ko');
     await atNews(page, 'lacc', weeks[0]);
     await page.locator('#memoryAppLink').waitFor();
-    assert.equal(await page.getByText('매일 성경에서 읽기').count(), 0);
-    assert.equal(await page.locator('#sec-memory a[href^="memory/"]').count(), 1);
-    assert.ok((await page.locator('#memoryAppLink').boundingBox()).height >= 48);
-    for (const id of ['memoryLastBlock', 'memoryNextBlock', 'practiceBtn']) assert.equal(await page.locator('#' + id).isVisible(), false, id);
-    assert.ok(await page.locator('#presentBtn').isVisible());
-    for (const [lang, version] of [['en', 'kjv'], ['es', 'rvr'], ['ko', 'krv']]) {
+    for (const lang of ['en', 'es', 'ko']) {
       await page.evaluate(l => document.querySelector('[data-lang="' + l + '"]').click(), lang);
-      for (const id of ['memoryText', 'memoryRef'])
-        await page.waitForFunction(([id, v]) => document.querySelector('#' + id + ' a').href === 'https://ilhwan-moon.github.io/bible/?book=54&chapter=3&verse=16&version=' + v, [id, version]);
+      for (const id of ['memoryText', 'memoryRef', 'memoryLastText', 'memoryLastRef', 'memoryNextText', 'memoryNextRef'])
+        assert.ok(await page.locator('#' + id).isVisible() && (await page.locator('#' + id).textContent()).trim(), lang + ' ' + id);
+      assert.deepEqual(await page.locator('#sec-memory a').evaluateAll(a => a.map(x => x.id)), ['memoryAppLink']);
     }
+    assert.equal(await page.locator('#practiceBtn').isVisible(), false);
     if (process.env.SHOTS) for (const w of [320, 390, 820, 1280]) {
       await page.setViewportSize({ width: w, height: 1400 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/min-' + w + '.png' });
+      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/three-' + w + '.png' });
     }
-    const [bible] = await Promise.all([page.waitForEvent('popup'), page.locator('#memoryText a').click()]);
-    await bible.close();
+    await page.locator('#memoryText').click();   // 말씀을 눌러도 그대로 있다
+    assert.equal(page.context().pages().length, 1);
+    assert.ok((await page.locator('#memoryAppLink').boundingBox()).height >= 48);
+    await toMemory(page);
     return page;
   },
-  async '성구암송 앱 자료가 없는 교회는 지난주·다음 주·연습 그대로'(b) {
+  async '성구암송 앱이 없는 교회: 세 주 말씀과 연습, 구절 이름만 교회소식 언어의 매일 성경으로'(b) {
     const page = await open(b, '?church=corona', [390, 844], 'corona', 'ko');
-    await page.locator('#memoryText a').waitFor();
+    await page.locator('#memoryRef a').waitFor();
     assert.equal(await page.locator('#memoryAppLink').isVisible(), false);
-    for (const id of ['memoryLastBlock', 'memoryNextBlock', 'practiceBtn']) assert.ok(await page.locator('#' + id).isVisible(), id);
-    for (const id of ['memoryText', 'memoryLastText', 'memoryNextText'])
-      assert.match(await page.locator('#' + id + ' a').getAttribute('href'), /&version=krv$/);
-    await page.locator('#practiceBtn').click();   // 연습 중에는 낱말만 드러나고 이동하지 않는다
-    assert.equal(await page.locator('#memoryText a').count(), 0);
+    for (const [id, ref] of [['memoryText', 'memoryRef'], ['memoryLastText', 'memoryLastRef'], ['memoryNextText', 'memoryNextRef']]) {
+      assert.ok(await page.locator('#' + id).isVisible(), id);
+      assert.equal(await page.locator('#' + id + ' a').count(), 0);
+      assert.match(await page.locator('#' + ref + ' a').getAttribute('href'), /&version=krv$/);
+    }
+    await page.locator('#practiceBtn').click();
+    assert.ok(await page.locator('#memoryText .w.h').count());
     return page;
   },
   async '새 창 발표 화면 닫기'(b) {
