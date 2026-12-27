@@ -9,6 +9,7 @@
 - 선택 화면은 앱 데이터를 읽지 않는다(`CFG.PICK`). 알려진 한계: 선택 화면에는 로그인이 없어, 새 기기에서 계정의 기본 교회를 불러오려면 먼저 아무 교회를 고른 뒤 로그인해야 한다(계정 값이 있으면 다음 접속부터 적용). 후속 개선 후보.
 - 이전부터 앱을 쓰던 기기(저장 흔적 있음)는 처음 연 링크가 다른 교회여도 기본은 LA.
 - 준비 중(pending) 교회는 기본 교회가 될 수 없다. 홈 화면 바로가기(매니페스트)는 둘러보는 교회가 아니라 기본 교회 것을 쓴다.
+- 홈 화면 바로가기 이름은 화면 언어와 상관없이 영어 하나다(`APP_NAME` = `manifest.*.webmanifest`의 `short_name`): LA Central · SF Church · Corona Church · Las Vegas Church(준비 중). 처음 교회 선택 화면의 교회 이름도 늘 영어다. (2026-12-27 일환님)
 - 메뉴: 설정 창 안의 작은 "다른 교회 소식 보기".
 - 시험: `tests/church-registry.test.js`, `tests/default-church-browser.test.js`, `tests/church-picker-render.test.js`.
 

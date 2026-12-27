@@ -13,20 +13,21 @@
   env = env || {};
   var DEFAULT = 'lacc';
   // 새 교회 값은 일환님 확인 후 채운다(정식 이름·출처·유튜브). name은 임시 표기.
+  // APP_NAME: 홈 화면 바로가기 이름. 화면 언어와 상관없이 영어 하나만 쓴다(manifest.*.webmanifest의 short_name과 같아야 한다).
   var CHURCHES = {
-    lacc: { status: 'active', name: null },   // config.js 값을 그대로 사용
+    lacc: { status: 'active', name: null, APP_NAME: 'LA Central' },   // config.js 값을 그대로 사용
     // 샌프란시스코: 주보 양식·언어(ko/en)는 소식지 분석(docs/SF-BULLETIN-MAPPING.md)으로 확정, 연결 값은 비워 둠.
     // 비워 둔 값(API_URL·DRIVE_FOLDER_ID·ADMIN_EMAILS)은 나중에 채우면 된다. API_URL이 비어 있으면 예시 화면(SAMPLE_URL).
     // 공용 Firebase(bible-app-c778a)를 쓰되 CHURCH_ID로 데이터를 나눈다(교회 간 읽기·쓰기 분리).
     sf: { status: 'active', name: { ko: '샌프란시스코 교회', en: 'San Francisco Church' },
-      APP_NAME: { ko: '샌프란시스코 교회', en: 'San Francisco Church' }, API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: 'data/sf/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchsf', MEMORY: false, PLAN: false, PARSER: 'generic',
+      APP_NAME: 'SF Church', API_URL: 'https://script.google.com/macros/s/AKfycbxLiukKHnKUR654IYlVyzeszCliz3BgUeJQNVgNTJ9L2pi_gZvTOn7uf9DdQxmA8KUV/exec', VIDEOS_URL: 'data/sf/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchsf', MEMORY: false, PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en'], DEFAULT_LANG: 'ko', SAMPLE_URL: 'data/sf/sample-data.json', COVER_LANGS: ['ko', 'en'],   // 영상 그림에 설교 제목이 적혀 있는 언어
       CHURCH_ID: 'sf', DRIVE_FOLDER_ID: '1H22fiAu-sQQzBqGTCT3hVuYapuKMUJPK', ADMIN_EMAILS: [] },
     lv: { status: 'pending', name: { ko: '라스베가스 교회', en: 'Las Vegas Church', es: 'Iglesia de Las Vegas' },
-      APP_NAME: { ko: '라스베가스 교회', en: 'Las Vegas Church' }, API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
+      APP_NAME: 'Las Vegas Church', API_URL: '', VIDEOS_URL: '', YT_CHANNEL: '', MEMORY: false, PARSER: 'generic' },
     // 코로나: 한·영·중(간체)·스 4개 언어. 교회가 링크로 공개한 드라이브 폴더의 Word 주보를 GitHub Actions(corona-bulletin.yml)가 읽어 DATA_URL 파일로 만든다.
     corona: { status: 'active', name: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' },
-      APP_NAME: { ko: '코로나교회', en: 'Corona Church', es: 'Iglesia de Corona', zh: '科罗娜教会' }, API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', MEMORY: false, PLAN: false, PARSER: 'generic',
+      APP_NAME: 'Corona Church', API_URL: '', DATA_URL: 'data/corona/bulletins.json', VIDEOS_URL: 'data/corona/videos.json', YT_CHANNEL: 'https://www.youtube.com/@jbchcorona', MEMORY: false, PLAN: false, PARSER: 'generic',
       LANGS: ['ko', 'en', 'zh', 'es'], REF_LINKS: true, SERVE_NAMES: false, NEWS_TITLES: true,   // NEWS_TITLES: 소식이 「제목 — 내용」 꼴
       CHURCH_ID: 'corona', COVER_LANGS: ['ko', 'es'], COVER_BY_TITLE: true,   // 그림 속 언어가 주마다 달라 영상 제목에도 있을 때만 제목 글을 뺀다
       DRIVE_FOLDER_ID: '1gyAwWfJhyqiVD__JstFLS154bhNysDDC', ADMIN_EMAILS: [] },
@@ -120,7 +121,7 @@
         var a = d.createElement('a'); a.setAttribute('data-pick', slug);
         a.href = '?church=' + slug + '&lang=' + L;
         a.style.cssText = 'display:block;padding:26px 16px;border-radius:16px;background:#fff;border:2px solid #005599;color:#005599;font-weight:700;font-size:1.25rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)';
-        a.textContent = (c.name && nameIn(c.name, L)) || slug;
+        a.textContent = (c.name && (c.name.en || c.name.ko)) || slug;   // 교회 이름은 화면 언어와 상관없이 영어로
         if (c.status !== 'active') { var sm = d.createElement('small'); sm.style.cssText = 'display:block;font-weight:400;font-size:.9rem;color:#777'; sm.textContent = T.soon; a.appendChild(sm); }
         grid.appendChild(a);
       });
