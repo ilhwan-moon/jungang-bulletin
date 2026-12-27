@@ -11,3 +11,5 @@ assert.strictEqual(B.BOOKS.length, 66);
 assert.ok(B.gatewayUrl(B.parse('요 3'), 'en').includes('John%203'));
 assert.strictEqual(B.label(B.parse('시 17')[0], 'ko'), '시편 17편');
 console.log('bible-link ok');
+assert.strictEqual(B.appUrl(B.parse('罗马书 8:22-23'), 'zh'), U + '?book=44&chapter=8&verse=22&version=cuv');
+assert.strictEqual(B.appUrl(B.parse('Romans 8:22-23'), 'en'), U + '?book=44&chapter=8&verse=22');
