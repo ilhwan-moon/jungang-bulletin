@@ -13,3 +13,6 @@ assert.strictEqual(B.label(B.parse('시 17')[0], 'ko'), '시편 17편');
 console.log('bible-link ok');
 assert.strictEqual(B.appUrl(B.parse('罗马书 8:22-23'), 'zh'), U + '?book=44&chapter=8&verse=22&version=cuv');
 assert.strictEqual(B.appUrl(B.parse('Romans 8:22-23'), 'en'), U + '?book=44&chapter=8&verse=22');
+// 성구암송 목록의 모든 구절이 매일 성경 링크로 이어진다('요한1서' 표기 포함)
+assert.strictEqual(B.appUrl(B.parse('요한1서 1:5')), U + '?book=61&chapter=1&verse=5');
+require('../memory/data.json').entries.forEach(e => e.r.forEach(r => assert.strictEqual(B.parse(r).length, 1, r)));

@@ -109,19 +109,28 @@ const cases = {
     await atNews(page, 'lacc', weeks[1]);
     return page;
   },
-  async '암송 말씀을 매일 성경에서 보기'(b) {
+  async '지난주·이번 주·다음 주 말씀을 누르면 매일 성경, 성구암송 단추는 하나만'(b) {
     const page = await open(b, '?church=lacc', [390, 844], 'lacc', 'ko');
     await atNews(page, 'lacc', weeks[0]);
     await page.locator('#memoryAppLink').waitFor();
-    const link = page.locator('#memoryBibleLink');
-    assert.equal(await link.innerText(), '매일 성경에서 읽기');
-    assert.equal(await link.getAttribute('href'), 'https://ilhwan-moon.github.io/bible/?book=54&chapter=3&verse=16');
-    assert.ok((await link.boundingBox()).height >= 48);
+    assert.equal(await page.getByText('매일 성경에서 읽기').count(), 0);
+    assert.equal(await page.locator('#sec-memory a[href^="memory/"]').count(), 1);
+    assert.ok((await page.locator('#memoryAppLink').boundingBox()).height >= 48);
+    for (const w of ['Last', 'Next']) await page.locator('#memory' + w + 'Block summary').click();
+    for (const id of ['memoryText', 'memoryRef', 'memoryLastText', 'memoryLastRef', 'memoryNextText', 'memoryNextRef'])
+      assert.match(await page.locator('#' + id + ' a').getAttribute('href'), /^https:\/\/ilhwan-moon\.github\.io\/bible\/\?book=\d+&chapter=\d+&verse=\d+$/);
     if (process.env.SHOTS) for (const w of [320, 390, 820, 1280]) {
-      await page.setViewportSize({ width: w, height: 844 });
+      await page.setViewportSize({ width: w, height: 1400 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/bible-' + w + '.png' });
+      await page.locator('#sec-memory').screenshot({ path: process.env.SHOTS + '/one-' + w + '.png' });
     }
+    await page.setViewportSize({ width: 390, height: 1400 });
+    for (const id of ['memoryText', 'memoryLastText', 'memoryNextText']) {
+      const [bible] = await Promise.all([page.waitForEvent('popup'), page.locator('#' + id + ' a').click()]);
+      await bible.close();
+    }
+    await page.locator('#practiceBtn').click();   // 연습 중에는 낱말만 드러나고 이동하지 않는다
+    assert.equal(await page.locator('#memoryText a').count(), 0);
     return page;
   },
   async '새 창 발표 화면 닫기'(b) {

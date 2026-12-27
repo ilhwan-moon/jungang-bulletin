@@ -61,6 +61,8 @@
 
   /* "겔 34-35, 시 17, 빌 3" → [{book, c1, c2, v1, v2}] */
   function parse(str) {
+    // '요한1서'처럼 숫자로 적은 책 이름도 읽는다
+    str = String(str || '').replace(/요한\s*([123])\s*서/g, function (_, n) { return '요한' + '일이삼'[n - 1] + '서'; });
     var out = [];
     String(str || '').split(/[,;，\/]/).forEach(function (part) {
       part = part.trim();
