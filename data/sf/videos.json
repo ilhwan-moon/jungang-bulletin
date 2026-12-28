@@ -2,6 +2,12 @@
  "channel": "https://www.youtube.com/@jbchsf",
  "videos": [
   {
+   "id": "Z_HkeSybEQA",
+   "title": "[Sunday Sermon Replay!] We Saw His Star and Came to Worship Him - Pastor Moon",
+   "published": "2026-12-28T01:01:56+00:00",
+   "approx": true
+  },
+  {
    "id": "2J0-1i2amqs",
    "title": "[Sunday Service] (12/27) We Saw His Star and Came to Worship Him",
    "published": "2026-12-26T22:29:05+00:00"
@@ -92,6 +98,24 @@
    "published": "2026-11-29T07:01:30+00:00"
   },
   {
+   "id": "OJyqYRM2ghw",
+   "title": "[Sunday Service] (11/15) What God Sees as Good",
+   "published": "2026-11-28T06:01:56+00:00",
+   "approx": true
+  },
+  {
+   "id": "yGMvei8wTms",
+   "title": "[Sunday Service] (11/8) At Your Word,I'll Let Down the Net",
+   "published": "2026-11-28T06:01:56+00:00",
+   "approx": true
+  },
+  {
+   "id": "JIT5tdV3rms",
+   "title": "[Sunday Service] (11/1) Look to God",
+   "published": "2026-11-28T06:01:56+00:00",
+   "approx": true
+  },
+  {
    "id": "pdDROxeatGs",
    "title": "[말씀 다시듣기] 하나님께서 선히 여기시는 것 - 신민철 목사 (JBCH 샌프란시스코교회 주일말씀)",
    "published": "2026-11-27T07:46:13+00:00",
@@ -107,24 +131,6 @@
    "id": "yt87tw8w5bQ",
    "title": "[말씀 다시듣기] 하나님을 보라 - 이재준 목사 (JBCH 샌프란시스코교회 주일말씀)",
    "published": "2026-11-27T07:46:13+00:00",
-   "approx": true
-  },
-  {
-   "id": "OJyqYRM2ghw",
-   "title": "[Sunday Service] (11/15) What God Sees as Good",
-   "published": "2026-11-27T07:46:12+00:00",
-   "approx": true
-  },
-  {
-   "id": "yGMvei8wTms",
-   "title": "[Sunday Service] (11/8) At Your Word,I'll Let Down the Net",
-   "published": "2026-11-26T07:49:34+00:00",
-   "approx": true
-  },
-  {
-   "id": "JIT5tdV3rms",
-   "title": "[Sunday Service] (11/1) Look to God",
-   "published": "2026-11-26T07:49:34+00:00",
    "approx": true
   },
   {
