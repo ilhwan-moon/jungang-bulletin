@@ -66,6 +66,7 @@
       // 다른 교회는 LA 값(API·주소·전화·사이트)을 물려받지 않는다.
       ['API_URL', 'ADDRESS', 'PHONE', 'WEBSITE', 'CHURCH_NAME'].forEach(function (k) { cfg[k] = k === 'API_URL' ? '' : (k === 'CHURCH_NAME' ? {} : ''); });
       cfg.COVER_LANGS = [];   // 영상 그림 양식은 교회마다 다르다
+      cfg.MCHEYNE_FROM = '';   // 맥체인 읽기표는 LA만. 다른 교회는 그 교회 항목에 날짜를 적으면 켜진다
       Object.keys(c).forEach(function (k) { if (k !== 'name' && k !== 'status') cfg[k] = c[k]; });
       cfg.CHURCH_NAME = c.name;
     }

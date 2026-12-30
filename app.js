@@ -75,13 +75,16 @@
   Object.assign(T.ko, { bibleHomeT: '매일 성경도 홈 화면에', bibleHomeS: '교회 성경 읽기 앱이에요. 홈 화면에 두면 바로 열려요.', bibleHomeGo: '추가하기' });
   Object.assign(T.en, { bibleHomeT: 'Add Daily Bible to your home screen', bibleHomeS: 'Our church’s Bible reading app. Opens right from your home screen.', bibleHomeGo: 'Add' });
   Object.assign(T.es, { bibleHomeT: 'Agregue Biblia Diaria a su pantalla de inicio', bibleHomeS: 'La app de lectura bíblica de la iglesia. Se abre directo desde su pantalla.', bibleHomeGo: 'Agregar' });
+  Object.assign(T.ko, { readingsMc: '이번 주 맥체인 성경읽기', mcNote: '1월 1일부터는 <b>맥체인 성경읽기</b>로 읽어요' });
+  Object.assign(T.en, { readingsMc: 'This Week’s M’Cheyne Bible Reading', mcNote: 'From January 1 we read the <b>M’Cheyne Bible plan</b>' });
+  Object.assign(T.es, { readingsMc: 'Lectura bíblica M’Cheyne de la semana', mcNote: 'Desde el 1 de enero leemos el <b>plan bíblico M’Cheyne</b>' });
   Object.assign(T.ko, { worship: '예배 안내', inDays: '{n}일 뒤', pastDay: '지난 일정', readProg: '읽을 곳', readMark: '읽음 표시', readOpen: '매일 성경에서 읽기', noReading: '이날은 읽을 곳이 없어요', events: '{n}건', hymnNo: '찬송', more: '+{n}' });
   Object.assign(T.en, { worship: 'Worship', inDays: 'In {n} days', pastDay: 'Past', readProg: 'Readings', readMark: 'Mark as read', readOpen: 'Read in Daily Bible', noReading: 'No reading for this day', events: '{n}', hymnNo: 'Hymn', more: '+{n}' });
   Object.assign(T.es, { worship: 'Culto', inDays: 'En {n} días', pastDay: 'Pasado', readProg: 'Lecturas', readMark: 'Marcar como leído', readOpen: 'Leer en Biblia Diaria', noReading: 'No hay lectura este día', events: '{n}', hymnNo: 'Himno', more: '+{n}' });
 
   // 중국어(간체): 코로나교회처럼 LANGS에 zh가 있는 교회에서만 고를 수 있다
   T.zh = {
-    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投到屏幕', presentTip: '投到屏幕 · 大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', readRef: '阅读{ref}', ytShort: 'YouTube 频道', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
+    bulletin: '主日手机版教会消息', textSize: '字体大小', settings: '账号与设置', welcome: '欢迎！请选择语言和字体大小。', langLbl: '语言', screenLbl: '显示', myChurch: '我的教会', myChurchNote: '会记在此设备和已登录的账号中，只能在这里更改。', otherChurch: '查看其他教会的消息', otherNote: '只是浏览，您的教会不会改变。', backMine: '返回我的教会', visitingTpl: '正在浏览{c}的消息', mineSet: '已更新我的教会', done: '完成', sizeHint: '可在“账号与设置”中选择更大的字体。', ok: '知道了', prev: '上周', next: '下周', latest: '最新消息', thisWeek: '本主日', sermon: '主日话语', scripture: '经文', preacher: '讲道', hymns: '赞美', order: '查看完整聚会程序', memory: '本周背诵经文', present: '投到屏幕', presentTip: '投到屏幕 · 大堂投影画面（新窗口）', practice: '背诵练习', practiceHint: '点按被遮住的字即可查看。', news: '教会消息', schedule: '日程', serve: '服事安排', prayer: '代祷事项', original: '原版周报', openOriginal: '打开{lang}原版', rawText: '查看周报全文', findName: '查找我的名字', findPh: '按名字查找', share: '分享', qr: '二维码', qrTitle: '用手机相机扫描即可打开', close: '关闭', toTop: '回到顶部', copied: '链接已复制', updated: '最后更新', checked: '最后检查', none: '本周没有内容。', noBulletin: '本周的教会消息尚未发布，周六和主日会自动更新。', fallback: '还没有{lang}版教会消息，现以{other}显示。', demo: '这是示例画面，连接正式消息后会自动更换。', stale: '正在检查更新…', offline: '目前没有网络连接。', failed: '无法加载最新消息。', previous: '以下是之前的消息：{date}', savedAt: '（保存于 {time}）', missed: '无法加载{date}的消息。', savedTag: '之前的消息', loading: '加载中…', noName: '没有找到这个名字。', fromLang: '（{lang}）', sundayFmt: '{date} 主日', location: '地点', serviceTimes: '聚会时间', fellowship: '会后交通', memoryApp: '在背诵经文应用中打开', memoryNext: '预览下周背诵经文', memoryLast: '复习上周背诵经文', readings: '本周默想经文', readingsMc: '本周麦琴读经', mcNote: '从1月1日起按<b>麦琴读经计划</b>读经', planNote: '本周消息尚未发布，现显示<b>读经计划</b>（{range}）', review: '复习/默想', readHint: '点按章节可在<b>每日圣经</b>应用中阅读，点按圆圈标记已读', readBtn: '阅读', readerClose: '关闭 ✕', readerSource: '', readerFail: '无法加载经文。', readerTip: '', rcOpen: '点按阅读', rcClose: '收起', rcNext: '下一章', verses: '节', updatedReload: '已更新到最新版本', loadingShort: '加载中…', meetings: '定期聚会', installTitle: '添加到手机主屏幕', installSub: '像应用一样一键打开', installed: '已添加到主屏幕', iosTitle: '🍎 iPhone：添加到主屏幕', andTitle: '🤖 安卓：添加到主屏幕', inappTitle: '请先用 Safari/Chrome 打开', watchVideo: '观看主日话语视频', watchLive: '观看直播', playLive: '播放直播预览', ytChannel: '教会 YouTube 频道', ytOpen: '在 YouTube 打开', monthlyServe: '本月', thisWeekServe: '本周', nextWeekServe: '下周', today: '今天', tomorrow: '明天', weekplan: '周计划', monthplan: '月计划', offering: '奉献指南', offerQr: '奉献二维码', views: '{n}次浏览', readScripture: '阅读经文', readRef: '阅读{ref}', ytShort: 'YouTube 频道', myName: '我的名字：{n}', myChange: '更改', mySave: '将“{n}”保存为我的名字', myHint: '找到名字并保存后，会优先显示您的服事。', saveFail: '无法保存，请再试一次。', myBadge: '我的服事', myNone: '本周没有您的服事', moreN: '再显示{n}项', less: '收起', nc_offering: '奉献', nc_event: '活动', nc_serve: '服事', nc_prayer: '祷告', nc_welcome: '欢迎', nc_family: '婚丧喜庆', nc_notice: '通知', bibleHomeT: '把每日圣经也添加到主屏幕', bibleHomeS: '教会的读经应用，可从主屏幕直接打开。', bibleHomeGo: '添加', worship: '聚会指南', inDays: '{n}天后', pastDay: '已过', readProg: '阅读', readMark: '标记已读', readOpen: '在每日圣经中阅读', noReading: '这一天没有读经', events: '{n}项', hymnNo: '赞美诗', more: '+{n}',
     themeShort: { auto: '自动', light: '浅色', dark: '深色' }, themeN: { auto: '显示：自动', light: '显示：浅色', dark: '显示：深色' }, textSizeN: ['普通字体', '大字体', '特大字体'],
     nav: { weekplan: '本周', monthplan: '本月', offering: '奉献', sermon: '话语', memory: '背诵', readings: '默想', news: '消息', schedule: '日程', serve: '服事', prayer: '祷告' },
     iosSteps: ['点按 Safari 底部<b>地址栏左侧的图标</b> {menu}', '在菜单中点按<b>“共享”</b>', '向上滑动并点按<b>“添加到主屏幕”</b>', '点按右上角的<b>“添加”</b>即可完成！'],
@@ -278,27 +281,50 @@
   }
   var DAYS = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], es: ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'], zh: ['日', '一', '二', '三', '四', '五', '六'] };
   // 보고 있는 것이 최신 소식지인데 그 소식지가 이번 주 것이 아니면 → 일정표의 이번 주 (일~토)
-  function planWeek(b) {
-    if (!state.plan || !window.BibleReader || (!b && state.checking)) return null;
-    var sun = thisSundayISO();
+  function needsThisWeek(b) {
+    if (!b && state.checking) return false;
     var viewingLatest = !b || !state.weeks.length || state.weeks[0] === state.week;
-    if (!viewingLatest || (b && b.date >= sun)) return null;
+    return viewingLatest && !(b && b.date >= thisSundayISO());
+  }
+  function planWeek(b) {
+    if (!state.plan || !window.BibleReader || !needsThisWeek(b)) return null;
+    var sun = thisSundayISO();
     var L = langData().lang === 'ko' || langData().lang === 'es' ? langData().lang : (state.lang === 'ko' ? 'ko' : state.lang);
     var d0 = new Date(sun + 'T00:00:00'), items = [], found = 0;
     for (var i = 0; i < 7; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);
       var row = state.plan[isoOf(d)];
       if (row) found++;
-      var txt = (row || []).map(function (it) {
-        if (/복습|묵상/.test(it)) return t('review');
-        var refs = BibleReader.parse(it);
-        return refs.length ? refs.map(function (r) { return BibleReader.label(r, state.lang); }).join(', ') : it;
-      }).join(', ');
-      items.push(DAYS[state.lang][i] + ' | ' + (txt || '—'));
+      items.push(DAYS[state.lang][i] + ' | ' + (planText(row) || '—'));
     }
     if (!found) return null;
     var end = new Date(d0); end.setDate(d0.getDate() + 6);
     return { items: items, start: sun, range: (d0.getMonth() + 1) + '/' + d0.getDate() + ' ~ ' + (end.getMonth() + 1) + '/' + end.getDate() };
+  }
+
+  function planText(row) {
+    return (row || []).map(function (it) {
+      if (/복습|묵상/.test(it)) return t('review');
+      var refs = BibleReader.parse(it);
+      return refs.length ? refs.map(function (r) { return BibleReader.label(r, state.lang); }).join(', ') : it;
+    }).join(', ');
+  }
+
+  /* ── 맥체인 성경읽기(CFG.MCHEYNE_FROM 부터): 그날부터는 주보나 일정표에 적힌 것 대신 맥체인을 보여 준다.
+     그 전 날짜는 예전 그대로(주보 → 없으면 일정표). 매일 성경 앱과 날짜별 본문이 같다 ── */
+  function mcOn(iso) { return !!(CFG.MCHEYNE_FROM && window.McheynePlan && window.BibleReader && iso >= CFG.MCHEYNE_FROM); }
+  // → { items, start, full } 또는 맥체인 날이 하루도 없는 주면 null
+  function mcheyneWeek(b, pw, own) {
+    var start = pw ? pw.start : needsThisWeek(b) ? thisSundayISO() : b && b.date;
+    if (!start || !CFG.MCHEYNE_FROM) return null;
+    var dates = weekDates(start), n = dates.filter(mcOn).length;
+    if (!n) return null;
+    var old = pw ? pw.items : b && b.date === start ? own : [];
+    return { start: start, full: n === 7, items: dates.map(function (d, i) {
+      if (!mcOn(d) && old[i]) return old[i];
+      var txt = mcOn(d) ? McheynePlan.itemsOn(d).map(function (r) { return BibleReader.label(r, state.lang); }).join(', ') : planText(state.plan && state.plan[d]);
+      return DAYS[state.lang][new Date(d + 'T00:00').getDay()] + ' | ' + (txt || '—');
+    }) };
   }
 
   function upcomingSundayISO() {
@@ -807,13 +833,14 @@
     // 이번 주 묵상 말씀: 주보 주일부터 토요일까지, 오늘 요일 강조
     var laNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
     var todayIdx = laNow.getDay();
-    var pw = planWeek(b);
-    var weekStart = pw ? new Date(pw.start + 'T00:00:00') : b ? new Date(b.date + 'T00:00:00') : null;
+    var pw = planWeek(b), mw = mcheyneWeek(b, pw, field('readings').v || []);
+    var weekStart = mw ? new Date(mw.start + 'T00:00:00') : pw ? new Date(pw.start + 'T00:00:00') : b ? new Date(b.date + 'T00:00:00') : null;
     var diff = weekStart ? Math.floor((new Date(laNow.getFullYear(), laNow.getMonth(), laNow.getDate()) - weekStart) / 86400000) : -1;
     var inWeek = diff >= 0 && diff < 7;
-    renderReadings(pw ? pw.items : (field('readings').v || []), weekStart, inWeek ? todayIdx : -1, pw ? null : field('readings').from);
-    $('readHint').innerHTML = (pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
-      ((pw || has(field('readings').v)) && window.BibleReader ? t('readHint') : '');
+    renderReadings(mw ? mw.items : pw ? pw.items : (field('readings').v || []), weekStart, inWeek ? todayIdx : -1, pw || (mw && mw.full) ? null : field('readings').from);
+    document.querySelector('#h-readings [data-i18n]').textContent = t(mw && mw.full ? 'readingsMc' : 'readings');
+    $('readHint').innerHTML = (mw ? (mw.full ? '' : '<span class="plan-note">' + t('mcNote') + '</span>') : pw ? '<span class="plan-note">' + fmt(t('planNote'), { range: esc(pw.range) }) + '</span>' : '') +
+      ((mw || pw || has(field('readings').v)) && window.BibleReader ? t('readHint') : '');
 
 
     // 소식 / 일정 / 봉사 / 기도
@@ -1013,8 +1040,20 @@
     if (key && idx >= 0 && bs.done[key] && bs.done[key][d] && bs.done[key][d][idx]) return true;
     return weekDates(d).some(function (x) { return (bs.log[x] || []).indexOf(ch) !== -1; });
   }
+  /* 맥체인 날: 매일 성경에서 맥체인을 쓰는 사람은 앱과 같은 체크(done)를 그대로 보여 주고 고친다.
+     안 쓰는 사람은 장 전체는 읽은 기록(log)으로, 절이 나뉜 곳(시편 119편 등)은 장 기록으로 구분할 수 없어 이 기기에 적는다 */
+  function mcMark(bs, d, r) {
+    var i = -1;
+    McheynePlan.itemsOn(d).forEach(function (x, k) { if (x.book === r.book && x.c1 === r.c1 && (x.v1 || 0) === (r.v1 || 0)) i = k; });
+    return { key: i >= 0 ? McheynePlan.planKey(bs.plans, d) : null, i: i };
+  }
+  function localOnly(bs, day, r) { return !bs || !day.date || (mcOn(isoOf(day.date)) && !!r.v1 && !mcMark(bs, isoOf(day.date), r).key); }
   function tileOn(day, r) {
-    if (state.bible && day.date) { var d = isoOf(day.date); return chaptersOf(r).every(function (ch) { return chapterRead(state.bible, d, ch); }); }
+    if (!localOnly(state.bible, day, r)) {
+      var d = isoOf(day.date), mk = mcOn(d) ? mcMark(state.bible, d, r) : null;
+      if (mk && mk.key) return !!(((state.bible.done[mk.key] || {})[d] || {})[mk.i]);
+      return chaptersOf(r).every(function (ch) { return chapterRead(state.bible, d, ch); });
+    }
     return !!readStore()[day.key + '|' + BibleReader.label(r, 'ko')];
   }
   function laToday() { return localISO(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }))); }
@@ -1031,12 +1070,22 @@
       }
     });
   }
+  function markTile(bs, d, r, on) {
+    var mk = mcOn(d) ? mcMark(bs, d, r) : null;
+    if (mk && mk.key) {
+      var all = bs.done[mk.key] = bs.done[mk.key] || {}, row = all[d] = all[d] || {};
+      if (on) row[mk.i] = laToday(); else delete row[mk.i];
+      if (!Object.keys(row).length) delete all[d];
+      if (!Object.keys(all).length) delete bs.done[mk.key];
+    }
+    if (!(mk && r.v1)) applyRead(bs, d, chaptersOf(r), on);   // 장의 일부만 읽는 곳은 「읽은 장」으로 세지 않는다
+  }
   function toggleRead(day, r, localId, on) {
     if (!day || !r) return;
-    if (state.bible && day.date && window.ChurchAccount) {
-      var d = isoOf(day.date), chs = chaptersOf(r);
-      applyRead(state.bible, d, chs, on); render(); // 바로 보이게
-      window.ChurchAccount.bible.update(function (cur) { applyRead(cur, d, chs, on); })
+    if (window.ChurchAccount && !localOnly(state.bible, day, r)) {
+      var d = isoOf(day.date);
+      markTile(state.bible, d, r, on); render(); // 바로 보이게
+      window.ChurchAccount.bible.update(function (cur) { markTile(cur, d, r, on); })
         .then(function (res) { if (res) { state.bible = res; render(); } })
         .catch(function () { toast(t('saveFail')); loadBible(); });
       return;
@@ -1607,7 +1656,7 @@
    * 홈 화면 앱은 닫아도 메모리에 남아 있다가 그대로 다시 보여서, 바뀐 내용이 안 보일 수 있습니다.
    * 앱으로 돌아올 때마다 ① 사이트 파일이 바뀌었는지 확인해 바뀌었으면 페이지를 다시 불러오고
    * ② 소식지·영상 데이터는 항상 새로 가져옵니다. */
-  var APP_FILES = ['index.html', 'app.js', 'live-preview.js', 'styles.css', 'lacc-parser.js', 'sf-memory.js', 'bible.js', 'memory-data.js'];
+  var APP_FILES = ['index.html', 'app.js', 'live-preview.js', 'styles.css', 'lacc-parser.js', 'sf-memory.js', 'bible.js', 'mcheyne.js', 'memory-data.js'];
   var fileSigs = null, lastResume = Date.now();
   function readSigs() {
     return Promise.all(APP_FILES.map(function (f) {
