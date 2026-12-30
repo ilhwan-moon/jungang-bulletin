@@ -152,6 +152,12 @@ const cases = {
     assert.deepEqual(await p.evaluate(() => window.__st), { log: { '2027-02-15': ['17.14', '0.48'] }, done: {}, plans: [] });
     await p.locator('[data-rday="0"]').click();
     assert.equal((await on())[1], false);
+    await p.locator('[data-rday="3"]').click();   // 미리 체크해도 보이고, 다시 누르면 풀린다
+    await p.locator('.chk').nth(0).click(); await p.waitForTimeout(200);
+    assert.equal((await on())[0], true);
+    await p.locator('.chk').nth(0).click(); await p.waitForTimeout(200);
+    assert.equal((await on())[0], false);
+    assert.deepEqual((await p.evaluate(() => window.__st)).log, { '2027-02-15': ['17.14', '0.48'] });
     return p;
   },
 };

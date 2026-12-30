@@ -1052,7 +1052,9 @@
     if (!localOnly(state.bible, day, r)) {
       var d = isoOf(day.date), mk = mcOn(d) ? mcMark(state.bible, d, r) : null;
       if (mk && mk.key) return !!(((state.bible.done[mk.key] || {})[d] || {})[mk.i]);
-      return chaptersOf(r).every(function (ch) { return chapterRead(state.bible, d, ch); });
+      // 기록(log)은 체크한 날로 적혀 그 주 밖에서 체크한 것(미리 읽기·밀린 것)은 못 찾는다 → 이 기기에 적어 둔 날짜별 표시도 본다
+      var logged = chaptersOf(r).every(function (ch) { return chapterRead(state.bible, d, ch); });
+      if (logged || !mk) return logged;
     }
     return !!readStore()[day.key + '|' + BibleReader.label(r, 'ko')];
   }
@@ -1084,14 +1086,18 @@
     if (!day || !r) return;
     if (window.ChurchAccount && !localOnly(state.bible, day, r)) {
       var d = isoOf(day.date);
+      if (mcOn(d) && !mcMark(state.bible, d, r).key) saveLocalRead(localId, on);
       markTile(state.bible, d, r, on); render(); // 바로 보이게
       window.ChurchAccount.bible.update(function (cur) { markTile(cur, d, r, on); })
         .then(function (res) { if (res) { state.bible = res; render(); } })
         .catch(function () { toast(t('saveFail')); loadBible(); });
       return;
     }
-    var m = readStore(); if (on) m[localId] = Date.now(); else delete m[localId];
-    store('bb_read', JSON.stringify(m)); render();
+    saveLocalRead(localId, on); render();
+  }
+  function saveLocalRead(id, on) {
+    var m = readStore(); if (on) m[id] = Date.now(); else delete m[id];
+    store('bb_read', JSON.stringify(m));
   }
   function loadBible() {
     if (!window.ChurchAccount || !window.ChurchAccount.user()) return;
